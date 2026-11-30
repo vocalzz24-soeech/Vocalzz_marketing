@@ -1,7 +1,7 @@
 # Plan: no paid ads for hearing / audiology (owner decision 28 Nov 2026)
 
 DECISION: only part A (Google Ads) applies. KEEP hearing on the website (B) and Business Profile (C) for organic enquiries; part D not needed.
-Status 28 Nov: part A not yet applied (Windsor actions were declined in the permission prompt); owner to apply in Google Ads or re-approve
+Status 30 Nov: A1 DONE (Hearing ad group paused). A2 (ad wording) and A3 (negatives) waiting for owner. Earlier status 28 Nov: part A not yet applied (Windsor actions were declined in the permission prompt); owner to apply in Google Ads or re-approve
 
 Owner, 28 Nov 2026: the audiology setup isn't ready; hearing leads can't be served well, which risks bad experiences and reviews.
 Nothing below is done yet. Voice therapy page is live separately (/voice-therapy/).

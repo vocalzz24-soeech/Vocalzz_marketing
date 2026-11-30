@@ -8,9 +8,9 @@ section. Last updated: 24 Nov 2026.
 ## ⏳ EXECUTION PLAN, WAITING FOR OWNER'S CONFIRMATION (owner, 28 Nov: "I'll confirm in the evening, act only then")
 Do NOTHING below until the owner confirms. Voice therapy page (/voice-therapy/) was already live before this; leave it as it is.
 1. Google Ads, hearing (plan: marketing/hearing-pause-plan.md, part A only):
-   a. Pause ad group "Hearing" (id 206025371207)
-   b. Edit 4 ads to remove hearing wording: Child Speech v2 (832857973120) headline "Speech & Hearing Clinic Noida" → "Speech Therapy Clinic Noida" + description; Child Speech old (832441924541), OT (832310643486, 832803822231) description "…hearing… under one roof" → "Speech, OT, behaviour support & special education under one roof. WhatsApp us 7 days."
-   c. Campaign negatives (phrase): hearing test, hearing aid, hearing aids, audiologist, audiometry, ear test, bera test, oae test, pta test
+   a. ✅ DONE 30 Nov via Windsor (owner asked): ad group "Hearing" (id 206025371207) PAUSED, all its keywords and ads stop. Reverse with enable_ad_group
+   b. (still waiting for owner) Edit 4 ads to remove hearing wording: Child Speech v2 (832857973120) headline "Speech & Hearing Clinic Noida" → "Speech Therapy Clinic Noida" + description; Child Speech old (832441924541), OT (832310643486, 832803822231) description "…hearing… under one roof" → "Speech, OT, behaviour support & special education under one roof. WhatsApp us 7 days."
+   c. (still waiting for owner) Campaign negatives (phrase): hearing test, hearing aid, hearing aids, audiologist, audiometry, ear test, bera test, oae test, pta test
    Keep hearing on the website and Business Profile (organic only)
 2. Voice therapy in ads: add voice keywords / point Adults voice searches to /voice-therapy/ (to plan with owner)
 3. Structured snippet asset (Services: Speech therapy, Stammering, Occupational therapy, Voice therapy, Special education); image assets once owner sends 6–8 photos
