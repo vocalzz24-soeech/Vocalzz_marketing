@@ -31,7 +31,7 @@ import {
 } from "./notify.ts";
 import {
   appointmentPage, loginPage, messagesPage, newAppointmentPage, patientsPage, schedulePage,
-  setupPage, therapistsPage, patientEditPage, therapistEditPage, holidaysPage, patientSummaryPage, SERVICES, consultBanner, type ApptForm, type ConsultState, type NewPatientForm, type CommentRow, type MessageRow, type PatientNote, type PatientProgress, type PatientRow, type TherapistRow, adMatchPage,
+  setupPage, therapistsPage, patientEditPage, therapistEditPage, holidaysPage, patientSummaryPage, SERVICES, consultBanner, type ApptForm, type ConsultState, type NewPatientForm, type CommentRow, type MessageRow, type PatientNote, type PatientProgress, type PatientRow, journey, type TherapistRow, adMatchPage,
 } from "./views.ts";
 
 type AppEnv = { Bindings: Env; Variables: { user: User } };
@@ -864,7 +864,7 @@ function followUpsFrom(results: FollowUpRow[]) {
 
 // --- Patients ------------------------------------------------------------------------------------
 /** Patients page: filter by status and sort. "added" = first-contact date, or the day they were added (IST). */
-export const PATIENT_VIEWS = ["all", "active", "talking", "followup", "closed"] as const;
+export const PATIENT_VIEWS = ["all", "to_book", "consult_booked", "pending", "sessions_to_book", "therapy", "followup", "closed"] as const;
 export const PATIENT_SORTS = ["newest", "oldest", "name", "followup"] as const;
 const ADDED = "COALESCE(enquiry_date, date(created_at, '+330 minutes'))";
 export interface DateFilter { key: string; from?: string; to?: string }
@@ -888,32 +888,23 @@ const NEXT_FU = "(SELECT next_followup FROM patient_notes n WHERE n.patient_id =
 /** Follow-up date and time together ("YYYY-MM-DD HH:MM"), so the list sorts by both; no time sorts first within the day. */
 const NEXT_FU_AT = "(SELECT next_followup || ' ' || COALESCE(next_followup_time, '00:00') FROM patient_notes n WHERE n.patient_id = patients.id ORDER BY n.id DESC LIMIT 1)";
 
-async function patientsForPage(env: Env, q: string, view: string, sort: string, range: DateFilter = { key: "all" }) {
+async function patientsForPage(env: Env, q: string, view: string, sort: string, range: DateFilter = { key: "all" }, progress: Map<number, PatientProgress> = new Map()) {
   const like = `%${q}%`;
-  const where = {
-    all: "1=1",
-    active: "stage != 'closed' AND hold_status IS NULL",
-    talking: "stage != 'closed' AND hold_status = 'talking'",
-    hold: "stage != 'closed' AND hold_status = 'hold'",
-    followup: `stage != 'closed' AND (hold_status = 'hold' OR ${NEXT_FU} IS NOT NULL)`,
-    closed: "stage = 'closed'",
-  }[view] ?? "1=1";
-  const nextFu = NEXT_FU;
+  const fuWhere = `stage != 'closed' AND (hold_status = 'hold' OR ${NEXT_FU} IS NOT NULL)`;
   const order = sort === "name" ? "name COLLATE NOCASE" : sort === "oldest" ? `${ADDED} ASC, id ASC`
-    : sort === "followup" ? `${nextFu} IS NULL, ${NEXT_FU_AT} ASC, ${ADDED} DESC, id DESC` : `${ADDED} DESC, id DESC`;
-  const { results } = await env.DB.prepare(
-    `SELECT *, ${ADDED} AS added_on FROM patients WHERE (? = '' OR name LIKE ? OR guardian_name LIKE ? OR phone LIKE ?) AND ${where}
-       AND ${ADDED} BETWEEN ? AND ? ORDER BY ${order} LIMIT 500`,
-  ).bind(q, like, like, like, range.from ?? "0000-01-01", range.to ?? "9999-12-31").all<PatientRow>();
-  const { results: counts } = await env.DB.prepare(
-    `SELECT CASE WHEN stage = 'closed' THEN 'closed' WHEN hold_status = 'hold' THEN 'hold' WHEN hold_status = 'talking' THEN 'talking' ELSE 'active' END AS k, COUNT(*) AS n
-       FROM patients WHERE ${ADDED} BETWEEN ? AND ? GROUP BY k`,
-  ).bind(range.from ?? "0000-01-01", range.to ?? "9999-12-31").all<{ k: string; n: number }>();
-  const n: Record<string, number> = { all: 0, active: 0, talking: 0, hold: 0, followup: 0, closed: 0 };
-  for (const r of counts) { n[r.k] = r.n; n.all += r.n; }
-  const fu = await env.DB.prepare(`SELECT COUNT(*) AS n FROM patients WHERE stage != 'closed' AND (hold_status = 'hold' OR ${NEXT_FU} IS NOT NULL) AND ${ADDED} BETWEEN ? AND ?`)
-    .bind(range.from ?? "0000-01-01", range.to ?? "9999-12-31").first<{ n: number }>();
-  n.followup = fu?.n ?? 0;
+    : sort === "followup" ? `${NEXT_FU} IS NULL, ${NEXT_FU_AT} ASC, ${ADDED} DESC, id DESC` : `${ADDED} DESC, id DESC`;
+  const from = range.from ?? "0000-01-01", to = range.to ?? "9999-12-31";
+  const { results: all } = await env.DB.prepare(
+    `SELECT *, ${ADDED} AS added_on, CASE WHEN ${fuWhere} THEN 1 ELSE 0 END AS is_fu FROM patients
+       WHERE ${ADDED} BETWEEN ? AND ? ORDER BY ${order} LIMIT 1000`,
+  ).bind(from, to).all<PatientRow & { is_fu: number }>();
+  const n: Record<string, number> = Object.fromEntries(PATIENT_VIEWS.map((k) => [k, 0]));
+  const keyOf = (p: PatientRow) => journey(p, progress.get(p.id)).key;
+  for (const p of all) { n.all++; n[keyOf(p)]++; if (p.is_fu) n.followup++; }
+  const ql = q.toLowerCase();
+  const results = all.filter((p) => (!q || p.name.toLowerCase().includes(ql) || (p.guardian_name ?? "").toLowerCase().includes(ql) || p.phone.includes(q))
+    && (view === "all" || (view === "followup" ? p.is_fu === 1 : keyOf(p) === view))).slice(0, 500);
+  void like;
   return { results, counts: n };
 }
 
@@ -966,9 +957,10 @@ async function renderPatients(c: C, q: string, flash?: Flash, form?: NewPatientF
   const s = c.req.query("sort") ?? (view === "followup" ? "followup" : "newest");
   const sort = (PATIENT_SORTS as readonly string[]).includes(s) ? s : "newest";
   const range = patientDateRange(istDay(new Date()), c.req.query("added") ?? "all", c.req.query("from"), c.req.query("to"));
-  const list = await patientsForPage(c.env, q, view, sort, range);
+  const progress = await patientProgress(c.env);
+  const list = await patientsForPage(c.env, q, view, sort, range, progress);
   return c.html(patientsPage(c.get("user"), list.results, q, flash, new Set((await followUps(c.env)).map((f) => f.id)), {
-    therapists: await therapistList(c.env), defaultDuration: Number(c.env.DEFAULT_DURATION_MIN), consultDuration: consultMin(c.env), consults: await consultStates(c.env), form, open: !!form, view, sort, counts: list.counts, range, notes: await latestNotes(c.env), today: istDay(new Date()), progress: await patientProgress(c.env),
+    therapists: await therapistList(c.env), defaultDuration: Number(c.env.DEFAULT_DURATION_MIN), consultDuration: consultMin(c.env), consults: await consultStates(c.env), form, open: !!form, view, sort, counts: list.counts, range, notes: await latestNotes(c.env), today: istDay(new Date()), progress,
   }), status as 200);
 }
 
@@ -1031,7 +1023,7 @@ app.post("/patients/:id/status", adminOnly, async (c) => {
     await c.env.DB.prepare("UPDATE patients SET stage = ?, hold_status = ?, stage_changed_at = ? WHERE id = ?")
       .bind(stage, status === "active" ? null : status, now, id).run();
   }
-  const label = { active: "Active", talking: "In talks", hold: "Follow up", closed: "Not going ahead" }[status];
+  const label = { active: "follow the schedule", talking: "In talks", hold: "Follow up", closed: "Not going ahead" }[status];
   // Stay on the same tab / sort the change was made from.
   let back = "/patients";
   try { const r = new URL(c.req.header("referer") ?? ""); if (r.pathname === "/patients") back = r.pathname + r.search; } catch { /* no referer */ }

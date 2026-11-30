@@ -243,15 +243,26 @@ function visitField(v: string | null | undefined) {
   return html`<label for="visit_pref">Therapy wanted at</label>
 <select id="visit_pref" name="visit_pref"><option value="">Not asked yet</option>${VISIT_PREFS.map(([k, l]) => html`<option value="${k}" ${k === v ? "selected" : ""}>${l}</option>`)}</select>`;
 }
-/** Where the patient is in their journey, worked out from the schedule. */
-export function journey(p: { stage?: string }, g: PatientProgress | undefined): { label: string; tone: string } {
+/** Journey tabs on the Patients page (besides All and Follow up). */
+export const JOURNEY: [string, string][] = [
+  ["to_book", "Consultation to book"], ["consult_booked", "Consultation booked"], ["pending", "Consult done · decision pending"],
+  ["sessions_to_book", "Going ahead · sessions to book"], ["therapy", "In therapy"], ["closed", "Not going ahead"],
+];
+/**
+ * Where the patient is, worked out from the schedule plus the manual status:
+ * closed → Not going ahead; then sessions booked/done → In therapy; consultation booked → Consultation booked;
+ * consultation done and "Confirmed" (stage active) → Going ahead · sessions to book; consultation done, no answer yet → decision pending;
+ * otherwise (incl. "In talks") → Consultation to book. "Follow up" (hold) is shown as a note on top.
+ */
+export function journey(p: { stage?: string; hold_status?: string | null }, g: PatientProgress | undefined): { key: string; label: string; tone: string } {
   const x = g ?? { consultBooked: 0, consultDone: 0, sessionsBooked: 0, sessionsDone: 0 } as PatientProgress;
-  if (p.stage === "closed") return { label: "Not going ahead", tone: "cancelled" };
-  if (x.sessionsDone > 0) return { label: `In therapy · ${x.sessionsDone} session${x.sessionsDone === 1 ? "" : "s"} done${x.sessionsBooked ? ` · ${x.sessionsBooked} upcoming` : " · no upcoming session"}`, tone: x.sessionsBooked ? "completed" : "no_show" };
-  if (x.sessionsBooked > 0) return { label: `Sessions booked (${x.sessionsBooked}) · not started yet`, tone: "consult" };
-  if (x.consultBooked > 0) return { label: "Consultation booked", tone: "consult" };
-  if (x.consultDone > 0 || p.stage === "active") return { label: "Consultation done · sessions not booked", tone: "no_show" };
-  return { label: "Consultation not booked", tone: "no_show" };
+  if (p.stage === "closed") return { key: "closed", label: "Not going ahead", tone: "cancelled" };
+  if (x.sessionsDone > 0) return { key: "therapy", label: `In therapy · ${x.sessionsDone} session${x.sessionsDone === 1 ? "" : "s"} done${x.sessionsBooked ? ` · ${x.sessionsBooked} upcoming` : " · no upcoming session"}`, tone: x.sessionsBooked ? "completed" : "no_show" };
+  if (x.sessionsBooked > 0) return { key: "therapy", label: `Sessions booked (${x.sessionsBooked}) · not started yet`, tone: "consult" };
+  if (x.consultBooked > 0) return { key: "consult_booked", label: "Consultation booked", tone: "consult" };
+  if (p.stage === "active") return { key: "sessions_to_book", label: "Going ahead · sessions to book", tone: "no_show" };
+  if (x.consultDone > 0) return { key: "pending", label: "Consultation done · decision pending", tone: "no_show" };
+  return { key: "to_book", label: p.hold_status === "talking" ? "In talks · consultation to book" : "Consultation to book", tone: "no_show" };
 }
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 function paymentLine(g: PatientProgress | undefined) {
@@ -701,13 +712,11 @@ export function patientsPage(user: User, patients: PatientRow[], q: string, flas
   const isNew = fresh || f.is_new === "1";
   const consults = opts.consults ?? new Map();
   const stageBadge = (p: PatientRow) => {
-    if (p.stage === "closed") return html` <span class="badge cancelled">Not going ahead</span>`;
-    if (p.hold_status === "hold") return html` <span class="badge no_show">Follow up</span>`;
-    if (p.hold_status === "talking") return html` <span class="badge consult">In talks</span>`;
-    if (p.stage !== "consultation") return "";
+    if (p.stage !== "closed" && p.hold_status === "hold") return html` <span class="badge no_show">Follow up</span>`;
     const at = consults.get(p.id);
-    return at ? html` <span class="badge consult">New · consultation ${formatDateTime(new Date(at))}</span>` : html` <span class="badge no_show">New · book consultation</span>`;
+    return p.stage === "consultation" && at ? html` <span class="badge consult">Consultation ${formatDateTime(new Date(at))}</span>` : "";
   };
+
   return layout("Patients", user, html`
 <h1>Patients</h1>
 <details class="card" ${opts.open || flash?.type === "error" ? "open" : ""}><summary><strong>+ Add patient</strong></summary>
@@ -775,7 +784,7 @@ ${patientFilters(q, opts.view ?? "all", opts.sort ?? "newest", opts.counts ?? {}
 <div class="plist">
 ${patients.map((p) => html`<div class="pcard">
 <div class="pname"><a href="/patients/${p.id}/summary">${p.name}</a>${stageBadge(p)}${flagged.has(p.id) ? html`<span class="badge no_show">Follow up</span>` : ""}</div>
-<div class="pstatus">${statusSelect(p)}</div>
+<div class="pstatus">${statusSelect(p, progress.get(p.id))}</div>
 <div class="pmeta">
 <span>Added <b>${p.added_on ? p.added_on.split("-").reverse().join("-") : "–"}</b></span>
 ${p.guardian_name ? html`<span>Parent <b>${p.guardian_name}</b></span>` : ""}
@@ -793,6 +802,8 @@ ${noteButton(p)}
 <a class="btn secondary small" href="/patients/${p.id}/summary">History</a>
 <a class="btn secondary small" href="/patients/${p.id}/edit">Edit</a>
 <a class="btn secondary small" href="/bills/new?patient_id=${p.id}">+ Payment / bill</a>
+${journey(p, progress.get(p.id)).key === "pending" ? html`<form method="post" action="/patients/${p.id}/stage"><button class="small" name="stage" value="active">✓ Going ahead</button></form>
+<form method="post" action="/patients/${p.id}/status"><button class="secondary small" name="status" value="closed">Not going ahead</button></form>` : ""}
 ${p.source === "google_ads" && !p.ad_group ? html`<a class="btn secondary small" href="/patients/${p.id}/ad-match">Match ad click</a>` : ""}
 <form method="post" action="/patients/${p.id}/consent"><button class="secondary small" name="value" value="${p.whatsapp_consent ? "0" : "1"}" title="Tap to change">WhatsApp consent: ${p.whatsapp_consent ? "Yes" : "No"}</button></form>
 ${p.stage === "consultation" && !consults.get(p.id) ? html`<a class="btn secondary small" href="/patients/${p.id}/summary#consult-done">Consultation already done?</a>` : ""}
@@ -807,7 +818,7 @@ ${noteDialog(today)}
 
 /** Patients list: status tabs (with counts), search, and sort. */
 function patientFilters(q: string, view: string, sort: string, counts: Record<string, number>, range: { key: string; from?: string; to?: string }) {
-  const VIEWS: [string, string][] = [["all", "All"], ["active", "Active"], ["talking", "In talks"], ["followup", "Follow up"], ["closed", "Not going ahead"]];
+  const VIEWS: [string, string][] = [["all", "All"], ...JOURNEY.filter(([k]) => k !== "closed"), ["followup", "Follow up"], ["closed", "Not going ahead"]];
   const RANGES: [string, string][] = [["all", "All"], ["7", "Last 7 days"], ["30", "Last 1 month"], ["90", "Last 3 months"], ["custom", "Custom dates"]];
   const keep = (extra: Record<string, string>) => {
     const p: Record<string, string> = { view, sort, added: range.key, ...(q ? { q } : {}), ...(range.key === "custom" && range.from ? { from: range.from } : {}), ...(range.key === "custom" && range.to ? { to: range.to } : {}), ...extra };
@@ -819,8 +830,9 @@ function patientFilters(q: string, view: string, sort: string, counts: Record<st
 .pbars .seg{display:grid;grid-template-columns:repeat(5,1fr);width:100%}
 .pbars .seg a{text-align:center;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 6px;line-height:1.2}
 .pbars .seg a + a{border-left:1px solid var(--line)}
+.pbars .seg.st{grid-template-columns:repeat(4,1fr)}.pbars .seg.st a:nth-child(4n+1){border-left:0}.pbars .seg.st a:nth-child(n+5){border-top:1px solid var(--line)}
 @media (max-width:560px){.pbars .seg a{flex-direction:column;gap:2px;font-size:13px;padding:7px 3px}}</style>
-<div class="pbars"><div class="seg">${VIEWS.map(([v, l]) => html`<a class="${v === view ? "on" : ""}" href="${keep({ view: v, sort: v === "followup" ? "followup" : sort === "followup" ? "newest" : sort })}">${l} <span class="muted" style="${v === view ? "color:inherit" : ""}">${counts[v] ?? 0}</span></a>`)}</div>
+<div class="pbars"><div class="seg st">${VIEWS.map(([v, l]) => html`<a class="${v === view ? "on" : ""}" href="${keep({ view: v, sort: v === "followup" ? "followup" : sort === "followup" ? "newest" : sort })}">${l} <span class="muted" style="${v === view ? "color:inherit" : ""}">${counts[v] ?? 0}</span></a>`)}</div>
 <div class="seg" aria-label="Added on">${RANGES.map(([k, l]) => html`<a class="${k === range.key ? "on" : ""}" href="${k === "custom" ? keep({ added: "custom", from: range.from ?? "", to: range.to ?? "" }) : keep({ added: k })}">${l}</a>`)}</div></div>
 ${view === "followup" ? html`<p class="muted" style="font-size:13px;margin:0 0 8px">Patients with a follow-up date, soonest (and overdue) first. After you contact them, tap <strong>Add note</strong>: set the next date, or leave the date empty to take them off this list.</p>` : ""}
 ${range.key !== "all" && range.from ? html`<p class="muted" style="font-size:13px;margin:0 0 8px">Added between ${dmy(range.from)} and ${dmy(range.to)}</p>` : ""}
@@ -839,11 +851,12 @@ ${range.key === "custom" ? html`<div style="flex:0 0 auto"><label for="from">Fro
 }
 
 /** Patients list: one-tap status. Changing it submits straight away. */
-function statusSelect(p: PatientRow) {
+function statusSelect(p: PatientRow, g?: PatientProgress) {
   const cur = p.stage === "closed" ? "closed" : p.hold_status === "hold" ? "hold" : p.hold_status === "talking" ? "talking" : "active";
   const opt = (v: string, l: string) => html`<option value="${v}" ${v === cur ? "selected" : ""}>${l}</option>`;
+  const auto = cur === "active" ? journey(p, g).label : "Clear (follow the schedule)";
   return html`<form method="post" action="/patients/${p.id}/status" style="margin:0"><select name="status" aria-label="Status of ${p.name}" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
-${opt("active", "Active")}${opt("talking", "In talks")}${opt("hold", "Follow up")}${opt("closed", "Not going ahead")}</select><noscript><button class="secondary small">Save</button></noscript></form>`;
+${opt("active", auto)}${opt("talking", "In talks · consultation to book")}${opt("hold", "Follow up")}${opt("closed", "Not going ahead")}</select><noscript><button class="secondary small">Save</button></noscript></form>`;
 }
 
 export function therapistsPage(user: User, therapists: TherapistRow[], flash?: { type: "ok" | "error"; text: string }) {
