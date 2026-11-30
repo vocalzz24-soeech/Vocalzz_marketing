@@ -926,7 +926,7 @@ async function patientProgress(env: Env): Promise<Map<number, PatientProgress>> 
   const now = new Date().toISOString();
   const out = new Map<number, PatientProgress>();
   const get = (id: number) => { let p = out.get(id); if (!p) { p = { consultBooked: 0, consultDone: 0, sessionsBooked: 0, sessionsDone: 0, consultPaid: 0, sessionsPaid: 0, due: 0, bills: 0 }; out.set(id, p); } return p; };
-  const { results: a } = await env.DB.prepare(
+  const appts = env.DB.prepare(
     `SELECT patient_id AS id,
        SUM(CASE WHEN service = ?1 AND status = 'booked' AND start_utc > ?2 THEN 1 ELSE 0 END) AS cb,
        SUM(CASE WHEN service = ?1 AND status = 'completed' THEN 1 ELSE 0 END) AS cd,
@@ -934,20 +934,19 @@ async function patientProgress(env: Env): Promise<Map<number, PatientProgress>> 
        SUM(CASE WHEN service != ?1 AND status = 'completed' THEN 1 ELSE 0 END) AS sd
      FROM appointments GROUP BY patient_id`,
   ).bind(CONSULTATION, now).all<{ id: number; cb: number; cd: number; sb: number; sd: number }>();
-  for (const r of a) Object.assign(get(r.id), { consultBooked: r.cb, consultDone: r.cd, sessionsBooked: r.sb, sessionsDone: r.sd });
-  try {
-    const { results: b } = await env.DB.prepare(
-      `SELECT b.patient_id AS id,
-         SUM(CASE WHEN b.paid >= b.total AND (i.service = ?1 OR lower(i.description) LIKE '%consult%') THEN i.quantity ELSE 0 END) AS cp,
-         SUM(CASE WHEN b.paid >= b.total AND NOT (COALESCE(i.service, '') = ?1 OR lower(i.description) LIKE '%consult%') THEN i.quantity ELSE 0 END) AS sp
-       FROM bills b JOIN bill_items i ON i.bill_id = b.id WHERE b.cancelled_at IS NULL AND b.patient_id IS NOT NULL GROUP BY b.patient_id`,
-    ).bind(CONSULTATION).all<{ id: number; cp: number; sp: number }>();
-    for (const r of b) Object.assign(get(r.id), { consultPaid: r.cp, sessionsPaid: r.sp });
-    const { results: d } = await env.DB.prepare(
-      `SELECT patient_id AS id, COUNT(*) AS n, SUM(CASE WHEN paid < total THEN total - paid ELSE 0 END) AS due FROM bills WHERE cancelled_at IS NULL AND patient_id IS NOT NULL GROUP BY patient_id`,
-    ).all<{ id: number; n: number; due: number }>();
-    for (const r of d) Object.assign(get(r.id), { due: r.due, bills: r.n });
-  } catch { /* billing tables missing */ }
+  const paid = env.DB.prepare(
+    `SELECT b.patient_id AS id,
+       SUM(CASE WHEN b.paid >= b.total AND (i.service = ?1 OR lower(i.description) LIKE '%consult%') THEN i.quantity ELSE 0 END) AS cp,
+       SUM(CASE WHEN b.paid >= b.total AND NOT (COALESCE(i.service, '') = ?1 OR lower(i.description) LIKE '%consult%') THEN i.quantity ELSE 0 END) AS sp
+     FROM bills b JOIN bill_items i ON i.bill_id = b.id WHERE b.cancelled_at IS NULL AND b.patient_id IS NOT NULL GROUP BY b.patient_id`,
+  ).bind(CONSULTATION).all<{ id: number; cp: number; sp: number }>().catch(() => ({ results: [] as { id: number; cp: number; sp: number }[] }));
+  const due = env.DB.prepare(
+    `SELECT patient_id AS id, COUNT(*) AS n, SUM(CASE WHEN paid < total THEN total - paid ELSE 0 END) AS due FROM bills WHERE cancelled_at IS NULL AND patient_id IS NOT NULL GROUP BY patient_id`,
+  ).all<{ id: number; n: number; due: number }>().catch(() => ({ results: [] as { id: number; n: number; due: number }[] }));
+  const [a, b, d] = await Promise.all([appts, paid, due]);
+  for (const r of a.results) Object.assign(get(r.id), { consultBooked: r.cb, consultDone: r.cd, sessionsBooked: r.sb, sessionsDone: r.sd });
+  for (const r of b.results) Object.assign(get(r.id), { consultPaid: r.cp, sessionsPaid: r.sp });
+  for (const r of d.results) Object.assign(get(r.id), { due: r.due, bills: r.n });
   return out;
 }
 
@@ -957,10 +956,13 @@ async function renderPatients(c: C, q: string, flash?: Flash, form?: NewPatientF
   const s = c.req.query("sort") ?? (view === "followup" ? "followup" : "newest");
   const sort = (PATIENT_SORTS as readonly string[]).includes(s) ? s : "newest";
   const range = patientDateRange(istDay(new Date()), c.req.query("added") ?? "all", c.req.query("from"), c.req.query("to"));
-  const progress = await patientProgress(c.env);
+  // All database reads at once (each one is a round trip to the database; one after another they add up).
+  const [progress, fu, therapists, consults, notes] = await Promise.all([
+    patientProgress(c.env), followUps(c.env), therapistList(c.env), consultStates(c.env), latestNotes(c.env),
+  ]);
   const list = await patientsForPage(c.env, q, view, sort, range, progress);
-  return c.html(patientsPage(c.get("user"), list.results, q, flash, new Set((await followUps(c.env)).map((f) => f.id)), {
-    therapists: await therapistList(c.env), defaultDuration: Number(c.env.DEFAULT_DURATION_MIN), consultDuration: consultMin(c.env), consults: await consultStates(c.env), form, open: !!form, view, sort, counts: list.counts, range, notes: await latestNotes(c.env), today: istDay(new Date()), progress,
+  return c.html(patientsPage(c.get("user"), list.results, q, flash, new Set(fu.map((f) => f.id)), {
+    therapists, defaultDuration: Number(c.env.DEFAULT_DURATION_MIN), consultDuration: consultMin(c.env), consults, form, open: !!form, view, sort, counts: list.counts, range, notes, today: istDay(new Date()), progress,
   }), status as 200);
 }
 

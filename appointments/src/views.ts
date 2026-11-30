@@ -206,7 +206,23 @@ ${body}
   else if (/(^|\\.)vocalzz\\.com$/.test(h)) site = "vocalzz.com";
   if (site) document.querySelectorAll("a.site-link").forEach(function (a) { a.href = "https://" + site + "/"; });
 })();
+// Small load-time note at the bottom: total time vs time spent on our server, to tell a slow app from a slow network.
+(function () {
+  function show(total, server) {
+    var el = document.getElementById("load-time"); if (!el) return;
+    el.textContent = "Loaded in " + (total / 1000).toFixed(1) + " s" + (server != null ? " (server " + (server / 1000).toFixed(2) + " s)" : "");
+  }
+  window.addEventListener("load", function () { setTimeout(function () {
+    var n = performance.getEntriesByType("navigation")[0]; if (!n) return;
+    var st = (n.serverTiming || []).filter(function (x) { return x.name === "app"; })[0];
+    show(n.loadEventStart || n.duration, st ? st.duration : null);
+  }, 0); });
+  var t0 = 0;
+  document.addEventListener("turbo:visit", function () { t0 = performance.now(); });
+  document.addEventListener("turbo:load", function () { if (t0) { show(performance.now() - t0, null); t0 = 0; } });
+})();
 </script>
+<p id="load-time" class="muted" style="text-align:center;font-size:11px;margin:16px 0 24px"></p>
 </body></html>`;
 }
 
