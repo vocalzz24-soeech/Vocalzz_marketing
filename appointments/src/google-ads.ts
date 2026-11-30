@@ -26,7 +26,7 @@ export const adsEarliest = (today: string) => addDays(today, -730);
 
 export interface AdsRange { start: string; end: string; days: number; preset: string | null; note?: string }
 
-/** Presets: today, yesterday, last 7 / 28 days (ending today), or a custom from/to. Default: last 7 days. */
+/** Presets: today, yesterday, last 7 / 28 days (ending today), or a custom from/to. Default: today. */
 export function resolveAdsRange(today: string, q: { p?: string; from?: string; to?: string }): AdsRange {
   const first = adsEarliest(today);
   if (validDay(q.from) || validDay(q.to)) {
@@ -39,7 +39,7 @@ export function resolveAdsRange(today: string, q: { p?: string; from?: string; t
     if (start > end) start = end;
     return { start, end, days: spanDays(start, end), preset: null, note };
   }
-  if (q.p === "today") return { start: today, end: today, days: 1, preset: "today" };
+  if (q.p === "today" || !q.p) return { start: today, end: today, days: 1, preset: "today" };
   if (q.p === "yesterday") { const y = addDays(today, -1); return { start: y, end: y, days: 1, preset: "yesterday" }; }
   const n = q.p === "28" ? 28 : 7;
   return { start: addDays(today, -(n - 1)), end: today, days: n, preset: String(n) };

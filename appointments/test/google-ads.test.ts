@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { explain, fillAdsDays, metricsOf, resolveAdsRange, search, sumMetrics } from "../src/google-ads.ts";
 
 test("ads ranges", () => {
-  assert.deepEqual(resolveAdsRange("2026-11-24", {}), { start: "2026-11-18", end: "2026-11-24", days: 7, preset: "7" });
+  assert.deepEqual(resolveAdsRange("2026-11-24", {}), { start: "2026-11-24", end: "2026-11-24", days: 1, preset: "today" });
+  assert.deepEqual(resolveAdsRange("2026-11-24", { p: "7" }), { start: "2026-11-18", end: "2026-11-24", days: 7, preset: "7" });
   assert.deepEqual(resolveAdsRange("2026-11-24", { p: "yesterday" }), { start: "2026-11-23", end: "2026-11-23", days: 1, preset: "yesterday" });
   const c = resolveAdsRange("2026-11-24", { from: "2026-11-23", to: "2026-11-30" });
   assert.equal(c.end, "2026-11-24"); assert.ok(c.note);
