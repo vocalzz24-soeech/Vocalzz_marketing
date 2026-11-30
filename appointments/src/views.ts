@@ -12,7 +12,9 @@ const TIME_SLOTS = timeSlots(10, 20);
 
 type H = ReturnType<typeof html>;
 
-const CSS = `
+/** Short content hash of CSS, so /app.css can be cached for a long time and still update when CSS changes. */
+export const cssVersion = (css: string) => { let h = 0; for (let i = 0; i < css.length; i++) h = (h * 31 + css.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+export const CSS = `
 :root{--bg:#f4f7fb;--card:#fff;--ink:#0b1220;--muted:#5b6474;--line:#dfe6ef;--brand:#1f6fd1;--brand-ink:#fff;--bar:#0b1220;--bar-ink:#fff;--wk-bg:#fff1e6;--wk-line:#f5b27a;--wk-ink:#c2410c;--warn:#b45309;--bad:#b91c1c;--ok:#15803d}
 @media (prefers-color-scheme:dark){:root{--bg:#070b14;--card:#111827;--ink:#e8eef7;--muted:#9aa6b8;--line:#243044;--brand:#5aa2f0;--brand-ink:#04101f;--bar:#000;--bar-ink:#fff;--wk-bg:#2a1608;--wk-line:#9a4d18;--wk-ink:#fdba74;--warn:#f59e0b;--bad:#f87171;--ok:#4ade80}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
@@ -111,6 +113,7 @@ button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips label{font-weight:400;margin:0;display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
 `;
+const CSS_VERSION = cssVersion(CSS);
 
 export function layout(title: string, user: User | null, body: H | string, flash?: { type: "ok" | "error"; text: string }) {
   return html`<!doctype html>
@@ -119,7 +122,7 @@ export function layout(title: string, user: User | null, body: H | string, flash
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0b1220">
 <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Vocalzz"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<style>${raw(CSS)}</style>
+<link rel="stylesheet" href="/app.css?v=${CSS_VERSION}">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function () {});</script>
 <meta name="turbo-cache-control" content="no-cache"><meta name="turbo-prefetch" content="false">
 <script>

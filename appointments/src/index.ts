@@ -1,4 +1,5 @@
 import { Hono, type Context } from "hono";
+import { CSS as APP_CSS } from "./views.ts";
 import { getCookie, setCookie, deleteCookie } from "hono/cookie";
 import { html } from "hono/html";
 import type { Env } from "./env.ts";
@@ -49,8 +50,11 @@ app.use("*", async (c, next) => {
   c.header("X-Frame-Options", "DENY");
   c.header("Referrer-Policy", "same-origin");
   c.header("X-Content-Type-Options", "nosniff");
-  c.header("Cache-Control", "no-store");
+  if (!c.res.headers.has("Cache-Control")) c.header("Cache-Control", "no-store");
 });
+
+// App stylesheet: same on every page, so the browser keeps it instead of downloading it again with each page.
+app.get("/app.css", (c) => c.body(APP_CSS, 200, { "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=31536000, immutable" }));
 
 // --- Flash messages via a short-lived cookie ---------------------------------------------
 type Flash = { type: "ok" | "error"; text: string };
