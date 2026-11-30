@@ -18,6 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import build_pages as bp  # noqa: E402
 
 PHOTOS = Path(__file__).resolve().parent / "photos"
+PREVIEW = True
+FLAG = '<p class="lp-flag">PREVIEW ONLY · {} · Not live.</p>'
 
 BASE = """
 .lp{--ink2:#1f2547}
@@ -98,6 +100,20 @@ THEMES = {
 }
 
 
+LT_FAQS = [
+    ("Mera 2 saal ka baccha nahi bolta. Kya yeh normal hai?", "Children grow at different speeds, but most 2 year olds use many single words and are starting to join two. If yours isn't, a play-based assessment helps you understand why and what to do next."),
+    ("Will my child enjoy it?", "Sessions are built around games, toys and songs, so most children see it as play time. We go at your child's pace."),
+    ("Is screen time the reason?", "Too much screen time can mean fewer chances to talk and play together. Reducing it often helps, but there's usually more than one reason, so we start with an assessment."),
+    ("Do you offer home or online sessions?", "Yes: home sessions in parts of Noida and Greater Noida (depending on therapist availability), and online sessions with a parent joining."),
+]
+ST_FAQS = [
+    ("Can stammering (हकलाना) be cured?", "There is no honest guarantee of a cure. Therapy can help many children and adults speak more easily, stammer with less struggle, and feel more confident in daily life."),
+    ("Main thoda hakla ta hoon, important baat karte waqt zyada atakta hoon. Confidence kaise aayega?", "That's very common. Practising techniques in calm situations first, then in harder ones like calls or meetings, often builds confidence step by step. We plan this with you."),
+    ("Is online stammering therapy possible?", "Yes. Many teens and adults practise well online, because practising at home or at work is part of the therapy. Children usually need a parent to join."),
+    ("What should parents do when their child stammers?", "Stay calm, keep eye contact and let them finish without completing words for them. Avoid saying \"slow down\". We'll give you specific tips after the assessment."),
+]
+
+
 def img(name, alt, sizes="(min-width: 900px) 480px, 100vw", lazy=True):
     return (f'<img src="/photos/lp/{name}-1200.webp" srcset="/photos/lp/{name}-640.webp 640w, /photos/lp/{name}-1200.webp 1200w" '
             f'sizes="{sizes}" width="1200" height="1200" {"loading=\"lazy\" " if lazy else "fetchpriority=\"high\" "}decoding="async" alt="{bp.esc(alt)}">')
@@ -142,7 +158,7 @@ def late_talkers():
     signs = ["Says no words yet, or very few", "Doesn't point to show you things", "Doesn't join two words (\"more milk\", \"papa go\")",
              "Uses gestures or pulls you instead of words", "Family finds their speech hard to understand", "Stopped using words they used to say"]
     return f"""<style>{BASE}{THEMES["playful"]}</style><div class="lp">
-<p class="lp-flag">PREVIEW ONLY · Late Talkers pilot (playful style). Not live.</p>
+{FLAG.format("Late Talkers pilot (playful style)") if PREVIEW else ""}
 {hero("🎈 Play · Talk · Grow", '<span class="c1">Little words</span> <span class="c2">start</span> <span class="c3">with play!</span>',
       "Is your toddler taking a little longer to talk? At Vocalzz, children learn to talk through games, songs, picture cards and play, with an RCI-registered speech therapist who keeps every visit playful. You get easy play ideas to try at home too.",
       wa_text, "flashcards", "A therapist playing a picture-card game with a child at Vocalzz")}
@@ -173,12 +189,7 @@ def late_talkers():
         ("Play together 🎲", "Your child plays while our therapist gently observes how they understand and communicate."),
         ("Your play plan 🌱", "Simple goals in plain words, and fun activities to try at home from day one.")])}
 
-<section class="lp-sec"><h2>🤔 Parents often ask</h2>{bp.faq_html([
-    ("Mera 2 saal ka baccha nahi bolta. Kya yeh normal hai?", "Children grow at different speeds, but most 2 year olds use many single words and are starting to join two. If yours isn't, a play-based assessment helps you understand why and what to do next."),
-    ("Will my child enjoy it?", "Sessions are built around games, toys and songs, so most children see it as play time. We go at your child's pace."),
-    ("Is screen time the reason?", "Too much screen time can mean fewer chances to talk and play together. Reducing it often helps, but there's usually more than one reason, so we start with an assessment."),
-    ("Do you offer home or online sessions?", "Yes: home sessions in parts of Noida and Greater Noida (depending on therapist availability), and online sessions with a parent joining."),
-])}</section>
+<section class="lp-sec"><h2>🤔 Parents often ask</h2>{bp.faq_html(LT_FAQS)}</section>
 {end("Let's play, talk and grow together 🌈", "Send us your child's age and what you've noticed. We reply on WhatsApp 7 days a week.", wa_text)}
 </div>
 <script>
@@ -204,7 +215,7 @@ def late_talkers():
 def stammering():
     wa_text = "Hi Vocalzz, I'd like to know about stammering therapy. Age: "
     return f"""<style>{BASE}{THEMES["calm"]}</style><div class="lp">
-<p class="lp-flag">PREVIEW ONLY · Stammering pilot (calm style). Not live.</p>
+{FLAG.format("Stammering pilot (calm style)") if PREVIEW else ""}
 {hero("Stammering · Stuttering · हकलाना", "Speak with more ease and confidence",
       "Stammering is common and it's nobody's fault. With an RCI-registered speech therapist, children, teens and adults learn practical ways to speak more easily, and practise for real situations like class, phone calls and interviews. At our Sector 137 clinic or online.",
       wa_text, "waiting-room", "The calm waiting area at Vocalzz, Sector 137")}
@@ -227,12 +238,7 @@ def stammering():
         ("Assessment", "A relaxed conversation to understand the stammer, the situations that are hardest, and your goals."),
         ("Your practice plan", "Techniques to practise between sessions, at the clinic or online, reviewed with you regularly.")])}
 
-<section class="lp-sec"><h2>Questions people ask</h2>{bp.faq_html([
-    ("Can stammering (हकलाना) be cured?", "There is no honest guarantee of a cure. Therapy can help many children and adults speak more easily, stammer with less struggle, and feel more confident in daily life."),
-    ("Main thoda hakla ta hoon, important baat karte waqt zyada atakta hoon. Confidence kaise aayega?", "That's very common. Practising techniques in calm situations first, then in harder ones like calls or meetings, often builds confidence step by step. We plan this with you."),
-    ("Is online stammering therapy possible?", "Yes. Many teens and adults practise well online, because practising at home or at work is part of the therapy. Children usually need a parent to join."),
-    ("What should parents do when their child stammers?", "Stay calm, keep eye contact and let them finish without completing words for them. Avoid saying \"slow down\". We'll give you specific tips after the assessment."),
-])}</section>
+<section class="lp-sec"><h2>Questions people ask</h2>{bp.faq_html(ST_FAQS)}</section>
 {end("Take the first step", "Send us the age and your main concern. We reply on WhatsApp 7 days a week.", wa_text)}
 </div>"""
 
@@ -250,6 +256,23 @@ def build(out: Path):
                 [("Home", "/"), ("Stammering Therapy", "/stammering-therapy/")], stammering(), [])
     finally:
         bp.ROOT = old
+
+
+def build_live():
+    """Publish: overwrite /child-not-talking/ and /stammering-therapy/ in public/ (same URLs as before)."""
+    global PREVIEW
+    PREVIEW = False
+    dst = bp.ROOT / "photos" / "lp"
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in PHOTOS.glob("*.webp"):
+        shutil.copy(f, dst / f.name)
+    svc = {s["slug"]: s for s in bp.SERVICES}
+    for slug, body, faqs in [("child-not-talking", late_talkers(), LT_FAQS), ("stammering-therapy", stammering(), ST_FAQS)]:
+        s = svc[slug]
+        schema = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": s["h1"], "url": f"{bp.SITE}/{slug}/",
+                   "about": {"@type": "MedicalTherapy", "name": s["name"]}, "provider": bp.CLINIC, "inLanguage": "en-IN"},
+                  bp.faq_schema(faqs)]
+        bp.page(f"/{slug}/", s["title"], s["desc"], [("Home", "/"), ("Services", "/services/"), (s["name"], f"/{slug}/")], body, schema)
 
 
 if __name__ == "__main__":

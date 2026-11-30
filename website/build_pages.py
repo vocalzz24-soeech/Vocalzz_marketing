@@ -669,6 +669,10 @@ def build_sitemap():
 if __name__ == "__main__":
     for s in SERVICES:
         build_service(s)
+    import sys as _sys  # new-design landing pages (drafts/lp_template.py) replace the plain versions at the same URLs
+    _sys.path.insert(0, str(Path(__file__).resolve().parent / "drafts"))
+    import lp_template
+    lp_template.build_live()
     build_services_index()
     build_about()
     build_contact()
