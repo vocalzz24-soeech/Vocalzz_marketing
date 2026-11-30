@@ -70,7 +70,7 @@ THEMES = {
 .lp-signs button.sel,.lp-ages button:hover,.lp-signs button:hover{border-color:#4fb3ff}.lp-signs button.sel::before{content:"✅ "}
 .lp-q{display:none}.lp-q.on{display:block}
 .lp-res{background:#fff6c9;border-radius:16px;padding:14px;font-weight:700;margin-bottom:12px;text-align:center}
-.lp-room{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}@media (min-width:800px){.lp-room{grid-template-columns:repeat(4,1fr)}}
+.lp-room{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}@media (min-width:800px){.lp-room{grid-template-columns:repeat(3,1fr)}}
 .lp-room figure{margin:0;background:#fff;padding:8px 8px 12px;border-radius:14px;box-shadow:0 8px 18px rgba(31,37,71,.12)}
 .lp-room figure:nth-child(odd){transform:rotate(-1.5deg)}.lp-room figure:nth-child(even){transform:rotate(1.5deg)}
 .lp-room img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
@@ -165,7 +165,6 @@ def late_talkers():
 <section class="lp-sec"><h2>📸 A peek inside</h2><div class="lp-room">
 <figure>{img("play-room", "The colourful Vocalzz play room", sizes="(min-width:800px) 25vw, 50vw")}<figcaption>Our play room 🌈</figcaption></figure>
 <figure>{img("sensory-room", "The Vocalzz sensory room", sizes="(min-width:800px) 25vw, 50vw")}<figcaption>Sensory room 🤸</figcaption></figure>
-<figure>{img("flashcards", "Picture-card play at Vocalzz", sizes="(min-width:800px) 25vw, 50vw")}<figcaption>Picture-card time 🥕</figcaption></figure>
 <figure>{img("waiting-room", "The Vocalzz waiting area", sizes="(min-width:800px) 25vw, 50vw")}<figcaption>Comfy waiting area 🛋️</figcaption></figure>
 </div></section>
 
@@ -208,7 +207,7 @@ def stammering():
 <p class="lp-flag">PREVIEW ONLY · Stammering pilot (calm style). Not live.</p>
 {hero("Stammering · Stuttering · हकलाना", "Speak with more ease and confidence",
       "Stammering is common and it's nobody's fault. With an RCI-registered speech therapist, children, teens and adults learn practical ways to speak more easily, and practise for real situations like class, phone calls and interviews. At our Sector 137 clinic or online.",
-      wa_text, "dr-tanu", "Dr. Tanu Garg at her desk at Vocalzz")}
+      wa_text, "waiting-room", "The calm waiting area at Vocalzz, Sector 137")}
 
 <section class="lp-sec"><h2>Is it a phase, or time for advice?</h2><p class="lp-sub">Many young children repeat words while their language grows quickly. Here's a simple guide.</p>
 <div class="lp-vs">
