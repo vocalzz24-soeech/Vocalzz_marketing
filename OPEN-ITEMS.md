@@ -142,6 +142,11 @@ Also open: add Google Ads funds (urgent), 6 leads to match, budget step plan (�
 - [ ] Check the third listing "Vocalzz -Rehabilitation clinic" (seen in Windsor, locations/13587561885596827742) — whose account owns it; fold into the duplicate clean-up
 
 ### Automatic WhatsApp messages (API)
+- [x] 29 Nov: WhatsApp display name "Vocalzz Speech & Audio" APPROVED (owner). Test still shows the NUMBER in the chat header: normal WhatsApp behaviour (name shows only if the patient saved the contact, or for Meta Verified / Official Business Account); name appears inside Profile. New names can take 24–48 h to show
+- [ ] Owner: tap "Profile" in the test chat after 48 h and confirm the name shows there; if not, Claude checks the number via Meta API
+- [ ] Owner (5 min, free): complete the WhatsApp business profile for 88263 34323 (WhatsApp Manager → Phone numbers → ⚙ → Profile): logo as profile photo; About "Appointment updates from Vocalzz Speech & Audio, Sector 137, Noida. Reply on +91 99106 71188."; Description "Speech therapy, occupational therapy, special education and voice therapy for children and adults. Tower E-004, Logix Blossom County, Sector 137, Noida."; website https://vocalzz.com; email contactus@vocalzz.com
+- [ ] Next template update (needs Meta re-approval): add "Save this number as Vocalzz to get your reminders" to the confirmation message
+- [ ] PARKED: Meta Verified for Business (paid; shows name/badge) — decide later. Official Business Account (green tick) not realistic now
 - [x] 24 Nov: Meta developer account registered (Ayush's profile, verified via 88002 30240); app "Vocalzz Appointments" created in portfolio Vocalzz Speech & Audio (WhatsApp use case). Next: API Setup → add 88263 34323
 - [x] 24 Nov: API SIM bought: +91 88263 34323 (automatic messages only; no WhatsApp app on it; keep it recharged)
 - [x] 24 Nov: new WhatsApp Business Account "Vocalzz Speech & Audio" (ID 1159744520344325) created; +91 88263 34323 added and shows "Registered"; Phone Number ID 1463521223511569 (not secret; goes into Cloudflare secret WHATSAPP_PHONE_NUMBER_ID). Webhooks skipped (app only sends)
