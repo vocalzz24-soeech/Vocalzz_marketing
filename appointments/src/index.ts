@@ -31,7 +31,7 @@ import {
 } from "./notify.ts";
 import {
   appointmentPage, loginPage, messagesPage, newAppointmentPage, patientsPage, schedulePage,
-  setupPage, therapistsPage, patientEditPage, therapistEditPage, holidaysPage, patientSummaryPage, SERVICES, consultBanner, type ApptForm, type ConsultState, type NewPatientForm, type CommentRow, type MessageRow, type PatientNote, type PatientRow, type TherapistRow, adMatchPage,
+  setupPage, therapistsPage, patientEditPage, therapistEditPage, holidaysPage, patientSummaryPage, SERVICES, consultBanner, type ApptForm, type ConsultState, type NewPatientForm, type CommentRow, type MessageRow, type PatientNote, type PatientProgress, type PatientRow, type TherapistRow, adMatchPage,
 } from "./views.ts";
 
 type AppEnv = { Bindings: Env; Variables: { user: User } };
@@ -928,6 +928,38 @@ async function latestNotes(env: Env): Promise<Map<number, PatientNote>> {
   } catch { return new Map(); }
 }
 
+const cleanVisitPref = (v: string | undefined) => (v && ["clinic", "home", "online", "any"].includes(v) ? v : null);
+
+/** Per patient: consultation/session counts from the schedule and payments from bills (fully paid bills only). */
+async function patientProgress(env: Env): Promise<Map<number, PatientProgress>> {
+  const now = new Date().toISOString();
+  const out = new Map<number, PatientProgress>();
+  const get = (id: number) => { let p = out.get(id); if (!p) { p = { consultBooked: 0, consultDone: 0, sessionsBooked: 0, sessionsDone: 0, consultPaid: 0, sessionsPaid: 0, due: 0, bills: 0 }; out.set(id, p); } return p; };
+  const { results: a } = await env.DB.prepare(
+    `SELECT patient_id AS id,
+       SUM(CASE WHEN service = ?1 AND status = 'booked' AND start_utc > ?2 THEN 1 ELSE 0 END) AS cb,
+       SUM(CASE WHEN service = ?1 AND status = 'completed' THEN 1 ELSE 0 END) AS cd,
+       SUM(CASE WHEN service != ?1 AND status = 'booked' AND start_utc > ?2 THEN 1 ELSE 0 END) AS sb,
+       SUM(CASE WHEN service != ?1 AND status = 'completed' THEN 1 ELSE 0 END) AS sd
+     FROM appointments GROUP BY patient_id`,
+  ).bind(CONSULTATION, now).all<{ id: number; cb: number; cd: number; sb: number; sd: number }>();
+  for (const r of a) Object.assign(get(r.id), { consultBooked: r.cb, consultDone: r.cd, sessionsBooked: r.sb, sessionsDone: r.sd });
+  try {
+    const { results: b } = await env.DB.prepare(
+      `SELECT b.patient_id AS id,
+         SUM(CASE WHEN b.paid >= b.total AND (i.service = ?1 OR lower(i.description) LIKE '%consult%') THEN i.quantity ELSE 0 END) AS cp,
+         SUM(CASE WHEN b.paid >= b.total AND NOT (COALESCE(i.service, '') = ?1 OR lower(i.description) LIKE '%consult%') THEN i.quantity ELSE 0 END) AS sp
+       FROM bills b JOIN bill_items i ON i.bill_id = b.id WHERE b.cancelled_at IS NULL AND b.patient_id IS NOT NULL GROUP BY b.patient_id`,
+    ).bind(CONSULTATION).all<{ id: number; cp: number; sp: number }>();
+    for (const r of b) Object.assign(get(r.id), { consultPaid: r.cp, sessionsPaid: r.sp });
+    const { results: d } = await env.DB.prepare(
+      `SELECT patient_id AS id, COUNT(*) AS n, SUM(CASE WHEN paid < total THEN total - paid ELSE 0 END) AS due FROM bills WHERE cancelled_at IS NULL AND patient_id IS NOT NULL GROUP BY patient_id`,
+    ).all<{ id: number; n: number; due: number }>();
+    for (const r of d) Object.assign(get(r.id), { due: r.due, bills: r.n });
+  } catch { /* billing tables missing */ }
+  return out;
+}
+
 async function renderPatients(c: C, q: string, flash?: Flash, form?: NewPatientForm, status = 200) {
   const v = c.req.query("view") ?? "all";
   const view = (PATIENT_VIEWS as readonly string[]).includes(v) ? v : "all";
@@ -936,7 +968,7 @@ async function renderPatients(c: C, q: string, flash?: Flash, form?: NewPatientF
   const range = patientDateRange(istDay(new Date()), c.req.query("added") ?? "all", c.req.query("from"), c.req.query("to"));
   const list = await patientsForPage(c.env, q, view, sort, range);
   return c.html(patientsPage(c.get("user"), list.results, q, flash, new Set((await followUps(c.env)).map((f) => f.id)), {
-    therapists: await therapistList(c.env), defaultDuration: Number(c.env.DEFAULT_DURATION_MIN), consultDuration: consultMin(c.env), consults: await consultStates(c.env), form, open: !!form, view, sort, counts: list.counts, range, notes: await latestNotes(c.env), today: istDay(new Date()),
+    therapists: await therapistList(c.env), defaultDuration: Number(c.env.DEFAULT_DURATION_MIN), consultDuration: consultMin(c.env), consults: await consultStates(c.env), form, open: !!form, view, sort, counts: list.counts, range, notes: await latestNotes(c.env), today: istDay(new Date()), progress: await patientProgress(c.env),
   }), status as 200);
 }
 
@@ -945,7 +977,7 @@ app.get("/patients", adminOnly, async (c) => renderPatients(c, (c.req.query("q")
 app.post("/patients", adminOnly, async (c) => {
   const body = await c.req.parseBody();
   const f: NewPatientForm = Object.fromEntries(
-    ["name", "guardian_name", "phone", "whatsapp_consent", "notes", "source", "enquiry_date", "enquiry_time", "contact_channel", "self", "is_new", "therapist_id", "date", "time", "duration"].map((k) => [k, str(body[k])]),
+    ["name", "guardian_name", "phone", "whatsapp_consent", "notes", "source", "enquiry_date", "enquiry_time", "contact_channel", "visit_pref", "self", "is_new", "therapist_id", "date", "time", "duration"].map((k) => [k, str(body[k])]),
   );
   const again = (text: string) => renderPatients(c, "", { type: "error", text }, f, 400);
   const phone = normalisePhone(f.phone ?? "");
@@ -969,6 +1001,7 @@ app.post("/patients", adminOnly, async (c) => {
     isNew ? "consultation" : "active", new Date().toISOString(), cleanSource(f.source), cleanDate(f.enquiry_date), cleanChannel(f.contact_channel)).run();
   const patientId = Number(res.meta.last_row_id);
   if (cleanTime(f.enquiry_time)) await c.env.DB.prepare("UPDATE patients SET enquiry_time = ? WHERE id = ?").bind(cleanTime(f.enquiry_time), patientId).run();
+  if (cleanVisitPref(f.visit_pref)) await c.env.DB.prepare("UPDATE patients SET visit_pref = ? WHERE id = ?").bind(cleanVisitPref(f.visit_pref), patientId).run();
 
   if (!isNew) return redirectWith(c, `/appointments/new?patient_id=${patientId}`, { type: "ok", text: `${f.name} added. Book their sessions below.` });
   if (!bookNow || !slot || "error" in slot) {
@@ -1138,9 +1171,9 @@ app.post("/patients/:id", adminOnly, async (c) => {
   const f = await c.req.parseBody();
   const phone = normalisePhone(str(f.phone));
   if (!str(f.name) || !phone) return redirectWith(c, `/patients/${id}/edit`, { type: "error", text: "Enter the patient's name and a valid 10-digit mobile number." });
-  await c.env.DB.prepare("UPDATE patients SET name = ?, guardian_name = ?, phone = ?, whatsapp_consent = ?, notes = ?, source = ?, enquiry_date = ?, contact_channel = ?, enquiry_time = ? WHERE id = ?")
+  await c.env.DB.prepare("UPDATE patients SET name = ?, guardian_name = ?, phone = ?, whatsapp_consent = ?, notes = ?, source = ?, enquiry_date = ?, contact_channel = ?, enquiry_time = ?, visit_pref = ? WHERE id = ?")
     .bind(str(f.name).slice(0, 80), str(f.self) ? null : str(f.guardian_name).slice(0, 80) || null, phone, f.whatsapp_consent ? 1 : 0, str(f.notes).slice(0, 200) || null,
-      cleanSource(str(f.source)), cleanDate(str(f.enquiry_date)), cleanChannel(str(f.contact_channel)), cleanTime(str(f.enquiry_time)), id).run();
+      cleanSource(str(f.source)), cleanDate(str(f.enquiry_date)), cleanChannel(str(f.contact_channel)), cleanTime(str(f.enquiry_time)), cleanVisitPref(str(f.visit_pref)), id).run();
   return redirectWith(c, "/patients", { type: "ok", text: `${str(f.name)} updated.` });
 });
 

@@ -233,7 +233,33 @@ export function setupPage(error?: string) {
 export interface TherapistRow { id: number; name: string; phone: string; specialty: string | null; active: number; has_login: number; deleted_at?: string | null }
 export interface PatientRow { id: number; name: string; guardian_name: string | null; phone: string; whatsapp_consent: number; notes: string | null; stage?: string;
   source?: string | null; enquiry_date?: string | null; contact_channel?: string | null; hold_status?: string | null; added_on?: string | null;
-  enquiry_time?: string | null; ad_group?: string | null; ad_click_type?: string | null; ad_match?: string | null }
+  enquiry_time?: string | null; visit_pref?: string | null; ad_group?: string | null; ad_click_type?: string | null; ad_match?: string | null }
+
+/** Schedule and payment counts for one patient (Patients list). */
+export interface PatientProgress { consultBooked: number; consultDone: number; sessionsBooked: number; sessionsDone: number; consultPaid: number; sessionsPaid: number; due: number; bills: number }
+export const VISIT_PREFS: [string, string][] = [["clinic", "Clinic"], ["home", "Home visits"], ["online", "Online"], ["any", "Any / not sure"]];
+const visitLabel = (v: string | null | undefined) => VISIT_PREFS.find(([k]) => k === v)?.[1] ?? "";
+function visitField(v: string | null | undefined) {
+  return html`<label for="visit_pref">Therapy wanted at</label>
+<select id="visit_pref" name="visit_pref"><option value="">Not asked yet</option>${VISIT_PREFS.map(([k, l]) => html`<option value="${k}" ${k === v ? "selected" : ""}>${l}</option>`)}</select>`;
+}
+/** Where the patient is in their journey, worked out from the schedule. */
+export function journey(p: { stage?: string }, g: PatientProgress | undefined): { label: string; tone: string } {
+  const x = g ?? { consultBooked: 0, consultDone: 0, sessionsBooked: 0, sessionsDone: 0 } as PatientProgress;
+  if (p.stage === "closed") return { label: "Not going ahead", tone: "cancelled" };
+  if (x.sessionsDone > 0) return { label: `In therapy · ${x.sessionsDone} session${x.sessionsDone === 1 ? "" : "s"} done${x.sessionsBooked ? ` · ${x.sessionsBooked} upcoming` : " · no upcoming session"}`, tone: x.sessionsBooked ? "completed" : "no_show" };
+  if (x.sessionsBooked > 0) return { label: `Sessions booked (${x.sessionsBooked}) · not started yet`, tone: "consult" };
+  if (x.consultBooked > 0) return { label: "Consultation booked", tone: "consult" };
+  if (x.consultDone > 0 || p.stage === "active") return { label: "Consultation done · sessions not booked", tone: "no_show" };
+  return { label: "Consultation not booked", tone: "no_show" };
+}
+const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+function paymentLine(g: PatientProgress | undefined) {
+  if (!g || (!g.bills && !g.consultDone && !g.sessionsDone)) return html`<span>Payment <b>none recorded</b></span>`;
+  const consult = g.consultPaid > 0 ? "paid ✓" : g.consultDone > 0 ? "not paid" : "–";
+  const left = g.sessionsPaid - g.sessionsDone;
+  return html`<span>Consultation <b>${consult}</b></span><span>Sessions paid <b>${g.sessionsPaid}</b> · done <b>${g.sessionsDone}</b>${g.sessionsPaid || g.sessionsDone ? html` · <b style="color:${left < 0 ? "var(--bad)" : "inherit"}">${left >= 0 ? `${left} prepaid left` : `${-left} unpaid`}</b>` : ""}</span>${g.due > 0 ? html`<span>Due <b style="color:var(--bad)">${inr(g.due)}</b></span>` : ""}`;
+}
 
 /** One conversation note about a patient (call, WhatsApp chat, visit) with an optional next follow-up date. */
 export interface PatientNote { id: number; patient_id: number; body: string; next_followup: string | null; next_followup_time?: string | null; created_at: string; by_name: string | null }
@@ -641,7 +667,7 @@ export function messageTable(messages: MessageRow[]) {
   })}</div>`;
 }
 
-export interface NewPatientForm { enquiry_time?: string; name?: string; guardian_name?: string; phone?: string; whatsapp_consent?: string; notes?: string; source?: string; enquiry_date?: string; contact_channel?: string; self?: string;
+export interface NewPatientForm { enquiry_time?: string; visit_pref?: string; name?: string; guardian_name?: string; phone?: string; whatsapp_consent?: string; notes?: string; source?: string; enquiry_date?: string; contact_channel?: string; self?: string;
   is_new?: string; therapist_id?: string; date?: string; time?: string; duration?: string }
 
 /** "How did you hear about us?" and first-contact date, shared by the add and edit forms. */
@@ -666,7 +692,8 @@ export type ConsultState = Map<number, string | null>;
 
 export function patientsPage(user: User, patients: PatientRow[], q: string, flash?: { type: "ok" | "error"; text: string }, flagged: Set<number> = new Set(),
   opts: { therapists?: TherapistRow[]; defaultDuration?: number; consultDuration?: number; consults?: ConsultState; form?: NewPatientForm; open?: boolean; view?: string; sort?: string; counts?: Record<string, number>; range?: { key: string; from?: string; to?: string };
-    notes?: Map<number, PatientNote>; today?: string } = {}) {
+    notes?: Map<number, PatientNote>; today?: string; progress?: Map<number, PatientProgress> } = {}) {
+  const progress = opts.progress ?? new Map<number, PatientProgress>();
   const notes = opts.notes ?? new Map<number, PatientNote>();
   const today = opts.today ?? istDay(new Date());
   const f = opts.form ?? {};
@@ -695,6 +722,7 @@ export function patientsPage(user: User, patients: PatientRow[], q: string, flas
 They agreed to get appointment messages on WhatsApp</label>
 <label for="notes">Admin note (optional, no medical details)</label><input id="notes" name="notes" maxlength="200" value="${f.notes ?? ""}">
 ${sourceFields(f.source, fresh ? istDay(new Date()) : f.enquiry_date, f.contact_channel, f.enquiry_time)}
+${visitField(f.visit_pref)}
 <div class="repeat-box consult-box">
 <label class="repeat-toggle"><input type="checkbox" id="is_new" name="is_new" value="1" ${isNew ? "checked" : ""}> <span>New patient: first visit is a consultation</span></label>
 <p class="muted" style="margin:4px 0 0">Untick only for someone who is already in therapy with us.</p>
@@ -739,6 +767,7 @@ ${patientFilters(q, opts.view ?? "all", opts.sort ?? "newest", opts.counts ?? {}
 .pcard .pactions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
 .pcard .pactions form{margin:0}.pcard .pactions .btn,.pcard .pactions button{margin:0}.pcard .pactions button.small{padding:4px 12px;font-size:14px}
 .pcard .pactions .push{margin-left:auto}
+.pcard .pprog{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:var(--muted)}.pcard .pprog b{color:var(--ink)}.pcard .pprog .badge{font-size:12px;font-weight:700}
 .pcard .pnote{grid-column:1/-1;background:var(--bg);border-left:3px solid var(--brand);border-radius:8px;padding:8px 10px;font-size:14px}
 .pcard .pnote .ptext{white-space:pre-wrap;margin:2px 0 0;color:var(--ink)}.pcard .pnote.none{border-left-color:var(--line);color:var(--muted)}
 @media (max-width:560px){.pcard{grid-template-columns:1fr}.pcard .pstatus{justify-self:start}.pcard .pactions .push{margin-left:0}}
@@ -752,8 +781,10 @@ ${patients.map((p) => html`<div class="pcard">
 ${p.guardian_name ? html`<span>Parent <b>${p.guardian_name}</b></span>` : ""}
 <span>WhatsApp <b>+${p.phone}</b></span>
 ${p.source || p.contact_channel ? html`<span>${p.source ? `via ${sourceLabel(p.source)}` : ""}${p.source && p.contact_channel ? " · " : ""}${p.contact_channel ? channelLabel(p.contact_channel) : ""}</span>` : ""}
+${p.visit_pref ? html`<span>Wants <b>${visitLabel(p.visit_pref)}</b></span>` : ""}
 ${p.ad_group ? html`<span>Ad <b>${p.ad_group}</b> · ${clickTypeLabel(p.ad_click_type)}${p.ad_match === "confirmed" ? "" : " (likely)"}</span>` : ""}
 </div>
+<div class="pprog">${(() => { const j = journey(p, progress.get(p.id)); return html`<span class="badge ${j.tone}">${j.label}</span>`; })()}${paymentLine(progress.get(p.id))}</div>
 ${(() => { const n = notes.get(p.id); return n
     ? html`<div class="pnote"><div class="muted"><strong style="color:var(--ink)">Last conversation</strong> · ${noteWhen(n)} ${followupTag(n.next_followup, today, n.next_followup_time)}</div><p class="ptext">${n.body}</p></div>`
     : html`<div class="pnote none">No conversation noted yet.</div>`; })()}
@@ -761,6 +792,7 @@ ${(() => { const n = notes.get(p.id); return n
 ${noteButton(p)}
 <a class="btn secondary small" href="/patients/${p.id}/summary">History</a>
 <a class="btn secondary small" href="/patients/${p.id}/edit">Edit</a>
+<a class="btn secondary small" href="/bills/new?patient_id=${p.id}">+ Payment / bill</a>
 ${p.source === "google_ads" && !p.ad_group ? html`<a class="btn secondary small" href="/patients/${p.id}/ad-match">Match ad click</a>` : ""}
 <form method="post" action="/patients/${p.id}/consent"><button class="secondary small" name="value" value="${p.whatsapp_consent ? "0" : "1"}" title="Tap to change">WhatsApp consent: ${p.whatsapp_consent ? "Yes" : "No"}</button></form>
 ${p.stage === "consultation" && !consults.get(p.id) ? html`<a class="btn secondary small" href="/patients/${p.id}/summary#consult-done">Consultation already done?</a>` : ""}
@@ -849,6 +881,7 @@ export function patientEditPage(user: User, p: PatientRow, flash?: { type: "ok" 
 They agreed to get appointment messages on WhatsApp</label>
 <label for="notes">Admin note (optional, no medical details)</label><input id="notes" name="notes" maxlength="200" value="${p.notes ?? ""}">
 ${sourceFields(p.source, p.enquiry_date, p.contact_channel, p.enquiry_time)}
+${visitField(p.visit_pref)}
 <p class="muted">Changes apply to future messages. Messages already sent are not changed.</p>
 <button>Save changes</button> <a class="btn secondary" href="/patients">Cancel</a>
 </form>
