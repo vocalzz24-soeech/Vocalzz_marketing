@@ -233,7 +233,7 @@ export function setupPage(error?: string) {
 export interface TherapistRow { id: number; name: string; phone: string; specialty: string | null; active: number; has_login: number; deleted_at?: string | null }
 export interface PatientRow { id: number; name: string; guardian_name: string | null; phone: string; whatsapp_consent: number; notes: string | null; stage?: string;
   source?: string | null; enquiry_date?: string | null; contact_channel?: string | null; hold_status?: string | null; added_on?: string | null;
-  enquiry_time?: string | null; visit_pref?: string | null; ad_group?: string | null; ad_click_type?: string | null; ad_match?: string | null }
+  enquiry_time?: string | null; visit_pref?: string | null; journey_tag?: string | null; ad_group?: string | null; ad_click_type?: string | null; ad_match?: string | null }
 
 /** Schedule and payment counts for one patient (Patients list). */
 export interface PatientProgress { consultBooked: number; consultDone: number; sessionsBooked: number; sessionsDone: number; consultPaid: number; sessionsPaid: number; due: number; bills: number }
@@ -254,15 +254,25 @@ export const JOURNEY: [string, string][] = [
  * consultation done and "Confirmed" (stage active) → Going ahead · sessions to book; consultation done, no answer yet → decision pending;
  * otherwise (incl. "In talks") → Consultation to book. "Follow up" (hold) is shown as a note on top.
  */
-export function journey(p: { stage?: string; hold_status?: string | null }, g: PatientProgress | undefined): { key: string; label: string; tone: string } {
+export function journey(p: { stage?: string; hold_status?: string | null; journey_tag?: string | null }, g: PatientProgress | undefined): { key: string; label: string; tone: string } {
   const x = g ?? { consultBooked: 0, consultDone: 0, sessionsBooked: 0, sessionsDone: 0 } as PatientProgress;
   if (p.stage === "closed") return { key: "closed", label: "Not going ahead", tone: "cancelled" };
-  if (x.sessionsDone > 0) return { key: "therapy", label: `In therapy · ${x.sessionsDone} session${x.sessionsDone === 1 ? "" : "s"} done${x.sessionsBooked ? ` · ${x.sessionsBooked} upcoming` : " · no upcoming session"}`, tone: x.sessionsBooked ? "completed" : "no_show" };
-  if (x.sessionsBooked > 0) return { key: "therapy", label: `Sessions booked (${x.sessionsBooked}) · not started yet`, tone: "consult" };
-  if (x.consultBooked > 0) return { key: "consult_booked", label: "Consultation booked", tone: "consult" };
-  if (p.stage === "active") return { key: "sessions_to_book", label: "Going ahead · sessions to book", tone: "no_show" };
-  if (x.consultDone > 0) return { key: "pending", label: "Consultation done · decision pending", tone: "no_show" };
-  return { key: "to_book", label: p.hold_status === "talking" ? "In talks · consultation to book" : "Consultation to book", tone: "no_show" };
+  // From the schedule
+  let auto: { key: string; label: string; tone: string };
+  if (x.sessionsDone > 0) auto = { key: "therapy", label: `In therapy · ${x.sessionsDone} session${x.sessionsDone === 1 ? "" : "s"} done${x.sessionsBooked ? ` · ${x.sessionsBooked} upcoming` : " · no upcoming session"}`, tone: x.sessionsBooked ? "completed" : "no_show" };
+  else if (x.sessionsBooked > 0) auto = { key: "therapy", label: `Sessions booked (${x.sessionsBooked}) · not started yet`, tone: "consult" };
+  else if (x.consultBooked > 0) auto = { key: "consult_booked", label: "Consultation booked", tone: "consult" };
+  else if (p.stage === "active") auto = { key: "sessions_to_book", label: "Going ahead · sessions to book", tone: "no_show" };
+  else if (x.consultDone > 0) auto = { key: "pending", label: "Consultation done · decision pending", tone: "no_show" };
+  else auto = { key: "to_book", label: p.hold_status === "talking" ? "In talks · consultation to book" : "Consultation to book", tone: "no_show" };
+  // A stage set by hand counts only if it is later than the schedule's
+  const rank = (k: string) => JOURNEY.findIndex(([key]) => key === k);
+  const tag = p.journey_tag;
+  if (tag && rank(tag) > rank(auto.key)) {
+    const label = JOURNEY.find(([k]) => k === tag)![1];
+    return { key: tag, label, tone: tag === "therapy" ? "completed" : tag === "consult_booked" ? "consult" : "no_show" };
+  }
+  return auto;
 }
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 function paymentLine(g: PatientProgress | undefined) {
@@ -852,11 +862,11 @@ ${range.key === "custom" ? html`<div style="flex:0 0 auto"><label for="from">Fro
 
 /** Patients list: one-tap status. Changing it submits straight away. */
 function statusSelect(p: PatientRow, g?: PatientProgress) {
-  const cur = p.stage === "closed" ? "closed" : p.hold_status === "hold" ? "hold" : p.hold_status === "talking" ? "talking" : "active";
+  const j = journey(p, g);
+  const cur = p.stage === "closed" ? "closed" : p.hold_status === "hold" ? "hold" : j.key;
   const opt = (v: string, l: string) => html`<option value="${v}" ${v === cur ? "selected" : ""}>${l}</option>`;
-  const auto = cur === "active" ? journey(p, g).label : "Clear (follow the schedule)";
   return html`<form method="post" action="/patients/${p.id}/status" style="margin:0"><select name="status" aria-label="Status of ${p.name}" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
-${opt("active", auto)}${opt("talking", "In talks · consultation to book")}${opt("hold", "Follow up")}${opt("closed", "Not going ahead")}</select><noscript><button class="secondary small">Save</button></noscript></form>`;
+${JOURNEY.filter(([k]) => k !== "closed").map(([k, l]) => opt(k, l))}${opt("hold", "Follow up")}${opt("closed", "Not going ahead")}${opt("auto", "↺ Reset to schedule")}</select><noscript><button class="secondary small">Save</button></noscript></form>`;
 }
 
 export function therapistsPage(user: User, therapists: TherapistRow[], flash?: { type: "ok" | "error"; text: string }) {

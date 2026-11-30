@@ -31,7 +31,7 @@ import {
 } from "./notify.ts";
 import {
   appointmentPage, loginPage, messagesPage, newAppointmentPage, patientsPage, schedulePage,
-  setupPage, therapistsPage, patientEditPage, therapistEditPage, holidaysPage, patientSummaryPage, SERVICES, consultBanner, type ApptForm, type ConsultState, type NewPatientForm, type CommentRow, type MessageRow, type PatientNote, type PatientProgress, type PatientRow, journey, type TherapistRow, adMatchPage,
+  setupPage, therapistsPage, patientEditPage, therapistEditPage, holidaysPage, patientSummaryPage, SERVICES, consultBanner, type ApptForm, type ConsultState, type NewPatientForm, type CommentRow, type MessageRow, type PatientNote, type PatientProgress, type PatientRow, journey, JOURNEY, type TherapistRow, adMatchPage,
 } from "./views.ts";
 
 type AppEnv = { Bindings: Env; Variables: { user: User } };
@@ -1011,23 +1011,34 @@ app.post("/patients", adminOnly, async (c) => {
 /** Patients page status: active (normal), talking, hold, closed (not going ahead). */
 app.post("/patients/:id/status", adminOnly, async (c) => {
   const id = Number(c.req.param("id"));
-  const status = str((await c.req.parseBody()).status);
+  let status = str((await c.req.parseBody()).status);
+  if (status === "active") status = "auto";
+  if (status === "talking") status = "to_book";
   const p = await c.env.DB.prepare("SELECT id, name, stage FROM patients WHERE id = ?").bind(id).first<{ id: number; name: string; stage: string }>();
-  if (!p || !["active", "talking", "hold", "closed"].includes(status)) return c.text("Bad request", 400);
+  const labels: Record<string, string> = { auto: "follow the schedule", hold: "Follow up", closed: "Not going ahead", ...Object.fromEntries(JOURNEY) };
+  if (!p || !labels[status]) return c.text("Bad request", 400);
   const now = new Date().toISOString();
-  if (status === "closed") {
-    await c.env.DB.prepare("UPDATE patients SET stage = 'closed', hold_status = NULL, stage_changed_at = ? WHERE id = ?").bind(now, id).run();
-  } else {
-    // Leaving "Not going ahead" reopens them as a new patient (consultation first), as before.
-    const stage = p.stage === "closed" ? "consultation" : p.stage;
-    await c.env.DB.prepare("UPDATE patients SET stage = ?, hold_status = ?, stage_changed_at = ? WHERE id = ?")
-      .bind(stage, status === "active" ? null : status, now, id).run();
+  const open = p.stage === "closed" ? "consultation" : p.stage; // leaving "Not going ahead" reopens as a new patient
+  // [stage, hold_status, journey_tag] for each choice. Booking rules follow stage/hold as before.
+  const set: Record<string, [string, string | null, string | null]> = {
+    auto: [open, null, null],
+    to_book: [open, "talking", "to_book"],
+    consult_booked: [open, null, "consult_booked"],
+    pending: ["consultation", null, "pending"],
+    sessions_to_book: ["active", null, "sessions_to_book"],
+    therapy: ["active", null, "therapy"],
+    hold: [open, "hold", null],
+    closed: ["closed", null, null],
+  };
+  const [stage, hold, tag] = set[status];
+  try {
+    await c.env.DB.prepare("UPDATE patients SET stage = ?, hold_status = ?, journey_tag = ?, stage_changed_at = ? WHERE id = ?").bind(stage, hold, tag, now, id).run();
+  } catch {
+    await c.env.DB.prepare("UPDATE patients SET stage = ?, hold_status = ?, stage_changed_at = ? WHERE id = ?").bind(stage, hold, now, id).run();
   }
-  const label = { active: "follow the schedule", talking: "In talks", hold: "Follow up", closed: "Not going ahead" }[status];
-  // Stay on the same tab / sort the change was made from.
   let back = "/patients";
   try { const r = new URL(c.req.header("referer") ?? ""); if (r.pathname === "/patients") back = r.pathname + r.search; } catch { /* no referer */ }
-  return redirectWith(c, back, { type: "ok", text: `${p.name}: status set to ${label}.` });
+  return redirectWith(c, back, { type: "ok", text: `${p.name}: status set to ${labels[status]}.` });
 });
 
 app.post("/patients/:id/stage", adminOnly, async (c) => {
