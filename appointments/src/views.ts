@@ -237,6 +237,42 @@ ${body}
   });
 })();
 </script>
+<div id="loading-pill" role="status" aria-live="polite" hidden style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:999;background:#0b1220;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)"></div>
+<script>
+// Loading indicator: appears if a page or a save takes more than 0.6 s, with a seconds counter, so a slow connection is visible.
+(function () {
+  var pill = document.getElementById("loading-pill"), timer = null, tick = null, t0 = 0;
+  function start() {
+    stop(); t0 = Date.now();
+    timer = setTimeout(function () {
+      pill.hidden = false;
+      var upd = function () { pill.textContent = "⏳ Loading… " + Math.round((Date.now() - t0) / 1000) + " s"; };
+      upd(); tick = setInterval(function () {
+        upd();
+        if (Date.now() - t0 > 45000) return stop();
+        if (Date.now() - t0 > 12000) pill.textContent = "⏳ Still loading… " + Math.round((Date.now() - t0) / 1000) + " s (slow connection?)";
+      }, 1000);
+    }, 600);
+  }
+  function stop() { clearTimeout(timer); clearInterval(tick); timer = tick = null; if (pill) pill.hidden = true; }
+  function failed() { stop(); pill.hidden = false; pill.textContent = "⚠️ No connection. Check Wi-Fi and try again."; setTimeout(function () { pill.hidden = true; }, 6000); }
+  document.addEventListener("turbo:visit", start);
+  document.addEventListener("turbo:submit-start", start);
+  document.addEventListener("turbo:load", stop);
+  document.addEventListener("turbo:submit-end", stop);
+  document.addEventListener("turbo:fetch-request-error", failed);
+  // Without the installed app (normal browser): show it on link taps and form submits too, until the new page appears.
+  if (!window.Turbo) {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (a && !a.target && a.origin === location.origin && !a.hasAttribute("download") && a.getAttribute("data-turbo") !== "false"
+        && a.pathname.indexOf(".pdf") < 0 && a.pathname.indexOf("/file") < 0 && a.getAttribute("href").charAt(0) !== "#") start();
+    });
+    document.addEventListener("submit", function (e) { if (!e.defaultPrevented) start(); });
+    window.addEventListener("pageshow", stop);
+  }
+})();
+</script>
 <p id="load-time" class="muted" style="text-align:center;font-size:11px;margin:16px 0 24px"></p>
 </body></html>`;
 }
