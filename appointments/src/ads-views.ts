@@ -1,7 +1,7 @@
 // "Google Ads" admin page: results of the clinic's own Google Ads account (read-only).
 import { html } from "hono/html";
 import type { User } from "./auth.ts";
-import { clickTypeLabel, type AdsRange, type AdsReport, type Metrics } from "./google-ads.ts";
+import { clickTypeLabel, type AdsRange, type AdsReport, type FundsEstimate, type Metrics } from "./google-ads.ts";
 import { shortDate } from "./report.ts";
 import { barChart, CSS, dayLabel } from "./seo-views.ts";
 import { layout } from "./views.ts";
@@ -46,12 +46,40 @@ ${leads.map((l) => html`<tr><td><a href="/patients/${l.id}/summary">${l.name}</a
 <p class="muted" style="margin:8px 0 0">These are real enquiries from the Patients page. Google's "Conversions" misses most calls, so this is the truer count.</p></div>`;
 }
 
-export function adsPage(user: User, r: AdsReport | null, opts: { range: AdsRange; today: string; earliest: string; configured: boolean; error?: string; leads?: AdLead[] }) {
+const BILLING_URL = "https://ads.google.com/aw/billing/summary?ocid=8682729984";
+const whenLabel = (at: string) => `${shortDate(at.slice(0, 10))}, ${(() => { const h = Number(at.slice(11, 13)), m = at.slice(14, 16); return `${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`; })()}`;
+
+/** Prepaid balance card: estimate from the last "Available funds" figure, today's spend, days left, and the update form. */
+function fundsCard(f: FundsEstimate | null, o: { error?: string; saved?: boolean; bad?: boolean }) {
+  const low = f && f.daysLeft !== null && f.daysLeft < 3;
+  const days = f?.daysLeft == null ? "–" : f.daysLeft < 1 ? "less than 1 day" : `about ${Math.floor(f.daysLeft)} day${Math.floor(f.daysLeft) === 1 ? "" : "s"}`;
+  return html`<div class="card" style="${low ? "border-color:var(--bad)" : ""}"><h2 style="margin-top:0">Ad funds (prepaid balance)</h2>
+${o.saved ? html`<div class="flash ok">Saved. The balance now starts from the figure you entered.</div>` : ""}
+${o.bad ? html`<div class="flash error">Please enter the amount as a number, e.g. 3500 or 980.38.</div>` : ""}
+${o.error ? html`<div class="flash error">Couldn't read spend from Google: ${o.error}</div>` : ""}
+${f ? html`<div class="tiles">
+<div class="tile"><span>Balance left (estimate)</span><b style="${low ? "color:var(--bad)" : ""}">${inr(Math.max(0, f.balance))}</b></div>
+<div class="tile"><span>Spent today</span><b>${inr(f.today)}</b></div>
+<div class="tile"><span>Average per day (last 7 days)</span><b>${inr(f.avgDay)}</b></div>
+<div class="tile"><span>Lasts</span><b style="${low ? "color:var(--bad)" : ""}">${days}</b></div>
+</div>
+${low ? html`<p style="margin:4px 0 8px;color:var(--bad)"><strong>Running low: add funds soon, or the ads stop.</strong></p>` : ""}
+<p class="muted" style="margin:0 0 8px">Started from ${inr(f.snapshot.amount)} on ${whenLabel(f.snapshot.at)}; ${inr(f.spentSince)} spent on ads since then. Google's own figure is the final word (it can differ a little, e.g. taxes or credits).</p>`
+    : !o.error ? html`<p class="muted">No balance entered yet.</p>` : ""}
+<form method="post" action="/ads/funds" class="range-form" style="margin-top:4px">
+<div><label for="amount">After adding funds: "Available funds" shown in Google Ads (₹)</label><input id="amount" name="amount" inputmode="decimal" placeholder="e.g. 3500" required></div>
+<button class="secondary">Update balance</button>
+<a class="btn secondary small" href="${BILLING_URL}" target="_blank" rel="noopener" style="align-self:center">Add funds in Google Ads ↗</a>
+</form></div>`;
+}
+
+export function adsPage(user: User, r: AdsReport | null, opts: { range: AdsRange; today: string; earliest: string; configured: boolean; error?: string; leads?: AdLead[]; funds?: FundsEstimate | null; fundsError?: string; fundsSaved?: boolean; fundsBad?: boolean }) {
   const g = opts.range;
   const preset = (key: string, label: string) => html`<a class="${key === g.preset ? "on" : ""}" href="/ads?p=${key}">${label}</a>`;
   return layout("Google Ads", user, html`<style>${CSS}</style>
 <h1>Google Ads</h1>
 <p class="muted" style="margin-top:-6px">Paid search ads (account 898-392-0631). Numbers are close to live (refreshed every 5 minutes for today, hourly for past days); conversions can take a few hours to appear. <a href="?${g.preset !== null ? `p=${g.preset}` : `from=${g.start}&to=${g.end}`}&fresh=1">Refresh now</a></p>
+${opts.configured ? fundsCard(opts.funds ?? null, { error: opts.fundsError, saved: opts.fundsSaved, bad: opts.fundsBad }) : ""}
 <span class="seg">${preset("today", "Today")}${preset("yesterday", "Yesterday")}${preset("7", "Last 7 days")}${preset("28", "Last 28 days")}</span>
 <form class="range-form" method="get" action="/ads">
 <div><label for="from">From</label><input id="from" type="date" name="from" value="${g.start}" min="${opts.earliest}" max="${opts.today}"></div>

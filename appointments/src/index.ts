@@ -18,7 +18,7 @@ import { dashboardPage } from "./dashboard-views.ts";
 import { cleanChannel, cleanDate, cleanSource, sourceReport } from "./sources.ts";
 import { earliestDay, gscConfigured, latestDay, resolveRange, seoReport } from "./search-console.ts";
 import { seoPage } from "./seo-views.ts";
-import { adsEarliest, adsReport, candidates, clicksOnDay, resolveAdsRange, type ClickLine } from "./google-ads.ts";
+import { adsEarliest, adsReport, candidates, clicksOnDay, fundsEstimate, hourlyCost, resolveAdsRange, type ClickLine, type FundsEstimate, type FundsSnapshot } from "./google-ads.ts";
 import { adsPage, type AdLead } from "./ads-views.ts";
 import { cachedJson, reportTtl } from "./cache.ts";
 import { numberStatus, registerNumber, sendTest, whatsappSetupPage } from "./whatsapp-admin.ts";
@@ -1262,6 +1262,16 @@ app.get("/seo", adminOnly, async (c) => {
   }
 });
 
+// Owner copies "Available funds" from Google Ads (after a top-up, or any time) to reset the balance estimate.
+app.post("/ads/funds", adminOnly, async (c) => {
+  const raw = String((await c.req.parseBody()).amount ?? "").replace(/[₹,\s]/g, "");
+  const amount = Number(raw);
+  if (!raw || !Number.isFinite(amount) || amount < 0 || amount > 10000000) return c.redirect("/ads?funds=bad", 303);
+  const now = dateToIstLocal(new Date()).replace("T", " ");
+  await c.env.DB.prepare("INSERT INTO ads_funds (amount, at) VALUES (?, ?)").bind(Math.round(amount * 100) / 100, now).run();
+  return c.redirect("/ads?funds=saved", 303);
+});
+
 app.get("/ads", adminOnly, async (c) => {
   const today = istDay(new Date());
   const range = resolveAdsRange(today, { p: c.req.query("p"), from: c.req.query("from"), to: c.req.query("to") });
@@ -1271,10 +1281,21 @@ app.get("/ads", adminOnly, async (c) => {
       WHERE source = 'google_ads' AND COALESCE(enquiry_date, date(created_at, '+330 minutes')) BETWEEN ? AND ? ORDER BY enquiry_date DESC, enquiry_time DESC LIMIT 200`)
       .bind(range.start, range.end).all<AdLead>()).results;
   } catch { /* columns not added yet */ }
-  const opts = { range, today, earliest: adsEarliest(today), leads };
+  const fresh = c.req.query("fresh") === "1";
+  // Balance estimate: last "Available funds" figure typed in from Google Ads, minus spend since then.
+  let funds: FundsEstimate | null = null, fundsError: string | undefined;
+  const snap = await c.env.DB.prepare("SELECT amount, at FROM ads_funds ORDER BY at DESC, id DESC LIMIT 1").first<FundsSnapshot>().catch(() => null);
+  if (snap && gscConfigured(c.env)) {
+    try {
+      const from = snap.at.slice(0, 10) < addDays(today, -7) ? snap.at.slice(0, 10) : addDays(today, -7);
+      const rows = await cachedJson(`funds:${from}:${today}`, 300, () => hourlyCost(c.env, from, today), fresh);
+      funds = fundsEstimate(snap, rows, today);
+    } catch (e) { fundsError = e instanceof Error ? e.message : String(e); }
+  }
+  const opts = { range, today, earliest: adsEarliest(today), leads, funds, fundsError, fundsSaved: c.req.query("funds") === "saved", fundsBad: c.req.query("funds") === "bad" };
   if (!gscConfigured(c.env)) return c.html(adsPage(c.get("user"), null, { ...opts, configured: false }));
   try {
-    const r = await cachedJson(`ads:${range.start}:${range.end}`, reportTtl(range.end, today), () => adsReport(c.env, range), c.req.query("fresh") === "1");
+    const r = await cachedJson(`ads:${range.start}:${range.end}`, reportTtl(range.end, today), () => adsReport(c.env, range), fresh);
     return c.html(adsPage(c.get("user"), r, { ...opts, configured: true }));
   } catch (e) {
     return c.html(adsPage(c.get("user"), null, { ...opts, configured: true, error: e instanceof Error ? e.message : String(e) }));

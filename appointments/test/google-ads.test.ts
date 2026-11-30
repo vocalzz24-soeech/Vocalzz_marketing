@@ -53,3 +53,19 @@ test("candidates: same hour and up to 2 hours before, closest first, calls first
   const got = candidates(clicks, "15:10").map((c) => `${c.hour} ${c.type}`);
   assert.deepEqual(got, ["15 CALLS", "15 URL_CLICKS", "15 LOCATION_EXPANSION", "13 LOCATION_EXPANSION"]);
 });
+
+test("funds estimate subtracts spend after the snapshot", async () => {
+  const { fundsEstimate } = await import("../src/google-ads.ts");
+  const rows = [
+    { date: "2026-11-30", hour: 19, cost: 100 }, // before the snapshot: ignored
+    { date: "2026-11-30", hour: 20, cost: 60 },  // snapshot 20:30 → half counts
+    { date: "2026-11-30", hour: 21, cost: 40 },
+    { date: "2026-12-01", hour: 10, cost: 200 },
+  ];
+  const e = fundsEstimate({ amount: 1000, at: "2026-11-30 20:30" }, rows, "2026-12-01");
+  assert.equal(e.spentSince, 270);
+  assert.equal(e.balance, 730);
+  assert.equal(e.today, 200);
+  assert.equal(Math.round(e.avgDay * 7), 200); // 30 Nov spend (200) over the last 7 full days
+  assert.ok(e.daysLeft! > 25);
+});

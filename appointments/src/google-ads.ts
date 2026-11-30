@@ -194,3 +194,34 @@ export function candidates(clicks: ClickLine[], time: string, before = 2): Click
   const rank = (t: string) => (t === "CALLS" ? 0 : t === "URL_CLICKS" || t === "SITELINKS" ? 1 : 2);
   return clicks.filter((c) => c.hour <= h && c.hour >= h - before).sort((a, b) => b.hour - a.hour || rank(a.type) - rank(b.type));
 }
+
+// --- Prepaid balance estimate ---
+// Google's API doesn't give a prepaid account's "Available funds", so the owner copies that figure in now and then
+// (after a top-up) and we subtract ad spend since that moment, hour by hour.
+
+export interface FundsSnapshot { amount: number; at: string } // at: IST "YYYY-MM-DD HH:MM"
+export interface HourCost { date: string; hour: number; cost: number }
+export interface FundsEstimate { snapshot: FundsSnapshot; spentSince: number; balance: number; today: number; avgDay: number; daysLeft: number | null }
+
+/** Balance = snapshot − spend after it (the snapshot's own hour counts for the part after its minute). */
+export function fundsEstimate(snap: FundsSnapshot, rows: HourCost[], today: string): FundsEstimate {
+  const day = snap.at.slice(0, 10), hour = Number(snap.at.slice(11, 13)), minute = Number(snap.at.slice(14, 16));
+  let spentSince = 0, todayCost = 0, week = 0;
+  const weekStart = addDays(today, -7);
+  for (const r of rows) {
+    if (r.date > day || (r.date === day && r.hour > hour)) spentSince += r.cost;
+    else if (r.date === day && r.hour === hour) spentSince += r.cost * (60 - minute) / 60;
+    if (r.date === today) todayCost += r.cost;
+    if (r.date >= weekStart && r.date < today) week += r.cost;
+  }
+  const avgDay = week ? week / 7 : todayCost;
+  const balance = snap.amount - spentSince;
+  return { snapshot: snap, spentSince, balance, today: todayCost, avgDay, daysLeft: avgDay > 0 ? Math.max(0, balance) / avgDay : null };
+}
+
+/** Spend per hour from the earlier of the snapshot day and 7 days ago, up to today. */
+export async function hourlyCost(env: Env, from: string, today: string): Promise<HourCost[]> {
+  const token = await googleToken(env, SCOPE);
+  const rows = await search(env, token, `SELECT segments.date, segments.hour, metrics.cost_micros FROM customer WHERE ${between(from, today)} AND metrics.cost_micros > 0`);
+  return rows.map((r) => ({ date: String(r.segments?.date), hour: num(r.segments?.hour), cost: num(r.metrics?.costMicros) / 1e6 }));
+}
