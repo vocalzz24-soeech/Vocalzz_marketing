@@ -243,6 +243,142 @@ def stammering():
 </div>"""
 
 
+def _svc(slug):
+    return {x["slug"]: x for x in bp.SERVICES}[slug]
+
+
+def _room(items):
+    return '<div class="lp-room">' + "".join(
+        f'<figure>{img(n, a, sizes="(min-width:800px) 33vw, 50vw")}<figcaption>{c}</figcaption></figure>' for n, a, c in items) + "</div>"
+
+
+def _cards(items, cls="lp-cards"):
+    return f'<div class="{cls}">' + "".join(f"<div><b>{t}</b>{d}</div>" for t, d in items) + "</div>"
+
+
+# ------------------------------------------------------------------ Child speech (playful)
+CS_FAQS = [("Mera bachcha bolta hai par saaf nahi bolta. Kya speech therapy se madad milegi?",
+            "Often, yes. Unclear speech is one of the most common reasons families come to us. An assessment shows which sounds are hard and why, and we give you simple practice for home. Every child is different.")] + []
+
+
+def child_speech():
+    wa_text = "Hi Vocalzz, I'd like to know about speech therapy for my child. Age: "
+    s = _svc("speech-language-therapy")
+    worries = [
+        ("🧸 Not talking much yet", 'Fewer words than other children, or not joining words. <a href="/child-not-talking/">Take the 2-tap check →</a>'),
+        ("🗣️ Speech is hard to understand", "Mixing up sounds (\"tat\" for \"cat\"), or family needs to translate for others."),
+        ("🧩 Autism or social communication", "Understanding, gestures, play, eye contact and back-and-forth conversation."),
+        ("💬 Stammering", 'Repeating sounds, stretching them or getting stuck. <a href="/stammering-therapy/">Stammering page →</a>'),
+        ("👂 Understanding &amp; following instructions", "Finds it hard to understand questions or follow simple directions."),
+        ("🍽️ Chewing or swallowing", "Difficulty with chewing, drinking or swallowing safely."),
+    ]
+    return f"""<style>{BASE}{THEMES["playful"]}.lp-worry{{display:grid;gap:12px}}@media (min-width:800px){{.lp-worry{{grid-template-columns:repeat(3,1fr)}}}}.lp-worry div{{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px}}.lp-worry b{{display:block;margin-bottom:4px;color:var(--ink2)}}</style><div class="lp">
+{FLAG.format("Child speech (playful style)") if PREVIEW else ""}
+{hero("🗣️ Speech therapy for children", '<span class="c1">Helping</span> <span class="c2">little voices</span> <span class="c3">grow</span>',
+      "Late talking, unclear speech, autism or stammering: our RCI-registered speech therapist works through play, at our Sector 137 clinic, at home or online, and every visit ends with simple practice ideas for home.",
+      wa_text, "play-room", "The colourful Vocalzz play room")}
+
+<section class="lp-sec"><h2>Which sounds like your child?</h2><p class="lp-sub">Tap the one closest to your worry. You don't need a diagnosis to ask.</p>
+<div class="lp-worry">{"".join(f"<div><b>{t}</b>{d}</div>" for t, d in worries)}</div></section>
+
+<section class="lp-sec"><h2>🏠 3 things to try at home this week</h2>{_cards([
+    ("Say it back, the right way", "If your child says \"tat\", smile and say \"Yes, a cat!\" No need to correct them."),
+    ("Give choices", "\"Milk or juice?\" gives your child the words and a reason to use them."),
+    ("Face-to-face time", "Get down to their level and play together for 10 minutes a day, screens off."),
+])}</section>
+
+<section class="lp-sec"><h2>📸 Where your child will play and learn</h2>{_room([
+    ("sensory-room", "The Vocalzz sensory room", "Sensory room 🤸"),
+    ("flashcards", "Picture-card play at Vocalzz", "Picture-card games 🥕"),
+    ("waiting-room", "The Vocalzz waiting area", "Comfy waiting area 🛋️"),
+])}</section>
+
+{doc_card("Dr. Tanu leads speech therapy at Vocalzz and has helped children talk more clearly for over 10 years, planning together with our occupational therapists and special educator when a child needs more than one kind of support.")}
+{steps([("Message us 👋", "Share your child's age and what you've noticed on WhatsApp."),
+        ("Play-based assessment 🎲", "We play with your child to understand how they speak, understand and communicate."),
+        ("Clear plan 🌱", "Goals in plain words, sessions that suit you, and home practice after every visit.")])}
+
+<section class="lp-sec"><h2>🤔 Parents often ask</h2>{bp.faq_html(CS_FAQS + s["faqs"])}</section>
+{end("Let's help your child find their words 🌈", "Send us your child's age and your main worry. We reply on WhatsApp 7 days a week.", wa_text)}
+</div>"""
+
+
+# ------------------------------------------------------------------ Greater Noida (playful)
+def greater_noida():
+    wa_text = "Hi Vocalzz, we live in Greater Noida. Child's age and concern: "
+    s = _svc("speech-therapy-greater-noida")
+    return f"""<style>{BASE}{THEMES["playful"]}</style><div class="lp">
+{FLAG.format("Greater Noida (playful style)") if PREVIEW else ""}
+{hero("📍 For Greater Noida &amp; Greater Noida West families", '<span class="c1">Speech therapy</span> <span class="c2">that fits</span> <span class="c3">your family</span>',
+      "Come to our Sector 137 clinic right next to the Noida–Greater Noida Expressway, have therapy at home in some areas, or join online. Same RCI-registered speech therapist, same home practice plan.",
+      wa_text, "sensory-room", "The Vocalzz sensory room")}
+
+<section class="lp-sec"><h2>3 ways to get therapy</h2>{_cards([
+    ("🏥 At our clinic", "Sector 137, next to the Noida–Greater Noida Expressway. Play room, sensory room and therapy rooms. Mon–Sat, 10 am–8 pm, by appointment."),
+    ("🏠 At your home", "Speech therapy and OT home sessions in some parts of Greater Noida, depending on therapist availability. WhatsApp us your sector or society."),
+    ("💻 Online", "Live online sessions with a parent joining, plus practice activities between sessions."),
+])}<p class="lp-note" style="text-align:center">Many families mix them: assessment at the clinic, then some sessions at home or online.</p></section>
+
+<section class="lp-sec"><h2>🚗 Getting to the clinic</h2>{_cards([
+    ("📍 Where", "Tower E-004, Logix Blossom County, Sector 137, Noida 201304."),
+    ("🛣️ From Greater Noida", "Straight up the Noida–Greater Noida Expressway; Sector 137 is right beside it. Allow a little extra time for your first visit."),
+    ("⏰ Easy timings", "We can suggest session times that avoid the busiest traffic hours."),
+])}</section>
+
+<section class="lp-sec"><h2>📸 Inside our clinic</h2>{_room([
+    ("play-room", "The colourful Vocalzz play room", "Play room 🌈"),
+    ("flashcards", "Picture-card play at Vocalzz", "Picture-card games 🥕"),
+    ("waiting-room", "The Vocalzz waiting area", "Waiting area 🛋️"),
+])}</section>
+
+{doc_card("Dr. Tanu works with many families from Greater Noida and Greater Noida West, at the clinic and online, with a plan that fits around school and work.")}
+{steps([("Tell us your area 👋", "Share your sector or society, your child's age and your concern on WhatsApp."),
+        ("Choose how 🗺️", "Clinic, home or online: we'll tell you what's possible for your area."),
+        ("Start with an assessment 🌱", "Then a clear plan and home practice after every session.")])}
+
+<section class="lp-sec"><h2>🤔 Families often ask</h2>{bp.faq_html(s["faqs"])}</section>
+{end("Greater Noida, we're close by 🌈", "Tell us your area, your child's age and your concern. We reply on WhatsApp 7 days a week.", wa_text)}
+</div>"""
+
+
+# ------------------------------------------------------------------ Therapy at home (playful)
+def home_therapy():
+    wa_text = "Hi Vocalzz, I'd like to know about therapy at home. My area: "
+    s = _svc("therapy-at-home")
+    return f"""<style>{BASE}{THEMES["playful"]}.lp-vs{{display:grid;gap:14px}}@media (min-width:800px){{.lp-vs{{grid-template-columns:1fr 1fr}}}}.lp-vs div{{border-radius:20px;padding:18px 20px;border:2px solid var(--line);background:#fff}}.lp-vs h3{{margin-top:0}}.lp-vs ul{{margin:0;padding-left:1.1em}}</style><div class="lp">
+{FLAG.format("Therapy at home (playful style)") if PREVIEW else ""}
+{hero("🏠 Speech therapy &amp; OT at home", '<span class="c1">Therapy</span> <span class="c2">in your</span> <span class="c3">own home</span>',
+      "When coming to the clinic is hard, our therapists can visit you in parts of Noida and Greater Noida. Your child practises with their own toys and routines, and you learn alongside.",
+      wa_text, "flashcards", "A therapist playing a picture-card game with a child")}
+
+<section class="lp-sec"><h2>What a home session looks like</h2>{steps([
+    ("Settle in 🧸", "Our therapist starts with your child's own toys and a favourite activity."),
+    ("Practise through play 🎲", "Speech or OT goals woven into games, mealtime or daily routines at home."),
+    ("Your turn 🏠", "We show you exactly what to practise until the next visit.")]).replace("<h2>Your first visit</h2>", "")}</section>
+
+<section class="lp-sec"><h2>Home or clinic?</h2><div class="lp-vs">
+<div><h3>🏠 Home sessions suit</h3><ul><li>Very young children, or those who find new places hard</li><li>Families with a busy schedule or long travel</li><li>Practising in real routines: meals, bath, play</li></ul></div>
+<div><h3>🏥 Clinic sessions suit</h3><ul><li>Sensory room and specialist equipment for OT</li><li>A fresh setting with fewer distractions</li><li>Combining speech, OT and special education in one visit</li></ul></div>
+</div><p class="lp-note" style="text-align:center">Many families mix both. We'll suggest what fits after the assessment.</p></section>
+
+<section class="lp-sec"><h2>📍 Where we visit</h2>{_cards([
+    ("Noida", "Many sectors near Sector 137 and the Expressway."),
+    ("Greater Noida &amp; Greater Noida West", "Some areas, depending on therapist availability."),
+    ("Not sure?", "WhatsApp us your sector or society name and we'll tell you straight away."),
+])}</section>
+
+{doc_card("Home sessions are planned with Dr. Tanu, so goals stay the same whether your child is seen at home, at the clinic or online.")}
+<section class="lp-sec"><h2>📸 Our clinic, if you'd like to visit too</h2>{_room([
+    ("play-room", "The Vocalzz play room", "Play room 🌈"),
+    ("sensory-room", "The Vocalzz sensory room", "Sensory room 🤸"),
+    ("waiting-room", "The Vocalzz waiting area", "Waiting area 🛋️"),
+])}</section>
+
+<section class="lp-sec"><h2>🤔 Parents often ask</h2>{bp.faq_html(s["faqs"])}</section>
+{end("Let's bring therapy home 🏠", "Send us your area, your child's age and what you need. We reply on WhatsApp 7 days a week.", wa_text)}
+</div>"""
+
+
 def build(out: Path):
     (out / "photos" / "lp").mkdir(parents=True, exist_ok=True)
     for f in PHOTOS.glob("*.webp"):
@@ -267,7 +403,10 @@ def build_live():
     for f in PHOTOS.glob("*.webp"):
         shutil.copy(f, dst / f.name)
     svc = {s["slug"]: s for s in bp.SERVICES}
-    for slug, body, faqs in [("child-not-talking", late_talkers(), LT_FAQS), ("stammering-therapy", stammering(), ST_FAQS)]:
+    for slug, body, faqs in [("child-not-talking", late_talkers(), LT_FAQS), ("stammering-therapy", stammering(), ST_FAQS),
+                             ("speech-language-therapy", child_speech(), CS_FAQS + _svc("speech-language-therapy")["faqs"]),
+                             ("speech-therapy-greater-noida", greater_noida(), _svc("speech-therapy-greater-noida")["faqs"]),
+                             ("therapy-at-home", home_therapy(), _svc("therapy-at-home")["faqs"])]:
         s = svc[slug]
         schema = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": s["h1"], "url": f"{bp.SITE}/{slug}/",
                    "about": {"@type": "MedicalTherapy", "name": s["name"]}, "provider": bp.CLINIC, "inLanguage": "en-IN"},
