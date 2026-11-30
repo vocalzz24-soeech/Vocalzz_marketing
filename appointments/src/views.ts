@@ -219,7 +219,19 @@ ${body}
   }, 0); });
   var t0 = 0;
   document.addEventListener("turbo:visit", function () { t0 = performance.now(); });
-  document.addEventListener("turbo:load", function () { if (t0) { show(performance.now() - t0, null); t0 = 0; } });
+  document.addEventListener("turbo:load", function () {
+    if (!t0) return;
+    var total = performance.now() - t0; t0 = 0;
+    setTimeout(function () {
+      // The page request Turbo just made: its server time and how long we waited for the first byte.
+      var r = performance.getEntriesByType("resource").filter(function (e) { return e.initiatorType === "fetch" && e.name.split("#")[0] === location.href.split("#")[0]; }).pop();
+      if (!r) return show(total, null);
+      var st = (r.serverTiming || []).filter(function (x) { return x.name === "app"; })[0];
+      var el = document.getElementById("load-time"); if (!el) return;
+      el.textContent = "Loaded in " + (total / 1000).toFixed(1) + " s" + (st ? " (server " + (st.duration / 1000).toFixed(2) + " s" : " (")
+        + ", first byte after " + ((r.responseStart - r.startTime) / 1000).toFixed(1) + " s, download " + ((r.responseEnd - r.responseStart) / 1000).toFixed(1) + " s)";
+    }, 0);
+  });
 })();
 </script>
 <p id="load-time" class="muted" style="text-align:center;font-size:11px;margin:16px 0 24px"></p>
