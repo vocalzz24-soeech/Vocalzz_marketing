@@ -380,3 +380,13 @@ p { margin: 0 0 1em; }
 
 .logo span small { display: block; font-family: var(--font-body); font-weight: 700; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-top: 1px; }
 .site-footer .logo span small { color: var(--teal-2); }
+
+/* Mobile menu (hamburger) — shown below 900px, where .nav-links is hidden */
+.mnav{position:relative;order:3;margin-left:8px}
+.mnav summary{list-style:none;cursor:pointer;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:var(--white)}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px}
+.mnav-panel{position:absolute;right:0;top:50px;z-index:50;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;width:min(86vw,300px);display:flex;flex-direction:column}
+.mnav-panel a{padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700}
+.mnav-panel a:hover{background:var(--teal-soft)}
+@media (min-width:900px){.mnav{display:none}}
