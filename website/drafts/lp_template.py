@@ -379,6 +379,86 @@ def home_therapy():
 </div>"""
 
 
+# ------------------------------------------------------------------ Online stammering for adults (calm) — owner 3 Dec
+# Fees approved by owner 3 Dec: ₹13,500 / 15 × 30-min online sessions; ₹12,000 if paid in full upfront.
+ONLINE_LIVE = False  # flip to True when the owner approves the preview → page goes live at /online-stammering-therapy/
+OS_SLUG = "online-stammering-therapy"
+OS_TITLE = "Online Stammering Therapy for Adults | Hindi & English | Vocalzz Speech & Audio"
+OS_DESC = ("Online stammering (हकलाना) therapy for working adults anywhere in India: 30-minute one-to-one sessions on Zoom or "
+           "Google Meet, evening and weekend slots, Hindi or English. 15 sessions ₹13,500, or ₹12,000 paid upfront.")
+OS_FAQS = [
+    ("Does online stammering therapy work as well as coming to the clinic?",
+     "For many adults, yes. Much of the work is practising techniques and using them in real situations, and doing that from your own home or office is part of the therapy. After the first consultation we'll tell you honestly whether online suits you."),
+    ("Will I stop stammering completely?",
+     "No honest therapist can promise that. Therapy can help many adults speak more easily, stammer with less struggle and feel more in control in interviews, meetings and calls. Every person is different."),
+    ("Interview ke liye prepare karna hai. Kya practice interview bhi ho sakta hai?",
+     "Yes. We practise your self-introduction, common interview questions and phone or video rounds in sessions, step by step, once the basic techniques feel comfortable."),
+    ("What do I need for the sessions?",
+     "A laptop or phone with a camera, earphones, a quiet place and a stable internet connection. Sessions are on Zoom or Google Meet; we send the link before each session."),
+    ("Can the 15 sessions fit around my job?",
+     "Yes. Evening and weekend slots are available, and the 15 sessions can be spread out to suit your schedule (within about 6 months)."),
+    ("Can sessions be in Hindi?",
+     "Yes. Sessions are in Hindi or English, whichever you're more comfortable with."),
+]
+
+
+def online_stammering():
+    wa_text = "Hi Vocalzz, I'd like to know about online stammering therapy for adults. My city: "
+    wa_upfront = "Hi Vocalzz, I'd like to join the online stammering programme (15 sessions). My city: "
+    return f"""<style>{BASE}{THEMES["calm"]}
+.lp-fee{{display:grid;gap:14px}}@media (min-width:800px){{.lp-fee{{grid-template-columns:1fr 1fr}}}}
+.lp-fee div{{border-radius:20px;padding:20px 22px;border:1px solid var(--line);background:#fff}}
+.lp-fee div.hl{{border:2px solid #2f6fb3;background:#eef4fb}}
+.lp-fee .amt{{font-family:var(--font-head);font-size:2.2rem;font-weight:700;color:var(--ink2);line-height:1.1;margin:.2em 0}}
+.lp-fee .per{{color:var(--muted);font-weight:700}}
+.lp-fee .tag{{display:inline-block;background:#2f6fb3;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:800}}
+</style><div class="lp">
+{FLAG.format("Online stammering for adults (calm style)") if PREVIEW else ""}
+{hero("Online · For working adults · Hindi &amp; English", "Speak with more ease in interviews, meetings and calls",
+      "Online stammering (हकलाना) therapy from anywhere in India. One-to-one 30-minute sessions on Zoom or Google Meet with an RCI-registered speech therapist, with evening and weekend slots that fit around your job.",
+      wa_text, "waiting-room", "The calm consultation area at Vocalzz")}
+
+<section class="lp-sec"><h2>Built around your working day</h2><div class="lp-real">
+<div><b>🌙 Evenings &amp; weekends</b>Book slots after office hours or on weekends.</div>
+<div><b>⏱ 30-minute sessions</b>Short, focused sessions with practice to do between them.</div>
+<div><b>💻 Zoom or Google Meet</b>Join from home or a quiet room at work. We send the link.</div>
+<div><b>🗣 Hindi or English</b>Whichever you're more comfortable speaking in.</div>
+</div></section>
+
+<section class="lp-sec"><h2>Practice for the moments that matter</h2><p class="lp-sub">We start with techniques in calm conversation, then use them step by step in the situations you find hardest.</p>
+<div class="lp-vs">
+<div><h3>At work</h3><ul><li>Introducing yourself and speaking up in meetings and stand-ups</li><li>Phone and video calls, including with clients</li><li>Presentations and demos</li></ul></div>
+<div class="hl"><h3>For interviews</h3><ul><li>Your self-introduction ("Tell me about yourself")</li><li>Common HR and technical-round questions, practised aloud</li><li>Phone and video interview rounds</li></ul></div>
+</div><p class="lp-note">General information, not a diagnosis or a guarantee. Every person is different.</p></section>
+
+<section class="lp-sec" id="fees"><h2>Fees</h2><div class="lp-fee">
+<div><b>15-session programme</b><p class="amt">₹13,500</p><p class="per">₹900 per session · pay as you go</p></div>
+<div class="hl"><span class="tag">Pay upfront and save ₹1,500</span><b style="display:block;margin-top:8px">15 sessions, paid in full</b><p class="amt">₹12,000</p><p class="per">₹800 per session</p></div>
+</div><p class="lp-note">Sessions are 30 minutes, one-to-one, online. The 15 sessions can be spread to suit your schedule. Message us for the first consultation fee and available slots.</p>
+<p style="margin-top:14px"><a class="btn btn-wa" href="{bp.esc(bp.wa(wa_upfront))}" target="_blank" rel="noopener">💬 Ask about the programme on WhatsApp</a></p></section>
+
+{doc_card("Dr. Tanu and the Vocalzz speech therapists work with teens and adults who stammer, using practical techniques and real-life practice. They don't promise a cure; they focus on what helps you speak more easily at work and in daily life.")}
+
+<section class="lp-sec"><h2>How it works</h2><div class="lp-steps">
+<div><i>1</i><b>Message us</b>Tell us your city and what feels hardest when speaking: interviews, calls, meetings or something else.</div>
+<div><i>2</i><b>Online consultation</b>A relaxed video call to understand your stammer, the situations that matter most and your goals.</div>
+<div><i>3</i><b>Your 15-session plan</b>Techniques, practice between sessions and real-situation practice, reviewed with you as you go.</div>
+</div></section>
+
+<section class="lp-sec"><h2>Questions people ask</h2>{bp.faq_html(OS_FAQS)}</section>
+{end("Take the first step today", "Send us your city and your main concern. We reply on WhatsApp 7 days a week.", wa_text)}
+</div>"""
+
+
+def build_online_stammering():
+    schema = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "Online stammering therapy for adults",
+               "url": f"{bp.SITE}/{OS_SLUG}/", "about": {"@type": "MedicalTherapy", "name": "Stammering therapy"},
+               "provider": bp.CLINIC, "inLanguage": "en-IN"}, bp.faq_schema(OS_FAQS)]
+    bp.page(f"/{OS_SLUG}/", OS_TITLE, OS_DESC,
+            [("Home", "/"), ("Stammering Therapy", "/stammering-therapy/"), ("Online for adults", f"/{OS_SLUG}/")],
+            online_stammering(), schema)
+
+
 def build(out: Path):
     (out / "photos" / "lp").mkdir(parents=True, exist_ok=True)
     for f in PHOTOS.glob("*.webp"):
@@ -390,6 +470,7 @@ def build(out: Path):
                 [("Home", "/"), ("Child Not Talking Yet?", "/child-not-talking/")], late_talkers(), [])
         bp.page("/lp-stammering/", "Stammering pilot | Vocalzz Speech & Audio", "Preview",
                 [("Home", "/"), ("Stammering Therapy", "/stammering-therapy/")], stammering(), [])
+        build_online_stammering()
     finally:
         bp.ROOT = old
 
@@ -412,6 +493,8 @@ def build_live():
                    "about": {"@type": "MedicalTherapy", "name": s["name"]}, "provider": bp.CLINIC, "inLanguage": "en-IN"},
                   bp.faq_schema(faqs)]
         bp.page(f"/{slug}/", s["title"], s["desc"], [("Home", "/"), ("Services", "/services/"), (s["name"], f"/{slug}/")], body, schema)
+    if ONLINE_LIVE:
+        build_online_stammering()
 
 
 if __name__ == "__main__":
