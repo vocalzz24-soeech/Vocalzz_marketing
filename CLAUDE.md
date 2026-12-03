@@ -69,3 +69,4 @@ You are working for **Vocalzz Speech & Audio** (Vocalzz), a speech, occupational
 - Standing reminder: whenever the owner changes ads, asks about ad performance or a performance boost, or plans
   budget or marketing, remind them of the parked Autism / ABA ad group (skipped 23 Nov for cost) and any other
   PARKED items in `OPEN-ITEMS.md`.
+- Owner rule (3 Dec 2026): when suggesting keyword blocks (negatives) or pausing keywords, base it on the **latest 2 days** of search terms/keyword spend only (negatives are added mid-campaign, so long-range totals include already-blocked searches). Suggest blocking only searches that actually cost money in those 2 days.
