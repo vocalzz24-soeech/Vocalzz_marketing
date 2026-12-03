@@ -77,7 +77,7 @@ Also open: ✅ funds added 1 Dec (owner) and new Available funds entered in the 
 - [x] (merged into other items) Remove the duplicate "Vocalzz Audiology centre" listing (E-0004, Blossom County). Checked 23 Nov: Google Ads is linked to vocalzz24@gmail.com's Business Profile with 2 locations, "All locations selected"; main listing got all 12 impressions so far
 
 ### Number switch (88002 30240 → 99106 71188) — owner unsure what's done (23 Nov); check each
-- [ ] Until Google shows the new number: answer 88002 30240 for clinic calls, or forward its calls to 99106 71188
+- [x] (owner 3 Dec: old 88002 30240 is still with the owner and answered — no leads lost; phone change is a tidy-up, not urgent) Until Google shows the new number: answer 88002 30240 for clinic calls, or forward its calls to 99106 71188
 - [ ] Instagram @vocalzz_4u contact number; Facebook page contact number
 - [ ] Justdial, Practo, Sulekha numbers
 - [ ] Message existing patients about the new number (text in chat, 20 Nov)
