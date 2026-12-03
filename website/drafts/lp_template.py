@@ -403,8 +403,10 @@ OS_FAQS = [
 
 
 def online_stammering():
-    wa_text = "Hi Vocalzz, I'd like to know about online stammering therapy for adults. My city: "
-    wa_upfront = "Hi Vocalzz, I'd like to join the online stammering programme (15 sessions). My city: "
+    # Every WhatsApp button on this page starts with "[Online Stammering Programme]" so these chats stand out in the
+    # inbox (owner, 3 Dec: these are working professionals on the ₹900/session online programme, not the ₹600 clinic rate).
+    wa_text = "[Online Stammering Programme] Hi Vocalzz, I'm a working professional and would like to know about online stammering therapy. My city: "
+    wa_upfront = "[Online Stammering Programme] Hi Vocalzz, I'd like to join the 15-session online programme. My city: "
     return f"""<style>{BASE}{THEMES["calm"]}
 .lp-fee{{display:grid;gap:14px}}@media (min-width:800px){{.lp-fee{{grid-template-columns:1fr 1fr}}}}
 .lp-fee div{{border-radius:20px;padding:20px 22px;border:1px solid var(--line);background:#fff}}
