@@ -15,7 +15,7 @@ You are working for **Vocalzz Speech & Audio** (Vocalzz), a speech, occupational
 - **Website:** https://vocalzz.com
 - **Email:** contactus@vocalzz.com (the only email to publish; help@ is not used)
 - **Instagram:** @vocalzz_4u
-- **Google rating:** 4.9★ from 129 reviews (Nov 2026)
+- **Google rating:** 4.9★ from 130 reviews (confirmed by owner, 7 Dec 2026)
 - **Tagline:** "Better Communication, Better Life"
 
 ## Services
