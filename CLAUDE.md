@@ -6,7 +6,7 @@ You are working for **Vocalzz Speech & Audio** (Vocalzz), a speech, occupational
 ## The business
 - **Name:** **Vocalzz Speech & Audio** everywhere (website, Google Business Profile, Instagram, Facebook, Justdial, Practo, bills, messages). "Vocalzz" alone is fine in running text. The logo reads "VOCALZZ · Speech 7 Audio" (the 7 is part of the logo design); write the name as "Speech & Audio" in text
 - **What it is:** a multi-therapy clinic for children, adults and seniors
-- **Founder / lead clinician:** Dr. Tanu Garg, Speech-Language Therapist & Audiologist, 10+ years' experience (previously at BL Kapoor Hospital; owner, 7 Dec 2026: NOT Fortis — never mention Fortis)
+- **Founder / lead clinician:** Dr. Tanu Garg, Speech-Language Therapist & Audiologist, 10+ years' experience (previously at Fortis Noida and BL Kapoor Hospital; owner confirmed both, 7 Dec 2026. Owner wanted ads to lead with BL Kapoor)
   - Owner, 28 Nov 2026: Dr. Tanu is **RCI registered** (Rehabilitation Council of India) and holds a **BASLP** (Bachelor in Audiology and Speech-Language Pathology; confirmed by owner). She takes sessions in **Hindi and English**. No "free first visit" offer. Review quotes on landing pages: NOT approved yet
 - **Team:** Dr. Samriddhi (PT & certified occupational therapist), Tanishk Kaushik (occupational therapist), Minhaj Hashmi (special educator & communication therapist)
 - **Address:** Tower E-004, Logix Blossom County, Sector 137, Noida, Uttar Pradesh 201304 (same format everywhere: website, Google, directories; PIN kept as 201304 to match the verified Google Business Profile)
