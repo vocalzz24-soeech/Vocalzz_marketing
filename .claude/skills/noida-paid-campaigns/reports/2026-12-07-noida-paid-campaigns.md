@@ -79,3 +79,14 @@ competitor spend and keyword lists are never public. Nothing below is invented; 
 - Hear Best (IndiaMART): https://m.indiamart.com/hear-best/speech-therapy.html
 - Continua Kids 36th centre: https://sugermint.com/continua-kids-opens-its-36th-multispeciality-opd-centre-in-prayagraj/
 - Our data: marketing/ads/deep-dive-2026-12-06.md
+
+## Appendix: Sunshine by LISSUN company profile (web research, 7 Dec)
+- Parent: LISSUN, legal entity Mindeye Solutions Pvt Ltd (inc. March 2021), Gurugram. Founders: Dr Krishna Veer Singh, Tarun Gupta.
+- Sunshine by LISSUN (child development/therapy centres) launched June 2023; reports: 10,000+ children, 30,000+ therapy hours,
+  20–25 centres heading to 50 (plan 200+ in 2–4 yrs). Noida: Sector 141 (+ Sector 121 per listings).
+- Funding: sources differ (~$4.8–5.3M across rounds incl. $2.5M pre-Series A led by RPSG Capital; Nov report cited ~₹48 cr Aug 2026).
+- 2025: acquired US-based Being Cares (family-focused mental health, AI).
+- Clientele: families of children with speech delay, autism, ADHD, behaviour/learning needs; adults (CBT, anxiety, depression,
+  OCD, adult ADHD, psychiatry via lissun.app).
+- Marketing agency: not found publicly (none named in press/agency directories).
+Sources: cbinsights.com/investor/lissun, entrepreneur.com (funding + Being Cares), lapaasvoice.com/startup/lissun, dealroom.co/companies/lissun.
