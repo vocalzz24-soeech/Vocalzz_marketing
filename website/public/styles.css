@@ -390,3 +390,6 @@ p { margin: 0 0 1em; }
 .mnav-panel a{padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700}
 .mnav-panel a:hover{background:var(--teal-soft)}
 @media (min-width:900px){.mnav{display:none}}
+
+/* Fee line under the hero buttons (owner, 7 Dec 2026) */
+.fee-line{margin:16px 0 0;font-weight:800;font-size:1rem;background:#fff;border:2px solid var(--teal);color:var(--ink);border-radius:14px;padding:10px 14px;display:inline-block;max-width:100%}

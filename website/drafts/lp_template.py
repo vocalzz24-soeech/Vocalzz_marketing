@@ -27,6 +27,7 @@ BASE = """
 .lp-hero{border-radius:32px;padding:26px 20px 30px;margin-top:10px;display:grid;gap:22px;align-items:center}
 @media (min-width:900px){.lp-hero{grid-template-columns:1.1fr .9fr;padding:40px}}
 .lp-hero h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.08;margin:.25em 0}
+.lp .fee-line{margin:14px 0 0;font-weight:800;font-size:1.02rem;background:#fff;border:2px solid #1e6fd9;color:#0b1220;border-radius:14px;padding:10px 14px;display:inline-block}
 .lp-hero img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
 .lp-trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
 .lp-trust li{background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:.9rem;color:var(--ink2)}
@@ -119,7 +120,7 @@ def img(name, alt, sizes="(min-width: 900px) 480px, 100vw", lazy=True):
             f'sizes="{sizes}" width="1200" height="1200" {"loading=\"lazy\" " if lazy else "fetchpriority=\"high\" "}decoding="async" alt="{bp.esc(alt)}">')
 
 
-TRUST = ["★ 4.9 on Google · 129 reviews", "Dr. Tanu Garg · BASLP · RCI registered", "Logix Blossom County, Sector 137", "Hindi & English"]
+TRUST = ["★ 4.9 on Google · 130 reviews", "Dr. Tanu Garg · BASLP · RCI registered", "Logix Blossom County, Sector 137", "Hindi & English"]
 
 
 def doc_card(intro):
@@ -136,11 +137,16 @@ def steps(items):
         f'<div><i>{i + 1}</i><b>{bp.esc(t)}</b>{bp.esc(d)}</div>' for i, (t, d) in enumerate(items)) + "</div></section>"
 
 
-def hero(tag, h1_html, lead, wa_text, photo, alt):
+FEE = "Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy from ₹600 per session"  # owner, 7 Dec 2026: same for everyone
+HOME_FEE = "Consultation ₹399 (fully adjusted in your package) · Home visit fees shared on WhatsApp"
+
+
+def hero(tag, h1_html, lead, wa_text, photo, alt, fee=FEE):
     wa = bp.esc(bp.wa(wa_text))
     return f"""<section class="lp-hero"><div>
 <span class="lp-tag">{tag}</span><h1>{h1_html}</h1><p class="lead">{bp.esc(lead)}</p>
 <div class="cta-row"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn btn-ghost" href="{bp.TEL}">📞 Call +91 99106 71188</a></div>
+{f'<p class="fee-line">💰 {bp.esc(fee)}</p>' if fee else ""}
 <ul class="lp-trust">{"".join(f"<li>{bp.esc(t)}</li>" for t in TRUST)}</ul></div>
 <figure>{img(photo, alt, lazy=False)}</figure></section>"""
 
@@ -349,7 +355,7 @@ def home_therapy():
 {FLAG.format("Therapy at home (playful style)") if PREVIEW else ""}
 {hero("🏠 Speech therapy &amp; OT at home", '<span class="c1">Therapy</span> <span class="c2">in your</span> <span class="c3">own home</span>',
       "When coming to the clinic is hard, our therapists can visit you in parts of Noida and Greater Noida. Your child practises with their own toys and routines, and you learn alongside.",
-      wa_text, "flashcards", "A therapist playing a picture-card game with a child")}
+      wa_text, "flashcards", "A therapist playing a picture-card game with a child", fee=HOME_FEE)}
 
 <section class="lp-sec"><h2>What a home session looks like</h2>{steps([
     ("Settle in 🧸", "Our therapist starts with your child's own toys and a favourite activity."),
@@ -418,7 +424,7 @@ def online_stammering():
 {FLAG.format("Online stammering for adults (calm style)") if PREVIEW else ""}
 {hero("Online · For working adults · Hindi &amp; English", "Speak with more ease in interviews, meetings and calls",
       "Online stammering (हकलाना) therapy from anywhere in India. One-to-one 30-minute sessions on Zoom or Google Meet with an RCI-registered speech therapist, with evening and weekend slots that fit around your job.",
-      wa_text, "waiting-room", "The calm consultation area at Vocalzz")}
+      wa_text, "waiting-room", "The calm consultation area at Vocalzz", fee="Online programme: 15 sessions ₹13,500 · ₹12,000 if paid upfront")}
 
 <section class="lp-sec"><h2>Built around your working day</h2><div class="lp-real">
 <div><b>🌙 Evenings &amp; weekends</b>Book slots after office hours or on weekends.</div>

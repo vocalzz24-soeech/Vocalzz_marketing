@@ -431,8 +431,9 @@ def build_service(s):
 <a class="btn btn-wa" href="{esc(wa(s["wa"]))}" target="_blank" rel="noopener">Book an assessment</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
 </div>
+{"" if s["slug"] == "audiology" else '<p class="fee-line">💰 Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy from ₹600 per session</p>'}
 <ul class="trust" aria-label="Why families trust us">
-<li><span class="star" aria-hidden="true">★</span> 4.9 on Google · 129 reviews</li>
+<li><span class="star" aria-hidden="true">★</span> 4.9 on Google · 130 reviews</li>
 <li>Led by Dr. Tanu Garg · 10+ years</li>
 <li>Sector 137, Noida Expressway</li>
 <li>WhatsApp us 7 days a week</li>
