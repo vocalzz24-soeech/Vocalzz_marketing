@@ -165,8 +165,8 @@ def late_talkers():
              "Uses gestures or pulls you instead of words", "Family finds their speech hard to understand", "Stopped using words they used to say"]
     return f"""<style>{BASE}{THEMES["playful"]}</style><div class="lp">
 {FLAG.format("Late Talkers pilot (playful style)") if PREVIEW else ""}
-{hero("🎈 Play · Talk · Grow", '<span class="c1">Little words</span> <span class="c2">start</span> <span class="c3">with play!</span>',
-      "Is your toddler taking a little longer to talk? At Vocalzz, children learn to talk through games, songs, picture cards and play, with an RCI-registered speech therapist who keeps every visit playful. You get easy play ideas to try at home too.",
+{hero("🎈 Little words start with play!", '<span class="c1">Child Not Talking Yet?</span> <span class="c2">Speech Delay Therapy</span> <span class="c3">in Noida</span>',
+      "Is your 2- or 3-year-old not talking yet? At Vocalzz in Sector 137, Noida, children learn to talk through games, songs, picture cards and play, with an RCI-registered speech therapist who keeps every visit playful. You get easy play ideas to try at home too.",
       wa_text, "flashcards", "A therapist playing a picture-card game with a child at Vocalzz")}
 
 <section class="lp-sec"><h2>🎯 Quick check for parents</h2><p class="lp-sub">Two taps. Not a diagnosis, just a friendly first step.</p>
@@ -280,8 +280,8 @@ def child_speech():
     ]
     return f"""<style>{BASE}{THEMES["playful"]}.lp-worry{{display:grid;gap:12px}}@media (min-width:800px){{.lp-worry{{grid-template-columns:repeat(3,1fr)}}}}.lp-worry div{{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px}}.lp-worry b{{display:block;margin-bottom:4px;color:var(--ink2)}}</style><div class="lp">
 {FLAG.format("Child speech (playful style)") if PREVIEW else ""}
-{hero("🗣️ Speech therapy for children", '<span class="c1">Helping</span> <span class="c2">little voices</span> <span class="c3">grow</span>',
-      "Late talking, unclear speech, autism or stammering: our RCI-registered speech therapist works through play, at our Sector 137 clinic, at home or online, and every visit ends with simple practice ideas for home.",
+{hero("🗣️ Helping little voices grow", '<span class="c1">Speech Therapy</span> <span class="c2">in Noida,</span> <span class="c3">Sector 137</span>',
+      "Speech therapy for children near you in Sector 137, Noida: late talking, unclear speech, autism or stammering. Our RCI-registered speech therapist works through play, at our clinic, at home or online, and every visit ends with simple practice ideas for home.",
       wa_text, "play-room", "The colourful Vocalzz play room")}
 
 <section class="lp-sec"><h2>Which sounds like your child?</h2><p class="lp-sub">Tap the one closest to your worry. You don't need a diagnosis to ask.</p>
@@ -353,8 +353,8 @@ def home_therapy():
     s = _svc("therapy-at-home")
     return f"""<style>{BASE}{THEMES["playful"]}.lp-vs{{display:grid;gap:14px}}@media (min-width:800px){{.lp-vs{{grid-template-columns:1fr 1fr}}}}.lp-vs div{{border-radius:20px;padding:18px 20px;border:2px solid var(--line);background:#fff}}.lp-vs h3{{margin-top:0}}.lp-vs ul{{margin:0;padding-left:1.1em}}</style><div class="lp">
 {FLAG.format("Therapy at home (playful style)") if PREVIEW else ""}
-{hero("🏠 Speech therapy &amp; OT at home", '<span class="c1">Therapy</span> <span class="c2">in your</span> <span class="c3">own home</span>',
-      "When coming to the clinic is hard, our therapists can visit you in parts of Noida and Greater Noida. Your child practises with their own toys and routines, and you learn alongside.",
+{hero("🏠 Therapy in your own home", '<span class="c1">Speech Therapy &amp; Occupational Therapy</span> <span class="c2">at Home</span> <span class="c3">in Noida</span>',
+      "Speech therapist and occupational therapist home visits in parts of Noida and Greater Noida. When coming to the clinic is hard, our therapists come to you. Your child practises with their own toys and routines, and you learn alongside.",
       wa_text, "flashcards", "A therapist playing a picture-card game with a child", fee=HOME_FEE)}
 
 <section class="lp-sec"><h2>What a home session looks like</h2>{steps([

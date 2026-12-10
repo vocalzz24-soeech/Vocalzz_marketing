@@ -204,7 +204,7 @@ SERVICES = [
         "title": "Occupational Therapy for Children in Sector 137, Noida | Vocalzz Speech & Audio",
         "desc": "Paediatric occupational therapy in Sector 137, Noida: sensory integration, fine motor skills, handwriting, attention and daily living skills, with guidance for parents.",
         "h1": "Occupational Therapy in Sector 137, Noida",
-        "lead": "Helping children build the everyday skills that make home and school easier, from holding a pencil to managing busy, noisy places.",
+        "lead": "Looking for an occupational therapist near you in Noida? We help children build the everyday skills that make home and school easier, from holding a pencil to managing busy, noisy places.",
         "wa": "Hi Vocalzz, I'd like to know about occupational therapy for my child.",
         "who": ["Children who are very sensitive to noise, touch, clothes or food, or who seek a lot of movement",
                 "Children who find buttons, scissors, cutlery or handwriting difficult",
