@@ -491,6 +491,7 @@ def build_service(s):
 <li>Led by Dr. Tanu Garg · 10+ years</li>
 <li>Sector 137, Noida Expressway</li>
 <li>WhatsApp us 7 days a week</li>
+{"" if s["slug"] == "speech-therapy-greater-noida" else "<li>📹 CCTV-equipped clinic</li>"}
 </ul>
 {"" if s["slug"] == "speech-therapy-greater-noida" else reviews_html(["abuzar", "anjali"] if s["slug"] == "occupational-therapy" else ["anjali"] if s["slug"] in ADULT_SLUGS else ["lalit", "anjali"])}
 </header>

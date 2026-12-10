@@ -15,6 +15,7 @@ You are working for **Vocalzz Speech & Audio** (Vocalzz), a speech, occupational
 - **Website:** https://vocalzz.com
 - **Email:** contactus@vocalzz.com (the only email to publish; help@ is not used)
 - **Instagram:** @vocalzz_4u
+- **CCTV:** clinic is CCTV-equipped (owner, 10 Dec 2026); say "CCTV-equipped clinic" only, no claims about live viewing unless the owner confirms
 - **Google rating:** 4.9★ from 130 reviews (confirmed by owner, 7 Dec 2026)
 - **Tagline:** "Better Communication, Better Life"
 

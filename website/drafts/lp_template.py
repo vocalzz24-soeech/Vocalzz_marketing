@@ -120,6 +120,7 @@ def img(name, alt, sizes="(min-width: 900px) 480px, 100vw", lazy=True):
             f'sizes="{sizes}" width="1200" height="1200" {"loading=\"lazy\" " if lazy else "fetchpriority=\"high\" "}decoding="async" alt="{bp.esc(alt)}">')
 
 
+CCTV = "📹 CCTV-equipped clinic"  # owner, 10 Dec 2026: clinic is CCTV-equipped (not on the Greater Noida comparison page)
 TRUST = ["★ 4.9 on Google · 130 reviews", "Dr. Tanu Garg · BASLP · RCI registered", "Logix Blossom County, Sector 137", "Hindi & English"]
 
 
@@ -147,7 +148,7 @@ def hero(tag, h1_html, lead, wa_text, photo, alt, fee=FEE, cb=None):
 <span class="lp-tag">{tag}</span><h1>{h1_html}</h1><p class="lead">{bp.esc(lead)}</p>
 <div class="cta-row"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn btn-ghost" href="{bp.TEL}">📞 Call +91 99106 71188</a>{f'<button type="button" class="btn btn-cb" data-cb="{cb}">📞 Request a call back</button>' if cb else ""}</div>
 {f'<p class="fee-line">💰 {bp.esc(fee)}</p>' if fee else ""}
-<ul class="lp-trust">{"".join(f"<li>{bp.esc(t)}</li>" for t in TRUST)}</ul>{("\n" + bp.reviews_html(["anjali"] if cb == "stammering" else ["lalit", "anjali"])) if cb else ""}</div>
+<ul class="lp-trust">{"".join(f"<li>{bp.esc(t)}</li>" for t in (TRUST + [CCTV] if cb else TRUST))}</ul>{("\n" + bp.reviews_html(["anjali"] if cb == "stammering" else ["lalit", "anjali"])) if cb else ""}</div>
 <figure>{img(photo, alt, lazy=False)}</figure></section>"""
 
 
