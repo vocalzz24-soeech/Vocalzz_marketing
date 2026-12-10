@@ -141,11 +141,11 @@ FEE = "Consultation ₹399 (fully adjusted if you take a therapy package) · The
 HOME_FEE = "Consultation ₹399 (fully adjusted in your package) · Home visit fees shared on WhatsApp"
 
 
-def hero(tag, h1_html, lead, wa_text, photo, alt, fee=FEE):
+def hero(tag, h1_html, lead, wa_text, photo, alt, fee=FEE, cb=None):
     wa = bp.esc(bp.wa(wa_text))
     return f"""<section class="lp-hero"><div>
 <span class="lp-tag">{tag}</span><h1>{h1_html}</h1><p class="lead">{bp.esc(lead)}</p>
-<div class="cta-row"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn btn-ghost" href="{bp.TEL}">📞 Call +91 99106 71188</a></div>
+<div class="cta-row"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn btn-ghost" href="{bp.TEL}">📞 Call +91 99106 71188</a>{f'<button type="button" class="btn btn-cb" data-cb="{cb}">📞 Request a call back</button>' if cb else ""}</div>
 {f'<p class="fee-line">💰 {bp.esc(fee)}</p>' if fee else ""}
 <ul class="lp-trust">{"".join(f"<li>{bp.esc(t)}</li>" for t in TRUST)}</ul></div>
 <figure>{img(photo, alt, lazy=False)}</figure></section>"""
@@ -167,7 +167,7 @@ def late_talkers():
 {FLAG.format("Late Talkers pilot (playful style)") if PREVIEW else ""}
 {hero("🎈 Little words start with play!", '<span class="c1">Child Not Talking Yet?</span> <span class="c2">Speech Delay Therapy</span> <span class="c3">in Noida</span>',
       "Is your 2- or 3-year-old not talking yet? At Vocalzz in Sector 137, Noida, children learn to talk through games, songs, picture cards and play, with an RCI-registered speech therapist who keeps every visit playful. You get easy play ideas to try at home too.",
-      wa_text, "flashcards", "A therapist playing a picture-card game with a child at Vocalzz")}
+      wa_text, "flashcards", "A therapist playing a picture-card game with a child at Vocalzz", cb="late_talker")}
 
 <section class="lp-sec"><h2>🎯 Quick check for parents</h2><p class="lp-sub">Two taps. Not a diagnosis, just a friendly first step.</p>
 <div class="lp-quiz" id="lq">
@@ -224,7 +224,7 @@ def stammering():
 {FLAG.format("Stammering pilot (calm style)") if PREVIEW else ""}
 {hero("Speak with more ease and confidence", "Stammering &amp; Stuttering Treatment in Noida",
       "Stammering is common and it's nobody's fault. With an RCI-registered speech therapist, children, teens and adults learn practical ways to speak more easily, and practise for real situations like class, phone calls and interviews. At our Sector 137 clinic or online.",
-      wa_text, "waiting-room", "The calm waiting area at Vocalzz, Sector 137")}
+      wa_text, "waiting-room", "The calm waiting area at Vocalzz, Sector 137", cb="stammering")}
 
 <section class="lp-sec"><h2>Is it a phase, or time for advice?</h2><p class="lp-sub">Many young children repeat words while their language grows quickly. Here's a simple guide.</p>
 <div class="lp-vs">
@@ -282,7 +282,7 @@ def child_speech():
 {FLAG.format("Child speech (playful style)") if PREVIEW else ""}
 {hero("🗣️ Helping little voices grow", '<span class="c1">Speech Therapy</span> <span class="c2">in Noida,</span> <span class="c3">Sector 137</span>',
       "Speech therapy for children near you in Sector 137, Noida: late talking, unclear speech, autism or stammering. Our RCI-registered speech therapist works through play, at our clinic, at home or online, and every visit ends with simple practice ideas for home.",
-      wa_text, "play-room", "The colourful Vocalzz play room")}
+      wa_text, "play-room", "The colourful Vocalzz play room", cb="speech")}
 
 <section class="lp-sec"><h2>Which sounds like your child?</h2><p class="lp-sub">Tap the one closest to your worry. You don't need a diagnosis to ask.</p>
 <div class="lp-worry">{"".join(f"<div><b>{t}</b>{d}</div>" for t, d in worries)}</div></section>
@@ -355,7 +355,7 @@ def home_therapy():
 {FLAG.format("Therapy at home (playful style)") if PREVIEW else ""}
 {hero("🏠 Therapy in your own home", '<span class="c1">Speech Therapy &amp; Occupational Therapy</span> <span class="c2">at Home</span> <span class="c3">in Noida</span>',
       "Speech therapist and occupational therapist home visits in parts of Noida and Greater Noida. When coming to the clinic is hard, our therapists come to you. Your child practises with their own toys and routines, and you learn alongside.",
-      wa_text, "flashcards", "A therapist playing a picture-card game with a child", fee=HOME_FEE)}
+      wa_text, "flashcards", "A therapist playing a picture-card game with a child", fee=HOME_FEE, cb="home")}
 
 <section class="lp-sec"><h2>What a home session looks like</h2>{steps([
     ("Settle in 🧸", "Our therapist starts with your child's own toys and a favourite activity."),

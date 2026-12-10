@@ -30,6 +30,8 @@ import {
   APPT_SELECT, CONSULTATION, isConsultation, loadAppointment, notifyBooked, notifyCancelled, notifyRescheduled, notifySeriesBooked, notifySeriesCancelled, notifySeriesMoved, runReminders,
   type ApptRow,
 } from "./notify.ts";
+import { alertCallback, CONSENT_TEXT, corsHeaders, parseCallback } from "./callback.ts";
+import { callbackBanner, callbacksPage, type CallbackRow } from "./callback-views.ts";
 import {
   appointmentPage, loginPage, messagesPage, newAppointmentPage, patientsPage, schedulePage,
   setupPage, therapistsPage, patientEditPage, therapistEditPage, holidaysPage, patientSummaryPage, SERVICES, consultBanner, type ApptForm, type ConsultState, type NewPatientForm, type CommentRow, type MessageRow, type PatientNote, type PatientProgress, type PatientRow, journey, JOURNEY, type TherapistRow, adMatchPage,
@@ -42,7 +44,7 @@ const app = new Hono<AppEnv>();
 
 // --- Security headers and same-origin check for form posts -----------------------------
 app.use("*", async (c, next) => {
-  if (c.req.method === "POST") {
+  if (c.req.method === "POST" && c.req.path !== "/api/callback") { // the website's call-back form posts from vocalzz.com (own CORS rules)
     const origin = c.req.header("origin");
     if (origin && new URL(origin).host !== new URL(c.req.url).host) return c.text("Forbidden", 403);
   }
@@ -111,6 +113,30 @@ app.post("/login", async (c) => {
   return c.redirect("/", 303);
 });
 
+// --- Website "Request a call back" form (public; vocalzz.com only) ---------------------------------
+app.options("/api/callback", (c) => c.body(null, 204, corsHeaders(c.req.header("origin"))));
+app.post("/api/callback", async (c) => {
+  const cors = corsHeaders(c.req.header("origin"));
+  const reply = (body: object, status: 200 | 400 | 403 | 429) => c.json(body, status, cors);
+  if (!cors["Access-Control-Allow-Origin"]) return reply({ ok: false, error: "Not allowed" }, 403);
+  let body: Record<string, unknown> = {};
+  try { body = (await c.req.json()) as Record<string, unknown>; } catch { return reply({ ok: false, error: "Bad request" }, 400); }
+  const parsed = parseCallback(body);
+  if (!parsed.ok) return parsed.spam ? reply({ ok: true }, 200) : reply({ ok: false, error: parsed.error }, 400);
+  const d = parsed.data;
+  const db = c.env.DB;
+  const [dup, recent] = await db.batch([
+    db.prepare("SELECT COUNT(*) AS n FROM callback_requests WHERE phone = ? AND created_at >= datetime('now', '-30 minutes')").bind(d.phone),
+    db.prepare("SELECT COUNT(*) AS n FROM callback_requests WHERE created_at >= datetime('now', '-1 hour')"),
+  ]);
+  if (((dup.results?.[0] as { n: number } | undefined)?.n ?? 0) > 0) return reply({ ok: true }, 200); // same number again: already on the list
+  if (((recent.results?.[0] as { n: number } | undefined)?.n ?? 0) >= 30) return reply({ ok: false, error: "Too many requests right now. Please WhatsApp us instead." }, 429);
+  await db.prepare("INSERT INTO callback_requests (phone, topic, best_time, page, from_ad, gclid, consent_text) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .bind(d.phone, d.topic, d.best_time, d.page, d.from_ad, d.gclid, CONSENT_TEXT).run();
+  try { c.executionCtx.waitUntil(alertCallback(c.env)); } catch { await alertCallback(c.env); }
+  return reply({ ok: true }, 200);
+});
+
 // Server time per request, so slow pages can be told apart from slow networks (browser dev tools → Network → Timing).
 app.use("*", async (c, next) => {
   const t0 = Date.now();
@@ -165,6 +191,7 @@ app.get("/", async (c) => {
       db.prepare(`SELECT COUNT(*) AS n FROM messages m JOIN appointments a ON a.id = m.appointment_id WHERE ${PENDING_WHERE}`).bind(...pendingArgs()),
       followUpsStmt(c.env),
       consultsToBookStmt(c.env),
+      db.prepare("SELECT COUNT(*) AS n FROM callback_requests WHERE status = 'new'"),
     ] : [
       db.prepare(`SELECT d.title FROM policy_docs d WHERE d.archived_at IS NULL
          AND NOT EXISTS (SELECT 1 FROM policy_acks a WHERE a.doc_id = d.id AND a.user_id = ?) ORDER BY d.title`).bind(user.id),
@@ -190,7 +217,7 @@ app.get("/", async (c) => {
   });
   const chips = win.days.map((d) => ({ day: d, booked: mine.filter((a) => a.status === "booked" && istDay(new Date(a.start_utc)) === d).length, holiday: holidayOf.get(d) }));
   const banner = isAdmin
-    ? html`${pendingLeaveBanner(rows<{ n: number }>(4)[0]?.n ?? 0)}${consultBanner(rows<{ name: string }>(7).map((r) => r.name))}`
+    ? html`${callbackBanner(rows<{ n: number }>(8)[0]?.n ?? 0)}${pendingLeaveBanner(rows<{ n: number }>(4)[0]?.n ?? 0)}${consultBanner(rows<{ name: string }>(7).map((r) => r.name))}`
     : unreadPoliciesBanner(rows<{ title: string }>(4).map((u) => u.title));
   return c.html(schedulePage(user, win, chips, today, days, takeFlash(c), isAdmin ? rows<{ n: number }>(5)[0]?.n ?? 0 : 0, mineOnly,
     isAdmin ? followUpsFrom(rows(6)) : [], banner));
@@ -1480,6 +1507,21 @@ app.get("/messages/:id/send", adminOnly, async (c) => {
   if (m.status === "skipped") return c.text("This patient has not agreed to WhatsApp messages.", 400);
   await c.env.DB.prepare("UPDATE messages SET manual_sent_at = ? WHERE id = ? AND manual_sent_at IS NULL").bind(new Date().toISOString(), m.id).run();
   return c.redirect(`https://wa.me/${m.to_phone}?text=${encodeURIComponent(m.body_preview)}`, 302);
+});
+
+// --- Call-back requests from the website --------------------------------------------------------
+app.get("/callbacks", adminOnly, async (c) => {
+  const { results } = await c.env.DB.prepare("SELECT * FROM callback_requests ORDER BY (status = 'new') DESC, created_at DESC LIMIT 200").all<CallbackRow>();
+  return c.html(callbacksPage(c.get("user"), results, takeFlash(c)));
+});
+app.post("/callbacks/:id/done", adminOnly, async (c) => {
+  await c.env.DB.prepare("UPDATE callback_requests SET status = 'done', handled_at = datetime('now'), handled_by = ? WHERE id = ?")
+    .bind(c.get("user").id, Number(c.req.param("id"))).run();
+  return redirectWith(c, "/callbacks", { type: "ok", text: "Marked as called." });
+});
+app.post("/callbacks/:id/reopen", adminOnly, async (c) => {
+  await c.env.DB.prepare("UPDATE callback_requests SET status = 'new', handled_at = NULL, handled_by = NULL WHERE id = ?").bind(Number(c.req.param("id"))).run();
+  return redirectWith(c, "/callbacks", { type: "ok", text: "Moved back to the to-call list." });
 });
 
 export default {

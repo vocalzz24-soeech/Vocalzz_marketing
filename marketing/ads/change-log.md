@@ -34,3 +34,10 @@
 - Keywords NOT paused (owner: leak minimal).
 - Baseline (8–9 Dec): landing page below avg on 25/26 keywords; QS speech therapy near me 4 (lost 79%), speech therapy centre 2 (84%), speech therapist noida 5 (33%), occupational therapist near me 1, child not talking –, Greater Noida 5–7.
 - Watch: daily rank-lost share + CPC per keyword; QS/landing-page rating from ~3–7 days; Clarity quick-backs. Review vs Greater Noida.
+
+## 10 Dec — "Request a call back" button (owner: "add the request callback button on the website")
+- Button under WhatsApp/Call on all service + landing pages EXCEPT Greater Noida (comparison page). Topic pre-picked per page.
+- Form: mobile (phone suggests own number), topic, best time. No tick box: consent line above "Call me back" (tap = consent, DPDP clear action; owner wanted no extra click, pre-ticked box not valid consent).
+- Saved in booking app → menu "📞 Call-back requests" + green banner on the schedule. Marks "Google ad" if visit came from an ad (gclid / gad_source). Event "callback_request" pushed to dataLayer + Clarity (not yet a Google Ads conversion).
+- Phone alert: optional ntfy app (secret NTFY_TOPIC in Cloudflare) — owner to set up.
+- Watch: requests per day, from ad vs not; do WhatsApp taps drop (cannibalisation)?

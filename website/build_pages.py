@@ -419,6 +419,11 @@ STEPS = """<ol class="steps" style="margin-top:12px">
 </ol>"""
 
 
+# "Request a call back" topic pre-picked per page (callback.js); Greater Noida has no button (comparison page, owner 10 Dec 2026).
+CB_TOPIC = {"speech-language-therapy": "speech", "child-not-talking": "late_talker", "speech-therapy-adults": "adult", "occupational-therapy": "ot",
+            "voice-therapy": "adult", "therapy-at-home": "home", "stammering-therapy": "stammering"}
+
+
 def build_service(s):
     others = [o for o in SERVICES if o["slug"] != s["slug"]]
     related = "".join(f'<a href="/{o["slug"]}/">{esc(o["name"])}<span>{esc(o["lead"][:80].rsplit(" ", 1)[0])}…</span></a>' for o in others[:3])
@@ -430,6 +435,7 @@ def build_service(s):
 <div class="cta-row">
 <a class="btn btn-wa" href="{esc(wa(s["wa"]))}" target="_blank" rel="noopener">Book an assessment</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
+{"" if s["slug"] == "speech-therapy-greater-noida" else f'<button type="button" class="btn btn-cb" data-cb="{CB_TOPIC.get(s["slug"], "other")}">📞 Request a call back</button>'}
 </div>
 {"" if s["slug"] == "audiology" else '<p class="fee-line">💰 Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy from ₹600 per session</p>'}
 <ul class="trust" aria-label="Why families trust us">

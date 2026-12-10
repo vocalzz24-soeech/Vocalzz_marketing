@@ -155,6 +155,7 @@ ${user.role === "admin" ? html`<div class="sep"></div><div class="label">Admin</
 <a href="/dashboard">📊 Dashboard</a>
 <a href="/seo">🔎 SEO report</a>
 <a href="/ads">📈 Google Ads</a>
+<a href="/callbacks">📞 Call-back requests</a>
 <a href="/patients">👨‍👩‍👧 Patients</a>
 <a href="/therapists">🧑‍⚕️ Therapists</a>
 <a href="/bills">🧾 Bills</a>

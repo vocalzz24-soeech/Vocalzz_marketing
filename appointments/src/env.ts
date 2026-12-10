@@ -30,6 +30,8 @@ export interface Env {
   GADS_LOGIN_CUSTOMER_ID?: string;
   GADS_DEVELOPER_TOKEN?: string;
   GADS_API_VERSION?: string;
+  /** Secret topic name on ntfy.sh for the "new call-back request" phone alert (optional). */
+  NTFY_TOPIC?: string;
 }
 
 // Minimal D1 types so the project needs no extra type packages.
