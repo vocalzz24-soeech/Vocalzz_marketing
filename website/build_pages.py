@@ -87,10 +87,12 @@ CLINIC = {"@type": "MedicalClinic", "name": "Vocalzz Speech & Audio", "alternate
                       "addressLocality": "Noida", "addressRegion": "Uttar Pradesh", "postalCode": "201304", "addressCountry": "IN"}}
 
 
-def aside(service: str, wa_text: str) -> str:
+def aside(service: str, wa_text: str, cb: str = "other") -> str:
+    # 10 Dec 2026: call-back first. Desktop visitors (Clarity) read the page, hovered these buttons, but can't easily WhatsApp/call from a laptop.
     return f"""<aside class="aside-card" aria-label="Book an assessment">
 <h2>Talk to our team</h2>
 <p>Tell us your concern and the age of the person who needs support. We'll suggest a time for an assessment.</p>
+<button type="button" class="btn btn-cb" data-cb="{cb}">📞 Request a call back</button>
 <a class="btn btn-wa" href="{esc(wa(wa_text))}" target="_blank" rel="noopener">Book on WhatsApp</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
 <ul>
@@ -467,7 +469,7 @@ def build_service(s):
 <div class="related">{related}</div>
 <p style="margin-top:18px"><a href="/services/">See all services →</a></p>
 </article>
-{aside(s["name"], s["wa"])}
+{aside(s["name"], s["wa"], CB_TOPIC.get(s["slug"], "other"))}
 </div>"""
     schema = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": s["h1"], "url": f'{SITE}/{s["slug"]}/',
                "about": {"@type": "MedicalTherapy", "name": s["name"]}, "provider": CLINIC, "inLanguage": "en-IN"},
