@@ -13,7 +13,7 @@ Do NOTHING below until the owner confirms. Voice therapy page (/voice-therapy/) 
    c. ✅ DONE 30 Nov via Windsor: Campaign negatives (phrase): hearing test, hearing aid, hearing aids, audiologist, audiometry, ear test, bera test, oae test, pta test
    Keep hearing on the website and Business Profile (organic only)
 2. Voice therapy in ads: add voice keywords / point Adults voice searches to /voice-therapy/ (to plan with owner)
-3. Structured snippet asset (Services: Speech therapy, Stammering, Occupational therapy, Voice therapy, Special education); image assets once owner sends 6–8 photos
+3. ✅ Structured snippet EXISTS (owner screenshot 10 Dec): "Service catalog" at campaign level, Eligible, added 30 Nov 3:43 pm by owner — Speech therapy, Stammering therapy, Occupational therapy, Voice therapy, Special education, Therapy at home, Online therapy. Image assets: blocked (account too new + advertiser verification pending) → retry after verification approved; owner adds them manually (Windsor cannot upload images); 5 cleaned clinic photos ready in website/public/photos/lp/
 4. Budget step ₹400 → ₹600 around 2 Dec, after re-checking 5 full days + booking-app leads
 5. Directory clean-up sheet. ANSWERED 2 Dec: clinic was previously at Tower-P, 308, Blossom County (old premises), moved to Tower E-004. Any listing showing Tower-P 308 = OLD ADDRESS → update to E-004 (not a fake listing).
 7. ✅ DONE 29 Nov via Windsor (owner approved): max CPC cap ₹40 → ₹60 (Maximize clicks, budget still ₹400/day). Review ~5 Dec: lost-to-rank %, clicks, cost per lead (booking app)
