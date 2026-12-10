@@ -482,6 +482,7 @@ def build_services_index():
 <div class="cta-row" style="margin:18px 0 64px">
 <a class="btn btn-wa" href="{esc(wa("Hi Vocalzz, I'm not sure which therapy my child needs. Can you help?"))}" target="_blank" rel="noopener">Ask us on WhatsApp</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
+<button type="button" class="btn btn-cb" data-cb="other">📞 Request a call back</button>
 </div>"""
     schema = [{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{s['slug']}/", "name": s["name"]} for i, s in enumerate(SERVICES)]}]
@@ -526,6 +527,7 @@ def build_about():
 <div class="cta-row" style="margin:18px 0 64px">
 <a class="btn btn-wa" href="{esc(wa("Hi Vocalzz, I'd like to book an assessment."))}" target="_blank" rel="noopener">Book an assessment</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
+<button type="button" class="btn btn-cb" data-cb="other">📞 Request a call back</button>
 </div>
 </article>
 </div>"""
@@ -554,6 +556,7 @@ def build_contact():
 <li><span class="ic" aria-hidden="true">📸</span><span><strong>Instagram</strong><br><a href="https://www.instagram.com/vocalzz_4u/" target="_blank" rel="noopener">@vocalzz_4u</a></span></li>
 </ul>
 <div class="cta-row" style="margin-top:18px">
+<button type="button" class="btn btn-cb" data-cb="other">📞 Request a call back</button>
 <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vocalzz%20Sector%20137%20Noida&amp;destination_place_id=ChIJz71slSnpDDkRpzljahBPIU0" target="_blank" rel="noopener">Get directions</a>
 <a class="btn btn-ghost" href="https://maps.google.com/maps?cid=5557810347074861479" target="_blank" rel="noopener">See us on Google Maps</a>
 </div>
@@ -616,6 +619,7 @@ def build_post(post):
 <div class="cta-row" style="margin:18px 0">
 <a class="btn btn-wa" href="{esc(wa(post["wa"]))}" target="_blank" rel="noopener">Ask us on WhatsApp</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
+<button type="button" class="btn btn-cb" data-cb="other">📞 Request a call back</button>
 </div>
 <p>Learn more about <a href="{svc_url}">{esc(svc_name)} at Vocalzz</a> · <a href="/blog/">More parent tips</a></p>
 <div style="height:48px"></div>
