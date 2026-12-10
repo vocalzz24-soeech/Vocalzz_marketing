@@ -26,3 +26,11 @@
 - Page speed tested locally (mobile, slow 4G, 4× CPU): LCP 0.9–1.4 s, 130–270 KB → speed is NOT the issue (live site not reachable from this workspace).
 - Likely cause: page headings don't match searches (H1s "Helping little voices grow", "Little words start with play!", "Speech therapy that fits your family"). Google's landing-page rating is based on history, so it lags 1–2 weeks after changes.
 - Proposed (owner to choose): 1) keyword-matching H1 + first line on landing pages; 2) pause QS1–2 keywords; bids NOT raised (avg CPC ₹22 vs ₹60 cap).
+
+## 10 Dec — LANDING PAGE FIX (owner approved: "change the headings of every page… leave Greater Noida out… do the floating buttons")
+- Headings now match searches: speech-language-therapy "Speech Therapy in Noida, Sector 137"; child-not-talking "Child Not Talking Yet? Speech Delay Therapy in Noida"; therapy-at-home "Speech Therapy & Occupational Therapy at Home in Noida"; stammering-therapy "Stammering & Stuttering Treatment in Noida"; homepage "Speech, Occupational & Behavioural Therapy in Noida, Sector 137"; OT first line "Looking for an occupational therapist near you in Noida?". Friendly lines moved to the small label.
+- Floating buttons: call circle + jump arrow hidden, "Chat with us" → small round WhatsApp icon (sticky header keeps Call + WhatsApp). Staff: footer link or booking app icon.
+- Greater Noida page UNCHANGED (heading + old floating buttons, body.keep-floats) = comparison page.
+- Keywords NOT paused (owner: leak minimal).
+- Baseline (8–9 Dec): landing page below avg on 25/26 keywords; QS speech therapy near me 4 (lost 79%), speech therapy centre 2 (84%), speech therapist noida 5 (33%), occupational therapist near me 1, child not talking –, Greater Noida 5–7.
+- Watch: daily rank-lost share + CPC per keyword; QS/landing-page rating from ~3–7 days; Clarity quick-backs. Review vs Greater Noida.

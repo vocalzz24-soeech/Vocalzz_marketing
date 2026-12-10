@@ -222,7 +222,7 @@ def stammering():
     wa_text = "Hi Vocalzz, I'd like to know about stammering therapy. Age: "
     return f"""<style>{BASE}{THEMES["calm"]}</style><div class="lp">
 {FLAG.format("Stammering pilot (calm style)") if PREVIEW else ""}
-{hero("Stammering · Stuttering · हकलाना", "Speak with more ease and confidence",
+{hero("Speak with more ease and confidence", "Stammering &amp; Stuttering Treatment in Noida",
       "Stammering is common and it's nobody's fault. With an RCI-registered speech therapist, children, teens and adults learn practical ways to speak more easily, and practise for real situations like class, phone calls and interviews. At our Sector 137 clinic or online.",
       wa_text, "waiting-room", "The calm waiting area at Vocalzz, Sector 137")}
 
@@ -500,7 +500,9 @@ def build_live():
         schema = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": s["h1"], "url": f"{bp.SITE}/{slug}/",
                    "about": {"@type": "MedicalTherapy", "name": s["name"]}, "provider": bp.CLINIC, "inLanguage": "en-IN"},
                   bp.faq_schema(faqs)]
-        bp.page(f"/{slug}/", s["title"], s["desc"], [("Home", "/"), ("Services", "/services/"), (s["name"], f"/{slug}/")], body, schema)
+        bp.page(f"/{slug}/", s["title"], s["desc"], [("Home", "/"), ("Services", "/services/"), (s["name"], f"/{slug}/")], body, schema,
+                # owner, 10 Dec 2026: Greater Noida page left exactly as it was (comparison page), incl. the old floating buttons
+                body_class="keep-floats" if slug == "speech-therapy-greater-noida" else "")
     if ONLINE_LIVE:
         build_online_stammering()
 

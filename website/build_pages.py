@@ -31,7 +31,7 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
-def page(path: str, title: str, description: str, crumbs: list[tuple[str, str]], body: str, schema: list[dict]) -> None:
+def page(path: str, title: str, description: str, crumbs: list[tuple[str, str]], body: str, schema: list[dict], body_class: str = "") -> None:
     url = f"{SITE}{path}"
     crumb_items = [{"@type": "ListItem", "position": i + 1, "name": name, "item": f"{SITE}{href}"}
                    for i, (name, href) in enumerate(crumbs)]
@@ -65,7 +65,7 @@ def page(path: str, title: str, description: str, crumbs: list[tuple[str, str]],
 <link rel="preload" href="/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 {"".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' + chr(10) for s in schema)}</head>
-<body>
+<body{f' class="{body_class}"' if body_class else ""}>
 
 {HEADER}
 

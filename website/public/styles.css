@@ -393,3 +393,10 @@ p { margin: 0 0 1em; }
 
 /* Fee line under the hero buttons (owner, 7 Dec 2026) */
 .fee-line{margin:16px 0 0;font-weight:800;font-size:1rem;background:#fff;border:2px solid var(--teal);color:var(--ink);border-radius:14px;padding:10px 14px;display:inline-block;max-width:100%}
+
+/* 10 Dec 2026 (owner): fewer floating buttons. The sticky header already shows Call + WhatsApp, so on every page
+   the floating call circle and the jump arrow are hidden and "Chat with us" becomes a small round WhatsApp icon.
+   body.keep-floats keeps the old set (Greater Noida page, left unchanged as the comparison page). */
+body:not(.keep-floats) .call-float, body:not(.keep-floats) .jump-float { display: none; }
+body:not(.keep-floats) .wa-float span { display: none; }
+body:not(.keep-floats) .wa-float { padding: 14px; }
