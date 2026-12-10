@@ -179,6 +179,9 @@ SERVICES = [
         "h1": "Speech Therapy for Adults in Noida",
         "lead": "Speech therapy isn't only for children. We help adults who stammer, adults with voice problems, and people with speech, language or swallowing difficulties after a stroke or illness, at our Sector 137 clinic or online.",
         "wa": "Hi Vocalzz, I'd like to know about speech therapy for an adult.",
+        # 10 Dec 2026 (Clarity): adult visitors read 20–28 s and left without contacting; many adults who stammer avoid calls
+        "wa_label": "💬 WhatsApp us (no call needed)",
+        "note": "Prefer not to talk on the phone? Many adults who stammer feel the same. Just send us a WhatsApp message, or leave your number and choose a time that suits you.",
         "who": ["Adults who stammer on the phone, in meetings, in interviews or when introducing themselves",
                 "Teachers, singers, call-centre staff and others with a hoarse, tired or weak voice",
                 "People who find it hard to speak, find words or understand after a stroke (aphasia)",
@@ -440,10 +443,11 @@ def build_service(s):
 <h1>{esc(s["h1"])}</h1>
 <p class="lead">{esc(s["lead"])}</p>
 <div class="cta-row">
-<a class="btn btn-wa" href="{esc(wa(s["wa"]))}" target="_blank" rel="noopener">Book an assessment</a>
+<a class="btn btn-wa" href="{esc(wa(s["wa"]))}" target="_blank" rel="noopener">{esc(s.get("wa_label", "Book an assessment"))}</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
 {"" if s["slug"] == "speech-therapy-greater-noida" else f'<button type="button" class="btn btn-cb" data-cb="{CB_TOPIC.get(s["slug"], "other")}">📞 Request a call back</button>'}
 </div>
+{f'<p class="hero-note">{esc(s["note"])}</p>' if s.get("note") else ""}
 {"" if s["slug"] == "audiology" else '<p class="fee-line">💰 Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy from ₹600 per session</p>'}
 <ul class="trust" aria-label="Why families trust us">
 <li><span class="star" aria-hidden="true">★</span> 4.9 on Google · 130 reviews</li>
@@ -607,8 +611,31 @@ def published_posts():
     return sorted([p for p in POSTS if p["status"] == "published"], key=lambda p: p["date"], reverse=True)
 
 
+# 10 Dec 2026 (Clarity): blog readers stayed 1–2 min but had no next step until the very end.
+# slug: (insert before this h2, question, (link text, url), call-back topic)
+BLOG_MID = {
+    "late-talker-signs": ("Why hearing should be checked too", "Worried about your child's talking?",
+                          ("See how we help late talkers", "/child-not-talking/"), "late_talker"),
+    "speech-therapy-mistakes-parents-make": ("6. Talking a lot, and fast", "Is your child talking less than you expected?",
+                          ("See how we help late talkers", "/child-not-talking/"), "late_talker"),
+    "stammering-tips-teens-adults": ("The habits that quietly make it worse", "Would you like to work on this with a therapist?",
+                          ("See our stammering therapy", "/stammering-therapy/"), "stammering"),
+}
+
+
+def mid_box(q, link, topic):
+    return (f'<aside class="mid-cta"><p class="mid-q">{esc(q)}</p>'
+            f'<p>Leave your number and we\'ll call you back, or <a href="{link[1]}">{esc(link[0])} →</a></p>'
+            f'<button type="button" class="btn btn-cb" data-cb="{topic}">📞 Request a call back</button></aside>\n')
+
+
 def build_post(post):
     svc_name, svc_url = post["service"]
+    mid = BLOG_MID.get(post["slug"])
+    if mid and f"<h2>{mid[0]}</h2>" in post["body"]:
+        post = dict(post, body=post["body"].replace(f"<h2>{mid[0]}</h2>", mid_box(mid[1], mid[2], mid[3]) + f"<h2>{mid[0]}</h2>", 1))
+    if mid:
+        svc_name, svc_url = (mid[2][0].replace("See how we help ", "help for ").replace("See our ", ""), mid[2][1]) if post["slug"] != "stammering-tips-teens-adults" else (svc_name, svc_url)
     if post.get("reviewed_on"):
         reviewed = f' · Reviewed by Dr. Tanu Garg, Speech-Language Therapist, on {nice_date(post["reviewed_on"])}'
     elif post["status"] == "published":
@@ -626,7 +653,7 @@ def build_post(post):
 <div class="cta-row" style="margin:18px 0">
 <a class="btn btn-wa" href="{esc(wa(post["wa"]))}" target="_blank" rel="noopener">Ask us on WhatsApp</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
-<button type="button" class="btn btn-cb" data-cb="other">📞 Request a call back</button>
+<button type="button" class="btn btn-cb" data-cb="{mid[3] if mid else "other"}">📞 Request a call back</button>
 </div>
 <p>Learn more about <a href="{svc_url}">{esc(svc_name)} at Vocalzz</a> · <a href="/blog/">More parent tips</a></p>
 <div style="height:48px"></div>
