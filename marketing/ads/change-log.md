@@ -19,3 +19,10 @@
 - Clicks: 20 headline + 3 sitelink = 23 to website; 11 listing card; 1 directions.
 - Ad groups: Greater Noida 17 clicks ₹358; Late Talkers 8 ₹195; Child Speech 6 ₹131; Adults 2; Home 1; OT 1; Stammering 0; Brand no impressions.
 - v3 vs old (8–9 Dec): v3 124 impr / 14 clicks (11.3%) / ₹316 / 0.375 conv; old 328 / 43 (13.1%) / ₹900 / 1.625 conv. Day-1 v3 lead (27.5% vs 13.9%) did not hold. Decide on 11 Dec.
+
+## 10 Dec: why ~52% of searches are lost to ad rank (facts, 8–9 Dec keyword data)
+- Landing page experience BELOW AVERAGE on 25 of 26 keywords with a score (only "stammering treatment" = average). Ad relevance mostly above average; expected CTR mostly average.
+- Quality scores: 7 (gr noida, adults, stammering) · 5–6 (most) · 4 (speech therapy/therapist near me, voice therapy) · 3 sensory integration · 2 "speech therapy centre" (lost 84%) · 1 "occupational therapist near me" (all three parts below avg).
+- Page speed tested locally (mobile, slow 4G, 4× CPU): LCP 0.9–1.4 s, 130–270 KB → speed is NOT the issue (live site not reachable from this workspace).
+- Likely cause: page headings don't match searches (H1s "Helping little voices grow", "Little words start with play!", "Speech therapy that fits your family"). Google's landing-page rating is based on history, so it lags 1–2 weeks after changes.
+- Proposed (owner to choose): 1) keyword-matching H1 + first line on landing pages; 2) pause QS1–2 keywords; bids NOT raised (avg CPC ₹22 vs ₹60 cap).
