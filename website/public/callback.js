@@ -93,4 +93,23 @@
     var b = e.target.closest ? e.target.closest("[data-cb]") : null;
     if (b) { e.preventDefault(); open(b.getAttribute("data-cb"), b); }
   });
+
+  // Floating "Request a call back" pill (owner, 10 Dec 2026): stays in view while the visitor browses,
+  // hidden only while the page's own call-back button is on screen. Pages without a call-back button get none.
+  function addFloat() {
+    var first = document.querySelector(".btn-cb[data-cb]");
+    if (!first || document.querySelector(".cb-float")) return;
+    var f = el("button", { type: "button", class: "cb-float cb-hide", "data-cb": first.getAttribute("data-cb") }, "📞 Request a call back");
+    document.body.appendChild(f);
+    var seen = {};
+    var btns = document.querySelectorAll(".btn-cb[data-cb]");
+    if (!("IntersectionObserver" in window)) { f.classList.remove("cb-hide"); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { seen[Array.prototype.indexOf.call(btns, x.target)] = x.isIntersecting; });
+      var any = false; for (var k in seen) if (seen[k]) any = true;
+      f.classList.toggle("cb-hide", any);
+    });
+    btns.forEach(function (b) { io.observe(b); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addFloat); else addFloat();
 })();

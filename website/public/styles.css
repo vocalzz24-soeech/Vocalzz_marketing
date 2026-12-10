@@ -402,7 +402,20 @@ body:not(.keep-floats) .wa-float span { display: none; }
 body:not(.keep-floats) .wa-float { padding: 14px; }
 
 /* Request a call back (callback.js) */
-.btn-cb { background: #fff; color: var(--night); border: 2px solid var(--night); cursor: pointer; font: inherit; font-weight: 800; }
+/* 10 Dec 2026 (owner): call-back must stand out: amber colour, first in every button row, plus a floating pill while browsing */
+.btn-cb { background: #fbbf24; color: #1f1300; border: 2px solid #f59e0b; cursor: pointer; font: inherit; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, .45); animation: cb-pulse 2.4s ease-in-out infinite; }
+.btn-cb:hover, .btn-cb:focus-visible { background: #f59e0b; }
+.cta-row .btn-cb { order: -1; }
+@keyframes cb-pulse { 0%, 100% { box-shadow: 0 6px 18px rgba(245, 158, 11, .45), 0 0 0 0 rgba(251, 191, 36, .6); }
+  50% { box-shadow: 0 6px 18px rgba(245, 158, 11, .45), 0 0 0 8px rgba(251, 191, 36, 0); } }
+.cb-float { position: fixed; left: 16px; bottom: 16px; z-index: 61; display: inline-flex; align-items: center; gap: 6px;
+  background: #fbbf24; color: #1f1300; border: 2px solid #f59e0b; border-radius: 999px; padding: 13px 18px;
+  font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+  animation: cb-pulse 2.4s ease-in-out infinite; transition: transform .25s ease, opacity .25s ease; }
+.cb-float.cb-hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
+.cb-open .cb-float { display: none; }
+@media (prefers-reduced-motion: reduce) { .btn-cb, .cb-float { animation: none; } .cb-float { transition: none; } }
 .cb-open { overflow: hidden; }
 .cb-wrap { position: fixed; inset: 0; z-index: 100; }
 .cb-dim { position: absolute; inset: 0; background: rgba(11, 18, 32, .55); }
