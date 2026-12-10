@@ -434,6 +434,24 @@ CB_TOPIC = {"speech-language-therapy": "speech", "child-not-talking": "late_talk
             "voice-therapy": "adult", "therapy-at-home": "home", "stammering-therapy": "stammering"}
 
 
+# Google review quotes approved by the owner on 10 Dec 2026 (shortened with "…" only; no result/timeline or "best" claims, no child names)
+GOOGLE_REVIEWS_URL = "https://search.google.com/local/reviews?placeid=ChIJz71slSnpDDkRpzljahBPIU0"
+REVIEWS = {
+    "lalit": ("Lalit S.", "Dr. Tanu explains the therapy process clearly and ensures that we, as parents, understand how to support our child at home… We truly appreciate the team's patience, personal attention, and regular guidance throughout the process."),
+    "abuzar": ("Abuzar", "The therapists use different, creative activities according to each child's needs, making every session engaging… We are extremely happy with his progress and highly recommend Vocalzz for Occupational Therapy."),
+    "anjali": ("Anjali S.", "Excellent service, excellent staff. Whole team is very knowledgeable."),
+    "murtaza": ("Murtaza F.", "The therapists make everything so easy to understand. Super grateful for their help!"),
+}
+
+
+def reviews_html(keys):
+    items = "".join(f'<figure class="rv"><blockquote>“{esc(REVIEWS[k][1])}”</blockquote>'
+                    f'<figcaption><span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span> {esc(REVIEWS[k][0])} · Google review</figcaption></figure>'
+                    for k in keys)
+    return (f'<div class="reviews" aria-label="What families say on Google">{items}'
+            f'<a class="rv-all" href="{GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read all 130 reviews on Google →</a></div>')
+
+
 # 10 Dec 2026: owner's own clinic photos (no people), cleaned and cropped, in public/photos/lp/
 CLINIC_PHOTOS = {
     "kids-corner": ("The colourful children's corner at Vocalzz, Sector 137, Noida", "Children's corner 🌈"),
@@ -474,6 +492,7 @@ def build_service(s):
 <li>Sector 137, Noida Expressway</li>
 <li>WhatsApp us 7 days a week</li>
 </ul>
+{"" if s["slug"] == "speech-therapy-greater-noida" else reviews_html(["abuzar", "anjali"] if s["slug"] == "occupational-therapy" else ["anjali"] if s["slug"] in ADULT_SLUGS else ["lalit", "anjali"])}
 </header>
 <div class="content">
 <article class="prose">

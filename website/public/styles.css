@@ -458,3 +458,12 @@ body:not(.keep-floats) .wa-float { padding: 14px; }
 .clinic-photos img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; display: block; }
 .clinic-photos figcaption { text-align: center; font-weight: 800; font-size: .92rem; margin-top: 6px; }
 @media (max-width: 699px) { .clinic-photos figure:nth-child(3) { grid-column: 1 / -1; } .clinic-photos figure:nth-child(3) img { aspect-ratio: 2 / 1; object-position: center top; } }
+
+/* 10 Dec 2026: Google review quotes under the hero buttons */
+.reviews { display: grid; gap: 10px; margin: 16px 0 4px; max-width: 640px; }
+.rv { margin: 0; background: #fff; border: 1px solid var(--line); border-left: 4px solid #fbbf24; border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
+.rv blockquote { margin: 0 0 6px; font-size: .95rem; line-height: 1.5; color: var(--ink); font-style: italic; }
+.rv figcaption { font-size: .85rem; font-weight: 800; color: var(--muted); }
+.rv-stars { color: #f59e0b; letter-spacing: 1px; }
+.rv-all { font-size: .9rem; font-weight: 800; }
+.lp-hero .reviews .rv { transform: none; }

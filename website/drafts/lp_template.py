@@ -147,7 +147,7 @@ def hero(tag, h1_html, lead, wa_text, photo, alt, fee=FEE, cb=None):
 <span class="lp-tag">{tag}</span><h1>{h1_html}</h1><p class="lead">{bp.esc(lead)}</p>
 <div class="cta-row"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn btn-ghost" href="{bp.TEL}">📞 Call +91 99106 71188</a>{f'<button type="button" class="btn btn-cb" data-cb="{cb}">📞 Request a call back</button>' if cb else ""}</div>
 {f'<p class="fee-line">💰 {bp.esc(fee)}</p>' if fee else ""}
-<ul class="lp-trust">{"".join(f"<li>{bp.esc(t)}</li>" for t in TRUST)}</ul></div>
+<ul class="lp-trust">{"".join(f"<li>{bp.esc(t)}</li>" for t in TRUST)}</ul>{("\n" + bp.reviews_html(["anjali"] if cb == "stammering" else ["lalit", "anjali"])) if cb else ""}</div>
 <figure>{img(photo, alt, lazy=False)}</figure></section>"""
 
 
