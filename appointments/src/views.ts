@@ -28,7 +28,6 @@ header{position:sticky;top:0;z-index:20;background:var(--bar);color:var(--bar-in
 .menu summary::-webkit-details-marker{display:none}
 .menu summary svg{width:22px;height:22px}.menu .i-close{display:none}.menu[open] .i-open{display:none}.menu[open] .i-close{display:block}
 .menu[open] summary{background:rgba(255,255,255,.12)}
-body.menu-open,body:has(.menu[open]){overflow:hidden}
 .menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:260px;max-width:calc(100vw - 24px);max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22);padding:8px;display:flex;flex-direction:column}
 .menu-panel a,.menu-panel button{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:11px 12px;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:16px;text-align:left;text-decoration:none;cursor:pointer}
 .menu-panel a:hover,.menu-panel button:hover{background:var(--bg)}
@@ -168,10 +167,9 @@ ${user.role === "admin" ? html`<div class="sep"></div><div class="label">Admin</
 <form method="post" action="/logout"><button class="logout">↩ Log out</button></form>
 </nav></details>
 <script>
-// While the menu is open, only the menu scrolls (the page behind stays still); tapping outside closes it.
+// Scrolling on the menu moves only the menu (overscroll-behavior: contain); scrolling beside it moves the page. Tapping outside closes it.
 (function () {
   var m = document.querySelector("details.menu"); if (!m) return;
-  m.addEventListener("toggle", function () { document.body.classList.toggle("menu-open", m.open); });
   document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
 })();
 (function () {
