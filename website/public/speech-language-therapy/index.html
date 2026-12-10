@@ -206,6 +206,11 @@
   window.addEventListener("scroll", update, { passive: true }); update();
 })();
 document.getElementById("year").textContent = new Date().getFullYear();
+// Mobile menu: scrolling on it moves only the menu (CSS overscroll-behavior), the page beside it still scrolls; a tap outside closes it.
+(function () {
+  var m = document.querySelector("details.mnav"); if (!m) return;
+  document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+})();
 // Staff login points at the appointment app: same Cloudflare account on workers.dev, book.vocalzz.com on the real domain.
 (function () {
   var h = location.hostname, app = null;
