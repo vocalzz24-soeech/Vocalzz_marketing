@@ -12,3 +12,10 @@
 | 7 Dec | 7 new ads "v3 fees+trust" (₹399, from ₹600/session, Dr. Tanu, 4.9★ 130) enabled alongside old ads | Lead rate fell to 2.9%; competitor ₹100 hook; parents search fees | Higher CTR and lead rate | CTR, click→lead, cost/lead | 11 Dec |
 | 7 Dec ~7:30 pm | Daily budget ₹400 → ₹600 | Budget spent by ~5 pm on 7 Dec; leads peak 5–9 pm | Ads run through the evening | Spend by 9 pm < ₹600; evening clicks; cost/lead | 11 Dec (keep if cost/lead ≤ ~₹500) |
 | 7 Dec | Brand ad group "Brand - Vocalzz" ENABLED (6 keywords + 1 ad) | Sunshine ads above us on search "vocalzz" | Own name searches land on us; low CPC | Brand impressions, CPC, leads | 11 Dec |
+
+## Daily check 9 Dec (Windsor, cached)
+- Campaign: 257 impr, 35 clicks, ₹782 (budget ₹600; Google may spend up to 2× on a day), CTR 13.6%, CPC ₹22.3, Google conversions 0.375 (WhatsApp click, Greater Noida).
+- Impression share 47%; lost to budget 1.5%; lost to RANK 51.5% (8 Dec: 52%). Budget no longer the limit, ad rank is.
+- Clicks: 20 headline + 3 sitelink = 23 to website; 11 listing card; 1 directions.
+- Ad groups: Greater Noida 17 clicks ₹358; Late Talkers 8 ₹195; Child Speech 6 ₹131; Adults 2; Home 1; OT 1; Stammering 0; Brand no impressions.
+- v3 vs old (8–9 Dec): v3 124 impr / 14 clicks (11.3%) / ₹316 / 0.375 conv; old 328 / 43 (13.1%) / ₹900 / 1.625 conv. Day-1 v3 lead (27.5% vs 13.9%) did not hold. Decide on 11 Dec.
