@@ -434,6 +434,25 @@ CB_TOPIC = {"speech-language-therapy": "speech", "child-not-talking": "late_talk
             "voice-therapy": "adult", "therapy-at-home": "home", "stammering-therapy": "stammering"}
 
 
+# 10 Dec 2026: owner's own clinic photos (no people), cleaned and cropped, in public/photos/lp/
+CLINIC_PHOTOS = {
+    "kids-corner": ("The colourful children's corner at Vocalzz, Sector 137, Noida", "Children's corner 🌈"),
+    "therapy-room": ("A therapy room at Vocalzz with soft play mats and child-sized furniture", "Therapy room 🧸"),
+    "awards": ("Awards received by Dr. Tanu Garg, including a Speech Excellence Award", "Dr. Tanu's awards 🏆"),
+    "clinic-reception": ("The Vocalzz reception area in Logix Blossom County, Sector 137, Noida", "Reception"),
+    "waiting-area": ("The Vocalzz waiting area with sofas", "Waiting area 🛋️"),
+}
+ADULT_SLUGS = {"speech-therapy-adults", "voice-therapy", "audiology"}
+
+
+def clinic_gallery(names, title="📸 Inside our clinic"):
+    figs = "".join(
+        f'<figure><img src="/photos/lp/{n}-1200.webp" srcset="/photos/lp/{n}-640.webp 640w, /photos/lp/{n}-1200.webp 1200w" '
+        f'sizes="(min-width: 800px) 260px, 50vw" width="1200" height="1200" loading="lazy" decoding="async" alt="{esc(CLINIC_PHOTOS[n][0])}">'
+        f'<figcaption>{CLINIC_PHOTOS[n][1]}</figcaption></figure>' for n in names)
+    return f'<h2>{title}</h2>\n<div class="clinic-photos">{figs}</div>\n'
+
+
 def build_service(s):
     others = [o for o in SERVICES if o["slug"] != s["slug"]]
     related = "".join(f'<a href="/{o["slug"]}/">{esc(o["name"])}<span>{esc(o["lead"][:80].rsplit(" ", 1)[0])}…</span></a>' for o in others[:3])
@@ -467,7 +486,7 @@ def build_service(s):
 <h2>How it works at Vocalzz</h2>
 {STEPS}
 <p class="callout">Every person is different, so we don't promise fixed results or timelines. We start with an assessment, set realistic goals with you and review progress regularly.</p>
-<h2>Frequently asked questions</h2>
+{"" if s["slug"] == "speech-therapy-greater-noida" else clinic_gallery(["clinic-reception", "waiting-area", "awards"] if s["slug"] in ADULT_SLUGS else ["kids-corner", "therapy-room", "awards"])}<h2>Frequently asked questions</h2>
 {faq_html(s["faqs"])}
 <h2>Other services at Vocalzz</h2>
 <div class="related">{related}</div>
@@ -531,7 +550,7 @@ def build_about():
 <li><strong>Honest guidance:</strong> every person is different, so we set realistic goals and review progress with you, without promising fixed results or timelines.</li>
 <li><strong>Flexible:</strong> one-on-one, group and online sessions, Monday to Saturday, 10 am to 8 pm, by appointment.</li>
 </ul>
-<h2>Our team</h2>
+{clinic_gallery(["clinic-reception", "kids-corner", "awards"])}<h2>Our team</h2>
 <div class="team-grid" style="margin-top:12px">{members}</div>
 <h2>Visit us</h2>
 <p>{esc(ADDRESS)}. <a href="/contact-us/">Directions, hours and contact details →</a></p>
