@@ -30,7 +30,7 @@ import {
   APPT_SELECT, CONSULTATION, isConsultation, loadAppointment, notifyBooked, notifyCancelled, notifyRescheduled, notifySeriesBooked, notifySeriesCancelled, notifySeriesMoved, runReminders,
   type ApptRow,
 } from "./notify.ts";
-import { alertCallback, CONSENT_TEXT, corsHeaders, parseCallback } from "./callback.ts";
+import { alertCallback, CONSENT_TEXT, corsHeaders, parseCallback, whatsappCallbackAlert } from "./callback.ts";
 import { callbackBanner, callbacksPage, type CallbackRow } from "./callback-views.ts";
 import {
   appointmentPage, loginPage, messagesPage, newAppointmentPage, patientsPage, schedulePage,
@@ -133,7 +133,8 @@ app.post("/api/callback", async (c) => {
   if (((recent.results?.[0] as { n: number } | undefined)?.n ?? 0) >= 30) return reply({ ok: false, error: "Too many requests right now. Please WhatsApp us instead." }, 429);
   await db.prepare("INSERT INTO callback_requests (phone, topic, best_time, page, from_ad, gclid, consent_text) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(d.phone, d.topic, d.best_time, d.page, d.from_ad, d.gclid, CONSENT_TEXT).run();
-  try { c.executionCtx.waitUntil(alertCallback(c.env)); } catch { await alertCallback(c.env); }
+  const alerts = Promise.all([alertCallback(c.env), whatsappCallbackAlert(c.env, d)]);
+  try { c.executionCtx.waitUntil(alerts); } catch { await alerts; }
   return reply({ ok: true }, 200);
 });
 

@@ -238,3 +238,9 @@ Sample values:
 - {{2}}: Fri, 20 Nov 2026, 5:00 PM
 - {{3}}: 30
 - {{4}}: Priya
+
+## vocalzz_callback_alert (added 10 Dec 2026)
+- **Category:** Utility · **Language:** English · Sent to the clinic's own WhatsApp (99106 71188) when someone uses "Request a call back" on vocalzz.com.
+- **Body:**
+  `New call-back request from the website: {{1}}. About: {{2}}. Best time: {{3}}. Please call them, then mark it as called in the booking app.`
+- **Samples:** {{1}} `+91 98765 43210 (Google ad)` · {{2}} `Child not talking yet` · {{3}} `As soon as possible`

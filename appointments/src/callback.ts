@@ -1,6 +1,7 @@
 // Website "Request a call back" form (vocalzz.com): validation, the public endpoint's rules, and the alert.
 import type { Env } from "./env.ts";
 import { normalisePhone } from "./schedule.ts";
+import { sendWhatsApp } from "./whatsapp.ts";
 
 export const TOPICS: { key: string; label: string }[] = [
   { key: "late_talker", label: "Child not talking yet" },
@@ -52,6 +53,17 @@ export function corsHeaders(origin: string | undefined): Record<string, string> 
     h["Access-Control-Max-Age"] = "86400";
   }
   return h;
+}
+
+/** WhatsApp alert to the clinic number (template vocalzz_callback_alert, sent from the API number). Logged on the Messages page. */
+export async function whatsappCallbackAlert(env: Env, d: CallbackInput): Promise<void> {
+  if (!env.CLINIC_WHATSAPP) return;
+  try {
+    await sendWhatsApp(env, {
+      appointmentId: null, recipient: "therapist", to: env.CLINIC_WHATSAPP, kind: "callback_alert", template: "vocalzz_callback_alert",
+      params: [`+91 ${d.phone.slice(2, 7)} ${d.phone.slice(7)}${d.from_ad ? " (Google ad)" : ""}`, topicLabel(d.topic), bestTimeLabel(d.best_time)],
+    });
+  } catch { /* the request is saved either way */ }
 }
 
 /** Phone alert through the free ntfy app (topic name kept secret in Cloudflare). No patient details are sent, only a nudge to open the app. */

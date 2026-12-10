@@ -49,6 +49,8 @@ export const TEMPLATES = {
     "To cancel or change the time, please WhatsApp us on +91 99106 71188.",
   vocalzz_therapist_consult:
     "New consultation for you: {{1}}, a new patient, on {{2}} for {{3}} minutes. Parent or contact: {{4}}. Please check the schedule for details.",
+  vocalzz_callback_alert:
+    "New call-back request from the website: {{1}}. About: {{2}}. Best time: {{3}}. Please call them, then mark it as called in the booking app.",
 } as const;
 
 export type TemplateName = keyof typeof TEMPLATES;
