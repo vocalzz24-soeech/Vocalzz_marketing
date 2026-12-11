@@ -43,3 +43,8 @@
 - Watch: requests per day, from ad vs not; do WhatsApp taps drop (cannibalisation)?
 - 11 Dec daily check (10 Dec, Windsor cache): 196 impr / 14 clicks / ₹320 / CPC ₹22.9 / 0 Google-recorded conversions (9 Dec: 257 / 35 / ₹782 / 0.375). Shown 47%, lost to rank 53%, to budget 0%, abs top 12%. v3 3-day (8–10 Dec) 186 impr / 17 clicks (9.1%) / ₹375 / 0.375 conv vs old 462 / 54 (11.7%) / ₹1,162 / 1.625. Flags: OT near me QS1 ₹33 lost 65%; speech therapy centre QS2 ₹26. Block SUGGESTIONS (9–10 Dec paid): homeopathy, folinic acid, grace foundation, rainbow speech (~₹97). No changes made.
 - 11 Dec 1 pm (owner: CPC high, ~2 leads in a week): today so far 138 impr / 10 clicks / ₹371 / CPC ₹37 (paid search terms all ~₹37.4), lost to rank 63%, abs top 17%. Week 27 Nov–3 Dec: 145 clicks / ₹2,893 / 11.5 Google leads (₹252/lead, 7.9%); 4–10 Dec: 157 clicks / ₹3,248 / 4 leads (₹812/lead, 2.5%). Drop began 2 Dec. Competitor-name paid clicks: grace foundation, rainbow speech, synaptica. Suggested: block those + homeopathy/folinic acid; max CPC cap ₹60→₹40. No changes made.
+
+## 11 Dec 2026 (evening): CPC ceiling ₹60 → ₹40 (owner approved)
+- Why: 11 Dec 31 clicks / ₹1,054 / 1 lead; avg CPC ₹34 (normal ₹20–22), single searches ₹37–44; spend 1.76× the ₹600 budget. Up to 29 Nov at ₹40 cap, CPC was ₹17–20 with good lead rate.
+- Done before the old-vs-new pages experiment starts, so both halves share the same setting. Freeze all other changes until 26 Dec.
+- Watch: avg CPC (target ~₹20–25), impression share / rank-lost IS (expect slightly lower), absolute-top share, leads.
