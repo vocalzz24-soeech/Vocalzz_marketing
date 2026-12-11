@@ -48,3 +48,7 @@
 - Why: 11 Dec 31 clicks / ₹1,054 / 1 lead; avg CPC ₹34 (normal ₹20–22), single searches ₹37–44; spend 1.76× the ₹600 budget. Up to 29 Nov at ₹40 cap, CPC was ₹17–20 with good lead rate.
 - Done before the old-vs-new pages experiment starts, so both halves share the same setting. Freeze all other changes until 26 Dec.
 - Watch: avg CPC (target ~₹20–25), impression share / rank-lost IS (expect slightly lower), absolute-top share, leads.
+
+## 11 Dec 2026, 10:17 pm: A/B experiment "Old vs new pages" set up (owner, in Google Ads UI)
+- Trial campaign "Search - Speech Therapy Noida [Old pages]" (campaignId 28149951101785x in URL). 21 ads copied; 12 ads' Final URLs changed by owner via Find & replace to the -a old-design pages (child-not-talking-a ×2, stammering-therapy-a ×3, speech-language-therapy-a ×3, speech-therapy-greater-noida-a ×2, therapy-at-home-a ×2). Verified from owner screenshot: OT, Adults, Brand, Hearing ads unchanged. Edited trial ads "Pending / Under review".
+- To schedule: 50% cookie split, 12 → 26 Dec. Freeze all other changes until 26 Dec. Decision rule: more leads per click wins, if Google marks result significant and owner's enquiry log agrees.
