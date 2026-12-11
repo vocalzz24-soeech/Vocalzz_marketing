@@ -41,3 +41,4 @@
 - Saved in booking app → menu "📞 Call-back requests" + green banner on the schedule. Marks "Google ad" if visit came from an ad (gclid / gad_source). Event "callback_request" pushed to dataLayer + Clarity (not yet a Google Ads conversion).
 - Phone alert: optional ntfy app (secret NTFY_TOPIC in Cloudflare) — owner to set up.
 - Watch: requests per day, from ad vs not; do WhatsApp taps drop (cannibalisation)?
+- 11 Dec daily check (10 Dec, Windsor cache): 196 impr / 14 clicks / ₹320 / CPC ₹22.9 / 0 Google-recorded conversions (9 Dec: 257 / 35 / ₹782 / 0.375). Shown 47%, lost to rank 53%, to budget 0%, abs top 12%. v3 3-day (8–10 Dec) 186 impr / 17 clicks (9.1%) / ₹375 / 0.375 conv vs old 462 / 54 (11.7%) / ₹1,162 / 1.625. Flags: OT near me QS1 ₹33 lost 65%; speech therapy centre QS2 ₹26. Block SUGGESTIONS (9–10 Dec paid): homeopathy, folinic acid, grace foundation, rainbow speech (~₹97). No changes made.
