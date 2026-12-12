@@ -1,0 +1,84 @@
+<title>Keyword comparison Nov vs Dec</title>
+<meta name="claude:search" content="A wide comparison table of Google Ads keywords for two periods, 22 to 30 November and 1 to 12 December. Switch between a cost, clicks and conversions view and a view splitting clicks into website, map card, directions and call taps. The header row and keyword column stay frozen while the rest scrolls, like a spreadsheet with frozen panes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work
+   IDEA engineering datasheet / spreadsheet with frozen panes
+   PICTURE the table itself, frozen header row and keyword column
+   COLOUR white ground, black ink, cobalt strip, pale cobalt for Dec columns
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT title strip, view switch, then one scroll box filling the screen */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#5a6070,#9aa3b8);--line:light-dark(#dfe3ee,#232a40);--cob:#1240e0;--zone:light-dark(#eef2ff,#141c38);--head:light-dark(#f6f7fb,#11162a);--up:light-dark(#0a7a3d,#4cd38a);--down:light-dark(#c0262d,#ff7a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+.strip{background:var(--cob);color:#fff;padding-block:18px 16px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font:600 clamp(24px,3.4vw,36px)/1.08 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.strip p{margin:0;opacity:.9;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:12px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cob);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--cob);outline-offset:-2px}
+.note{color:var(--mute);font-size:13px}
+.wrap{flex:1;min-height:300px;overflow:auto;margin-left:max(4vw,16px,env(safe-area-inset-left,0px));margin-right:max(4vw,16px,env(safe-area-inset-right,0px));margin-bottom:max(16px,env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right;background:var(--bg)}
+thead th{position:sticky;top:0;z-index:2;background:var(--head);font-weight:600;font-size:13px;vertical-align:bottom;border-bottom:2px solid var(--ink)}
+th:first-child,td:first-child{position:sticky;left:0;z-index:1;text-align:left;white-space:normal;min-width:170px;max-width:240px;border-right:2px solid var(--line);font-weight:600}
+thead th:first-child{z-index:3}
+td.dec,th.dec{background:var(--zone)}
+tbody tr:hover td{background:color-mix(in srgb,var(--cob) 8%,var(--bg))}
+tbody tr:hover td.dec{background:color-mix(in srgb,var(--cob) 14%,var(--bg))}
+tr.total td{font-weight:700;border-top:2px solid var(--ink);position:sticky;bottom:0;background:var(--head)}
+tr.total td.dec{background:var(--zone)}
+.u{color:var(--up)}.d{color:var(--down)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 8px}th:first-child,td:first-child{min-width:130px;max-width:150px}}
+</style>
+<div class="strip">
+<h1>Keywords: 22–30 Nov vs 1–12 Dec</h1>
+<p>Google Ads, Search – Speech Therapy Noida. Header row and keyword column stay fixed; scroll the rest.</p>
+</div>
+<div class="bar">
+<div class="seg" role="group" aria-label="View">
+<button id="v-cost" aria-pressed="true">Cost, clicks &amp; conversions</button>
+<button id="v-types" aria-pressed="false">Where the clicks went</button>
+</div>
+<span class="note" id="note"></span>
+</div>
+<div class="wrap" id="wrap"><table id="t"></table></div>
+<script>
+{
+const D={"cost": [["speech therapist noida", "₹448", "₹649", "22", "24", "10.9%", "9.5%", "0.5", "0"], ["speech therapy greater noida", "₹206", "₹679", "16", "35", "8.0%", "13.8%", "2.6", "0.5"], ["speech therapy in greater noida", "₹197", "₹579", "10", "27", "5.0%", "10.7%", "1.9", "0.8"], ["speech therapy near me", "₹215", "₹332", "15", "15", "7.5%", "5.9%", "1", "0"], ["speech therapy centre", "₹104", "₹377", "6", "16", "3.0%", "6.3%", "0", "0"], ["best speech therapist in greater noida", "₹51", "₹392", "3", "18", "1.5%", "7.1%", "0", "0"], ["speech therapist near me", "₹252", "₹191", "16", "9", "8.0%", "3.6%", "0", "0"], ["speech therapy noida", "₹197", "₹244", "12", "10", "6.0%", "4.0%", "2", "0"], ["child not talking", "₹19", "₹373", "1", "15", "0.5%", "5.9%", "0", "0"], ["occupational therapy noida", "₹69", "₹293", "3", "11", "1.5%", "4.3%", "0", "0"], ["occupational therapist near me", "₹133", "₹228", "7", "12", "3.5%", "4.7%", "0", "0"], ["voice therapist near me", "₹181", "₹66", "11", "3", "5.5%", "1.2%", "0", "0.2"], ["speech therapist greater noida", "₹143", "₹104", "7", "5", "3.5%", "2.0%", "2", "0"], ["speech and hearing clinic", "₹240", "₹0", "12", "0", "6.0%", "0.0%", "0", "0"], ["audiologist near me", "₹226", "₹0", "13", "0", "6.5%", "0.0%", "0", "0"], ["speech therapy for child", "₹65", "₹132", "4", "5", "2.0%", "2.0%", "2", "0"], ["2 year old not talking", "₹20", "₹171", "1", "7", "0.5%", "2.8%", "0", "0"], ["occupational therapy for child", "₹143", "₹35", "8", "3", "4.0%", "1.2%", "1", "0"], ["stuttering treatment", "₹27", "₹149", "1", "6", "0.5%", "2.4%", "0", "0"], ["home occupational therapy", "₹42", "₹92", "3", "4", "1.5%", "1.6%", "0", "1"], ["hearing test near me", "₹127", "₹0", "6", "0", "3.0%", "0.0%", "0", "0"], ["speech therapist home visit", "₹0", "₹125", "0", "5", "0.0%", "2.0%", "0", "1"], ["speech therapy at home", "₹60", "₹43", "3", "2", "1.5%", "0.8%", "0", "0"], ["child speech therapist", "₹48", "₹51", "2", "3", "1.0%", "1.2%", "0", "0"], ["speech therapy for adults", "₹73", "₹25", "3", "1", "1.5%", "0.4%", "1", "0"], ["speech therapy at home noida", "₹38", "₹52", "2", "2", "1.0%", "0.8%", "1", "0"], ["voice therapy", "₹12", "₹73", "1", "3", "0.5%", "1.2%", "0", "0"], ["adult speech therapist", "₹0", "₹74", "0", "3", "0.0%", "1.2%", "0", "3.5"], ["speech delay treatment", "₹0", "₹69", "0", "2", "0.0%", "0.8%", "0", "0"], ["stammering treatment near me", "₹19", "₹32", "1", "1", "0.5%", "0.4%", "0", "0"], ["speech therapy for adults near me", "₹0", "₹44", "0", "2", "0.0%", "0.8%", "0", "0"], ["hearing test noida", "₹40", "₹0", "2", "0", "1.0%", "0.0%", "0", "0"], ["home speech therapy", "₹14", "₹26", "1", "1", "0.5%", "0.4%", "0", "0"], ["haklana ka ilaj", "₹0", "₹38", "0", "1", "0.0%", "0.4%", "0", "0"], ["stammering treatment", "₹8", "₹25", "1", "1", "0.5%", "0.4%", "0", "0"], ["stammering therapy", "₹0", "₹32", "0", "1", "0.0%", "0.4%", "0", "0"], ["aphasia therapy", "₹26", "₹0", "1", "0", "0.5%", "0.0%", "0", "0"], ["child hearing test", "₹25", "₹0", "1", "0", "0.5%", "0.0%", "0", "0"], ["occupational therapist home visit", "₹18", "₹0", "1", "0", "0.5%", "0.0%", "0", "0"], ["audiologist noida", "₹16", "₹0", "1", "0", "0.5%", "0.0%", "0", "0"], ["hearing aid consultation", "₹16", "₹0", "1", "0", "0.5%", "0.0%", "0", "0"], ["occupational therapy at home", "₹15", "₹0", "2", "0", "1.0%", "0.0%", "0", "0"], ["speech therapy for stammering", "₹9", "₹0", "1", "0", "0.5%", "0.0%", "0", "0"], ["Total", "₹3543", "₹5796", "201", "253", "100%", "100%", "15.0", "7.0"]], "types": [["speech therapy greater noida", "5", "12", "11", "21", "0", "2", "0", "0", "16", "35"], ["speech therapist noida", "8", "18", "10", "6", "2", "0", "2", "0", "22", "24"], ["speech therapy in greater noida", "7", "14", "3", "10", "0", "3", "0", "0", "10", "27"], ["speech therapy near me", "5", "7", "8", "7", "2", "1", "0", "0", "15", "15"], ["speech therapist near me", "4", "1", "9", "6", "1", "2", "2", "0", "16", "9"], ["speech therapy centre", "2", "8", "4", "4", "0", "4", "0", "0", "6", "16"], ["speech therapy noida", "7", "4", "5", "3", "0", "2", "0", "1", "12", "10"], ["best speech therapist in greater noida", "2", "9", "1", "9", "0", "0", "0", "0", "3", "18"], ["occupational therapist near me", "3", "4", "4", "4", "0", "4", "0", "0", "7", "12"], ["child not talking", "1", "15", "0", "0", "0", "0", "0", "0", "1", "15"], ["occupational therapy noida", "2", "4", "1", "6", "0", "1", "0", "0", "3", "11"], ["voice therapist near me", "4", "2", "6", "0", "0", "1", "1", "0", "11", "3"], ["audiologist near me", "5", "0", "5", "0", "2", "0", "1", "0", "13", "0"], ["speech and hearing clinic", "4", "0", "5", "0", "2", "0", "1", "0", "12", "0"], ["speech therapist greater noida", "4", "3", "2", "2", "0", "0", "1", "0", "7", "5"], ["occupational therapy for child", "5", "0", "2", "2", "1", "1", "0", "0", "8", "3"], ["speech therapy for child", "3", "2", "1", "2", "0", "1", "0", "0", "4", "5"], ["2 year old not talking", "1", "7", "0", "0", "0", "0", "0", "0", "1", "7"], ["stuttering treatment", "1", "6", "0", "0", "0", "0", "0", "0", "1", "6"], ["home occupational therapy", "1", "4", "2", "0", "0", "0", "0", "0", "3", "4"], ["hearing test near me", "1", "0", "3", "0", "1", "0", "1", "0", "6", "0"], ["speech therapist home visit", "0", "4", "0", "1", "0", "0", "0", "0", "0", "5"], ["child speech therapist", "2", "1", "0", "2", "0", "0", "0", "0", "2", "3"], ["speech therapy at home", "3", "2", "0", "0", "0", "0", "0", "0", "3", "2"], ["speech therapy for adults", "1", "1", "1", "0", "0", "0", "1", "0", "3", "1"], ["voice therapy", "0", "2", "0", "1", "0", "0", "1", "0", "1", "3"], ["speech therapy at home noida", "2", "1", "0", "0", "0", "0", "0", "1", "2", "2"], ["adult speech therapist", "0", "3", "0", "0", "0", "0", "0", "0", "0", "3"], ["hearing test noida", "0", "0", "1", "0", "1", "0", "0", "0", "2", "0"], ["occupational therapy at home", "1", "0", "1", "0", "0", "0", "0", "0", "2", "0"], ["home speech therapy", "0", "1", "1", "0", "0", "0", "0", "0", "1", "1"], ["stammering treatment", "0", "1", "1", "0", "0", "0", "0", "0", "1", "1"], ["speech therapy for adults near me", "0", "1", "0", "1", "0", "0", "0", "0", "0", "2"], ["stammering treatment near me", "0", "0", "1", "1", "0", "0", "0", "0", "1", "1"], ["speech delay treatment", "0", "2", "0", "0", "0", "0", "0", "0", "0", "2"], ["child hearing test", "1", "0", "0", "0", "0", "0", "0", "0", "1", "0"], ["stammering therapy", "0", "1", "0", "0", "0", "0", "0", "0", "0", "1"], ["hearing aid consultation", "0", "0", "1", "0", "0", "0", "0", "0", "1", "0"], ["occupational therapist home visit", "1", "0", "0", "0", "0", "0", "0", "0", "1", "0"], ["aphasia therapy", "1", "0", "0", "0", "0", "0", "0", "0", "1", "0"], ["audiologist noida", "1", "0", "0", "0", "0", "0", "0", "0", "1", "0"], ["speech therapy for stammering", "1", "0", "0", "0", "0", "0", "0", "0", "1", "0"], ["haklana ka ilaj", "0", "1", "0", "0", "0", "0", "0", "0", "0", "1"], ["Total", "89", "141", "89", "88", "12", "22", "11", "2", "201", "253"]]};
+const V={
+ cost:{h:["Keyword","Cost Nov","Cost Dec","Clicks Nov","Clicks Dec","% of clicks Nov","% of clicks Dec","Conv. Nov","Conv. Dec"],note:"Nov = 9 days, Dec = 12 days. Conv. = Google's lead count (website WhatsApp/call taps + ad call button). Blue columns = December."},
+ types:{h:["Keyword","Website Nov","Website Dec","Map card Nov","Map card Dec","Directions Nov","Directions Dec","Call Nov","Call Dec","Total Nov","Total Dec"],note:"Website = headline or sitelink tap. Map card = tap on the address, opens your Google listing. Call = ad call button. Blue columns = December."}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=s=>parseFloat(String(s).replace(/[^0-9.\-]/g,""))||0;
+function render(k){
+ const v=V[k],rows=D[k],t=document.getElementById("t");
+ const dec=i=>i>0&&i%2===0;
+ let h="<thead><tr>"+v.h.map((x,i)=>`<th scope="col" class="${dec(i)?"dec":""}">${esc(x)}</th>`).join("")+"</tr></thead><tbody>";
+ h+=rows.map(r=>{
+  const tot=r[0]==="Total";
+  return `<tr class="${tot?"total":""}">`+r.map((c,i)=>{
+   if(i===0)return `<td>${esc(c)}</td>`;
+   let cls=dec(i)?"dec":"";
+   if(dec(i)&&!tot){const a=num(r[i-1]),b=num(c);if(b>a)cls+=" u";else if(b<a)cls+=" d";}
+   return `<td class="${cls}">${esc(c)}</td>`;}).join("")+"</tr>";
+ }).join("")+"</tbody>";
+ t.innerHTML=h;
+ document.getElementById("note").textContent=v.note+" Green = higher in Dec, red = lower.";
+ for(const b of document.querySelectorAll(".seg button"))b.setAttribute("aria-pressed",b.id==="v-"+k);
+ try{localStorage.setItem("kwview",k)}catch(e){}
+}
+document.getElementById("v-cost").onclick=()=>render("cost");
+document.getElementById("v-types").onclick=()=>render("types");
+let start="cost";try{start=localStorage.getItem("kwview")||"cost"}catch(e){}
+render(V[start]?start:"cost");
+}
+</script>
