@@ -1,0 +1,33 @@
+# RCA: lead drop from ~30 Nov 2026 (draft, 12 Dec)
+
+Periods: A = 22–29 Nov (8 days, 169 clicks, ₹2,838) · B = 30 Nov–11 Dec (12 days, 273 clicks, ₹6,172). Source: Google Ads via Windsor.
+
+## What dropped (per day, A → B)
+- Calls from the ad's call button ("Clicks to call"): 13 → 6 (1.6 → 0.5/day)
+- WhatsApp clicks on website: 9 → 8 (1.1 → 0.7/day)
+- Calls from website button: 2 → 3 (0.25 → 0.25/day)
+- Map-card engagement ("Local actions - Other"): 121 → 55 (15 → 4.6/day)
+- Directions: 20 → 33 (2.5 → 2.75/day) — NOT dropped
+- Calls + WhatsApp: 24 → 17 (3.0 → 1.4/day); per click 14% → 6%
+- Clicks/day rose 21 → 23; CPC ₹17 → ₹23
+
+## Ruled out (with data)
+Call button removed/less shown; lower ad position; ad hours (ads ran through evenings); budget running out (A was MORE budget-limited: 55–80% lost to budget 23–25 Nov); fees (live 7–8 Dec); WhatsApp on GBP (since Aug); WhatsApp message assets (0 impressions); logo/business name (~1 in 7–8 ads); device (mobile both periods); network (Search only both).
+
+## What changed in the traffic (search terms with clicks)
+- Hearing searches: ~18% of A's clicks (2 of the ad calls + many map actions) → paused 30 Nov (owner rule, stays paused).
+- Delhi/Ghaziabad/Faridabad: A had 39 clicks + 18 local actions from there → excluded 27 Nov.
+- "speech and hearing clinic" keyword (1 ad call in A) → paused 30 Nov.
+- Question-type searches ("2 year old doesn't talk", "how to…", "why…") + other clinics' names: ~2% of A's clicks → ~17% of B's (~28 clicks, ~₹700, ~0 calls). Mostly from the Late Talkers ad group (created 27 Nov) and Greater Noida generic terms.
+- "near me" searches: 36% of A's clicks → 26% of B's, and they produced far fewer map actions per click in B.
+- CPC cap ₹40 → ₹60 on 29 Nov (reverted to ₹40 on 11 Dec evening).
+
+## Working conclusion (medium confidence)
+No single broken setting. Our own changes of 27–30 Nov (hearing pause, area exclusions, a paused high-calling keyword, new question-type keywords, higher CPC cap) shifted spend from "ready to call now" searches to "researching" searches. Same budget, more clicks, far fewer calls. Not yet proven: whether Google Maps/Business Profile visibility also fell in December (organic directions/website clicks look lower too).
+
+## Data still needed from owner
+1. Real daily enquiry count 15 Nov–12 Dec (new numbers in call log + new WhatsApp chats) — ground truth.
+2. GBP Performance daily: calls, directions, website, profile views, searches; Nov vs Dec search keywords.
+3. Auction insights for 3 weeks: 23–29 Nov, 30 Nov–6 Dec, 7–12 Dec.
+4. Change history 26 Nov–1 Dec (download).
+5. Google Trends: "speech therapy" Noida/Delhi, last 90 days.
