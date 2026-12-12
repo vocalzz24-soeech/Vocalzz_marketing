@@ -43,3 +43,11 @@ No single broken setting. Our own changes of 27–30 Nov (hearing pause, area ex
   Fits the timing, the tap→message gap, and owner's 6 Dec observation "Google shows a conversion but nothing reached my inbox".
 - The A/B test cannot detect this: both arms use the same messages (owner asked to keep messages identical).
 - Proposed fix (needs owner OK): restore complete-sentence messages on all 10 pages, both arms identically (test stays fair).
+
+## 12 Dec: Business Profile Nov vs Dec (owner screenshots; Dec data only reaches ~7 Dec, Google lag)
+- Profile views: Nov 742 (~25/day) → Dec 265 in ~7 days (~38/day) — UP.
+- Directions: Nov 92 (~3/day) → Dec 24 in ~7 days (~3.4/day) — same.
+- Interactions: Nov 140 (~4.7/day) → Dec 32 (~4.6/day) — same.
+- Calls: Nov 12 (spread through the month, incl. pre-ads days) → Dec 2. Chat clicks: Nov 8 → Dec 1. Website clicks: Nov 28 → Dec 5.
+- Conclusion: Google Maps/Profile visibility did NOT fall. The drop is in website/ad leads, which supports the WhatsApp-message hypothesis.
+- Correction: earlier claim that "almost all profile calls came through the ad" was too strong; Nov profile calls were spread across the month.
