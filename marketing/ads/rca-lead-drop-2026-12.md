@@ -105,3 +105,6 @@ Budget ₹600 from 7 Dec evening and cap ₹40 from 11 Dec evening → now close
 ## 12 Dec: summary for owner — where Dec clicks went (search terms 1-11 Dec; Google shows 132 of ~273 clicks, Rs3,065 of Rs6,172)
 GN searches 28% clicks/26% cost; core speech (noida/near me/centre) 25%/24%; questions/research 14%/15%; OT 12%/12%; stammering/adults/voice 8%/8%; other clinics' names 6%/7%; home/online 5%/5%; fee searches 2%/2%.
 Estimated share of the lead drop (ESTIMATE, not measured): core searches in lower spots under Sunshine/Cureable ~35%; hearing + Delhi-area traffic removed ~30%; spend on comparison/research/competitor searches ~20%; launch-week backlog ~15%.
+
+## 12 Dec: website contact rate (owner question)
+Website clicks 89 (Nov) -> 141 (Dec). Google WhatsApp/call taps ~11 each period (12% -> 8%); real enquiries Dec ~3-4% of website clicks. Benchmarks: Unbounce healthcare median 5.1%, all-industry 6.6%, UK healthcare paid search ~7.6%; WhatsApp tap->sent ~60% (Sudonum). Dec website visitors: ~17% research ("child not talking" etc., 24 clicks, 0 leads), ~25% Greater Noida comparison (35 clicks, ~1 lead). Plan parked in OPEN-ITEMS.
