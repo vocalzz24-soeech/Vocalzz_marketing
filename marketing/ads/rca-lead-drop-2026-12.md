@@ -89,3 +89,15 @@ Budget ₹600 from 7 Dec evening and cap ₹40 from 11 Dec evening → now close
   - Absolute-top share: A ~10% (floor), B 12-18%.
 - Reading: the two best Nov keywords (speech therapist noida / near me) lost click rate by more than half; spend shifted to GN "best"/"centre"/comparison terms; hearing + voice leads gone. Next: auction insights (check 3) to see who takes the core clicks.
 - Correction (owner 12 Dec): voice NOT paused. Voice keywords (Adults group) active throughout. Impressions/day: 24-26 Nov 12/36/16, then 27 Nov onward 2-11/day. 24-30 Nov 12 clicks Rs193; 1-12 Dec 7 clicks Rs167. Drop starts 27 Nov = day Delhi/Ghaziabad/Faridabad were excluded (likely link, small numbers).
+
+## 12 Dec: Check 3, auction insights, Child Speech ad group (owner screenshots)
+| Period | Our impr share | Our abs-top | Sunshine by Lissun IS / abs-top | Cureable IS / abs-top | Others |
+|---|---|---|---|---|---|
+| 22-29 Nov | 23.6% | 18.8% | 22.6% / 35.6% | 23.0% / 62.6% | Softhear 14.8, Listening Ears 10.6, Neurohopes/google.com/Momsbelief <10 |
+| 30 Nov-2 Dec | 39.4% | 24.4% | 28.3% / 51.3% | 16.5% / 74.6% | Softhear 15.8, Listening Ears 14.8 |
+| 30 Nov-6 Dec | 41.6% | 24.7% | 29.0% / 56.3% | 20.0% / 55.6% | |
+| 3-12 Dec | 44.2% | 26.3% | 30.8% / 55.0% | 25.9% / 39.6% | Practo <10 |
+| 7-12 Dec | 44.0% | 27.3% | 31.5% / 49.6% | 26.9% / 40.2% | Momsbelief 15.6, Softhear 14.9, Practo <10 |
+- No new competitor appeared on 30 Nov. Our impression share nearly doubled (Rs60 cap + budget), mostly in positions 2-4.
+- Sunshine by Lissun: shown more (22.6 -> ~31%) and 1st about half the time (35.6% -> 50-56%).
+- Reading: our extra December impressions sit below Sunshine/Cureable -> CTR on core terms halved. Competitors strengthened somewhat but are not a sudden new cause.
