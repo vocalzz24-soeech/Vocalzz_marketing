@@ -31,3 +31,15 @@ No single broken setting. Our own changes of 27–30 Nov (hearing pause, area ex
 3. Auction insights for 3 weeks: 23–29 Nov, 30 Nov–6 Dec, 7–12 Dec.
 4. Change history 26 Nov–1 Dec (download).
 5. Google Trends: "speech therapy" Noida/Delhi, last 90 days.
+
+## 12 Dec update: owner's real enquiry count + a new prime suspect
+- Owner: real enquiries 22–29 Nov ≈ 17 (≈2/day); after 30 Nov ≈ 1 every 2–3 days (≈0.4/day).
+- Google-counted calls + WhatsApp taps: 24 → 17. So taps that became real messages/calls: ~70% before → ~30% after.
+- On 30 Nov (11:54 / 12:23 go-live) the main WhatsApp buttons on the 5 ad landing pages changed from complete sentences
+  ("Hi Vocalzz, I'd like to know about speech therapy.") to messages ending in an open blank the parent must fill
+  ("…Age: ", "…Child's age and concern: ", "…My area: "). Only these 5 pages (and their -a test copies) have this.
+  child-not-talking already ended in "Age: " before 30 Nov (page new on 27 Nov).
+- Hypothesis: parents tap (Google counts a lead), WhatsApp opens with an unfinished message, many close it without sending.
+  Fits the timing, the tap→message gap, and owner's 6 Dec observation "Google shows a conversion but nothing reached my inbox".
+- The A/B test cannot detect this: both arms use the same messages (owner asked to keep messages identical).
+- Proposed fix (needs owner OK): restore complete-sentence messages on all 10 pages, both arms identically (test stays fair).
