@@ -88,3 +88,4 @@ Budget ₹600 from 7 Dec evening and cap ₹40 from 11 Dec evening → now close
   - Hearing keywords (audiologist near me, hearing test near me, speech and hearing clinic) A: 24 clicks, 14 all_conv -> paused 30 Nov. Voice therapist near me A: 5 clicks, 2 conv -> <10 impr in Dec.
   - Absolute-top share: A ~10% (floor), B 12-18%.
 - Reading: the two best Nov keywords (speech therapist noida / near me) lost click rate by more than half; spend shifted to GN "best"/"centre"/comparison terms; hearing + voice leads gone. Next: auction insights (check 3) to see who takes the core clicks.
+- Correction (owner 12 Dec): voice NOT paused. Voice keywords (Adults group) active throughout. Impressions/day: 24-26 Nov 12/36/16, then 27 Nov onward 2-11/day. 24-30 Nov 12 clicks Rs193; 1-12 Dec 7 clicks Rs167. Drop starts 27 Nov = day Delhi/Ghaziabad/Faridabad were excluded (likely link, small numbers).
