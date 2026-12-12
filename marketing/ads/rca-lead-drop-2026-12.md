@@ -75,3 +75,16 @@ Budget ₹600 from 7 Dec evening and cap ₹40 from 11 Dec evening → now close
 - 1-12 Dec main: 244 clicks, 15 invalid (5.79%); per day 0,0,1,3,1,0,3,3,0,4,0,0. Conversions 7, conv. rate 2.87%. Trial 12 Dec: 7 clicks, 2 invalid.
 - Burst days: 7 Dec 3 invalid, 9 Dec 0, 11 Dec 0 -> Google did not flag the GN bursts. Invalid clicks are filtered out of "Clicks" and not charged.
 - Conclusion: invalid-click rate FELL in Dec; fake clicks are NOT supported as the cause (Google's filter is not perfect, so check 2 search terms still pending).
+
+## 12 Dec: Check 2, search terms 7/9/11 Dec + keyword before/after (Windsor, all_conversions incl. local actions)
+- 7 Dec GN burst = "best speech therapist in greater noida" 6 clicks from 4 impressions (one person re-clicking). 11 Dec same term 4 clicks Rs169. 3 days: 11 clicks Rs230, 0 leads. Competitor names 4 clicks Rs131; research questions 3 clicks Rs67.
+- Keyword 22-29 Nov (8 d) vs 1-11 Dec (11 d): impr/clicks/all_conv
+  - speech therapist noida: 46/10/12.5 -> 224/20/1 (CTR 22% -> 9%; Rs544 spent)
+  - speech therapist near me: 109/15/7 -> 106/6/3 (CTR 14% -> 6%)
+  - speech therapy near me: 192/15/17 -> 197/14/18 (stable)
+  - speech therapy greater noida: 94/10/7.5 -> 239/35/8.5
+  - best speech therapist in greater noida: <10 impr -> 123/18/3 (Rs392)
+  - speech therapy centre: 147/5 -> 229/15 (Rs339)
+  - Hearing keywords (audiologist near me, hearing test near me, speech and hearing clinic) A: 24 clicks, 14 all_conv -> paused 30 Nov. Voice therapist near me A: 5 clicks, 2 conv -> <10 impr in Dec.
+  - Absolute-top share: A ~10% (floor), B 12-18%.
+- Reading: the two best Nov keywords (speech therapist noida / near me) lost click rate by more than half; spend shifted to GN "best"/"centre"/comparison terms; hearing + voice leads gone. Next: auction insights (check 3) to see who takes the core clicks.
