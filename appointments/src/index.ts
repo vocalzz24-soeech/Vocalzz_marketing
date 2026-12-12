@@ -13,6 +13,7 @@ import { leaveBalance, leaveDays, noticeCheck } from "./leave.ts";
 import { fromBase64, looksLikePdf, MAX_POLICY_BYTES, policiesPage, toBase64, unreadPoliciesBanner, type AckRow, type PolicyDoc, type StaffRow } from "./policies.ts";
 import { buildReport, periodFor, rangeLabel } from "./report.ts";
 import { reportPdf } from "./report-pdf.ts";
+import { patientsCsv, patientsPdf, type ExportRow } from "./patient-export.ts";
 import { emailReady, emailReport, sendWeeklyReport, WEEKLY_CRON } from "./report-email.ts";
 import { dashboardPage } from "./dashboard-views.ts";
 import { cleanChannel, cleanDate, cleanSource, sourceReport } from "./sources.ts";
@@ -999,6 +1000,31 @@ async function renderPatients(c: C, q: string, flash?: Flash, form?: NewPatientF
 }
 
 app.get("/patients", adminOnly, async (c) => renderPatients(c, (c.req.query("q") ?? "").trim().slice(0, 80), takeFlash(c)));
+
+/** Download the Patients list (same filters as the page) as CSV or PDF. Names and phones only with full=1. */
+app.get("/patients/export", adminOnly, async (c) => {
+  const q = (c.req.query("q") ?? "").trim().slice(0, 80);
+  const v = c.req.query("view") ?? "all";
+  const view = (PATIENT_VIEWS as readonly string[]).includes(v) ? v : "all";
+  const today = istDay(new Date());
+  const range = patientDateRange(today, c.req.query("added") ?? "all", c.req.query("from"), c.req.query("to"));
+  const full = c.req.query("full") === "1";
+  const [progress, notes] = await Promise.all([patientProgress(c.env), latestNotes(c.env)]);
+  const list = await patientsForPage(c.env, q, view, "oldest", range, progress);
+  const rows: ExportRow[] = list.results.map((p) => ({
+    id: p.id, name: p.guardian_name ? `${p.name} (${p.guardian_name})` : p.name, phone: p.phone, added_on: p.added_on ?? null,
+    enquiry_time: p.enquiry_time ?? null, source: p.source ?? null, contact_channel: p.contact_channel ?? null, ad_group: p.ad_group ?? null,
+    ad_match: p.ad_match ?? null, visit_pref: p.visit_pref ?? null, status: p.stage !== "closed" && p.hold_status === "hold" ? "Follow up" : journey(p, progress.get(p.id)).label,
+    notes: p.notes, latest_note: notes.get(p.id)?.body ?? null,
+  }));
+  const span = range.from ? `${range.from}-to-${range.to}` : `all-to-${today}`;
+  const title = `Patients, ${range.from ? `${range.from.split("-").reverse().join("-")} to ${range.to!.split("-").reverse().join("-")}` : `all, up to ${today.split("-").reverse().join("-")}`}`;
+  if (c.req.query("format") === "pdf") {
+    const pdf = await patientsPdf(rows, full, title, c.env.CLINIC_NAME);
+    return new Response(pdf as Uint8Array<ArrayBuffer>, { headers: { "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="Vocalzz-patients-${span}.pdf"`, "Cache-Control": "no-store" } });
+  }
+  return new Response(patientsCsv(rows, full), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="Vocalzz-patients-${span}.csv"`, "Cache-Control": "no-store" } });
+});
 
 app.post("/patients", adminOnly, async (c) => {
   const body = await c.req.parseBody();

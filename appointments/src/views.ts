@@ -930,7 +930,19 @@ ${range.key === "custom" ? html`<div style="flex:0 0 auto"><label for="from">Fro
 <option value="oldest" ${sort === "oldest" ? "selected" : ""}>Oldest first</option>
 <option value="name" ${sort === "name" ? "selected" : ""}>Name (A–Z)</option>
 <option value="followup" ${sort === "followup" ? "selected" : ""}>Follow-up date (soonest first)</option></select></div>
-<button class="secondary">${range.key === "custom" ? "Show" : "Search"}</button></form>`;
+<button class="secondary">${range.key === "custom" ? "Show" : "Search"}</button></form>
+${(() => {
+    const p: Record<string, string> = { view, added: range.key, ...(q ? { q } : {}), ...(range.key === "custom" && range.from ? { from: range.from } : {}), ...(range.key === "custom" && range.to ? { to: range.to } : {}) };
+    const url = (format: string) => `/patients/export?${new URLSearchParams({ ...p, format })}`;
+    return html`<div class="row" style="align-items:center;gap:8px;margin:8px 0 4px;flex-wrap:wrap" id="export-box">
+<strong style="flex:0 0 auto">Download this list:</strong>
+<a class="btn secondary small" data-x href="${url("csv")}" style="flex:0 0 auto">⬇ CSV (Excel)</a>
+<a class="btn secondary small" data-x href="${url("pdf")}" style="flex:0 0 auto">⬇ PDF</a>
+<label style="font-weight:400;display:flex;gap:6px;align-items:center;flex:0 0 auto;margin:0"><input type="checkbox" id="x-full"> Include names and phone numbers</label>
+</div>
+<p class="muted" style="font-size:12px;margin:0 0 8px">Uses the filters above, oldest first. Leave names and phones out when sharing the file for analysis.</p>
+<script>(function(){var c=document.getElementById("x-full");document.querySelectorAll("#export-box a[data-x]").forEach(function(a){var b=a.getAttribute("href");function s(){a.setAttribute("href",b+(c.checked?"&full=1":""));}c.addEventListener("change",s);s();});})();</script>`;
+  })()}`;
 }
 
 /** Patients list: one-tap status. Changing it submits straight away. */
