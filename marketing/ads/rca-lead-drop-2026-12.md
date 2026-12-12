@@ -69,3 +69,9 @@ Budget ₹600 from 7 Dec evening and cap ₹40 from 11 Dec evening → now close
 - NEW SIGNAL: bursts of clicks from one ad group in one hour, Greater Noida only in Dec: 5 Dec 12h (5), 7 Dec 16h (7), 9 Dec 11h (4) + 19h (4), 11 Dec 18h (5). Before 30 Nov GN never exceeded 3/hour. None of these bursts produced an enquiry. Possible invalid / repeat / competitor clicks: NOT proven. Owner to check the "Invalid clicks" column and the search terms in those hours.
 - 30 Nov = 32 clicks, 5 enquiries (outlier day). 1-2 Dec = 15-17 clicks/day.
 - Hypothesis (label: unproven): launch-week "backlog" demand (parents who had been searching for weeks) inflated 23-30 Nov.
+
+## 12 Dec: Check 1, invalid clicks (owner screenshots, Google Ads UI)
+- 22-30 Nov: 201 clicks, 19 invalid (8.64%); 23 Nov alone 9 (27%). Conversions 15, conv. rate 7.46%, CPC Rs17.63.
+- 1-12 Dec main: 244 clicks, 15 invalid (5.79%); per day 0,0,1,3,1,0,3,3,0,4,0,0. Conversions 7, conv. rate 2.87%. Trial 12 Dec: 7 clicks, 2 invalid.
+- Burst days: 7 Dec 3 invalid, 9 Dec 0, 11 Dec 0 -> Google did not flag the GN bursts. Invalid clicks are filtered out of "Clicks" and not charged.
+- Conclusion: invalid-click rate FELL in Dec; fake clicks are NOT supported as the cause (Google's filter is not perfect, so check 2 search terms still pending).
