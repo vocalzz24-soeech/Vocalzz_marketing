@@ -53,3 +53,7 @@
 - Trial campaign "Search - Speech Therapy Noida [Old pages]" (campaignId 28149951101785x in URL). 21 ads copied; 12 ads' Final URLs changed by owner via Find & replace to the -a old-design pages (child-not-talking-a ×2, stammering-therapy-a ×3, speech-language-therapy-a ×3, speech-therapy-greater-noida-a ×2, therapy-at-home-a ×2). Verified from owner screenshot: OT, Adults, Brand, Hearing ads unchanged. Edited trial ads "Pending / Under review".
 - To schedule: 50% cookie split, 12 → 26 Dec. Freeze all other changes until 26 Dec. Decision rule: more leads per click wins, if Google marks result significant and owner's enquiry log agrees.
 - 12 Dec daily check (11 Dec): 288 impr, 31 clicks, ₹1,054, CPC ₹34, 1 lead (Home Therapy); 45% shown, 35% lost to rank, 20% lost to budget; abs-top 17%. v3 ads 8 clicks/₹290/0 leads vs old 23/₹763/1. Suggest blocking 'synaptica…' (₹82) after 26 Dec freeze. ₹40 CPC cap from 11 Dec evening; A/B test starts 12 Dec.
+
+## 12 Dec 2026: negatives added to BOTH test arms (owner approved)
+- Campaigns: Search - Speech Therapy Noida (24534307196) + [Old pages] trial (24622515794)
+- synaptica (broad), "rainbow speech", "grace foundation", homeopathy (broad), "folinic acid", "how to do speech therapy at home" (phrase). Cost ~Rs230 in prior 2 days, 0 leads.
