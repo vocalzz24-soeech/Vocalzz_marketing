@@ -51,3 +51,15 @@ No single broken setting. Our own changes of 27–30 Nov (hearing pause, area ex
 - Calls: Nov 12 (spread through the month, incl. pre-ads days) → Dec 2. Chat clicks: Nov 8 → Dec 1. Website clicks: Nov 28 → Dec 5.
 - Conclusion: Google Maps/Profile visibility did NOT fall. The drop is in website/ad leads, which supports the WhatsApp-message hypothesis.
 - Correction: earlier claim that "almost all profile calls came through the ad" was too strong; Nov profile calls were spread across the month.
+
+## 12 Dec: owner's real patient list (booking app export; names/phones NOT stored here)
+Google-ad enquiries by day (patient numbers in the booking app):
+- 23 Nov 1 (WA) · 24 Nov 4 (3 call, 1 WA) · 25 Nov 3 (calls) · 26 Nov 1 (WA) · 27 Nov 1 (WA) · 28 Nov 0 · 29 Nov 1 (call)
+- 30 Nov 5 (4 calls 10:21/13:06/18:00/19:05, 1 WA 19:30) ← best day, AFTER new pages went live (~12 pm) and after the 30 Nov ~5 pm asset changes
+- 1 Dec 1 (WA) · 2 Dec 0 · 3 Dec 1 (call) · 4–6 Dec 0 · 7 Dec 1 (call) · 8 Dec 2 (WA) · 9–10 Dec 0 · 11 Dec 1 (call) · 12 Dec 0
+Per day: 23–29 Nov 1.6 · 30 Nov 5 · 1–6 Dec 0.33 · 7–11 Dec 0.8.
+Per 100 ad clicks: 23–29 Nov 6.5 · 30 Nov 16 · 1–6 Dec 1.9 · 7–11 Dec 2.9.
+Calls AND WhatsApp fell together (calls 7 → 3, WA 4 → 3 over similar spans), so the WhatsApp prefilled message cannot be the main cause
+(it doesn't affect calls) → downgraded. Drop starts 1 Dec, not 30 Nov.
+Facts for 1–6 Dec: clicks/day fell ~30% (16–23 vs 21–33) with the ₹60 CPC cap (from 29 Nov) and ₹400 budget (20–44% of searches lost to budget 1–5 Dec).
+Budget ₹600 from 7 Dec evening and cap ₹40 from 11 Dec evening → now close to 23–29 Nov settings: next 7 days = natural test.
