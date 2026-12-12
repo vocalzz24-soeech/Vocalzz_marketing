@@ -63,3 +63,9 @@ Calls AND WhatsApp fell together (calls 7 → 3, WA 4 → 3 over similar spans),
 (it doesn't affect calls) → downgraded. Drop starts 1 Dec, not 30 Nov.
 Facts for 1–6 Dec: clicks/day fell ~30% (16–23 vs 21–33) with the ₹60 CPC cap (from 29 Nov) and ₹400 budget (20–44% of searches lost to budget 1–5 Dec).
 Budget ₹600 from 7 Dec evening and cap ₹40 from 11 Dec evening → now close to 23–29 Nov settings: next 7 days = natural test.
+
+## 12 Dec: real enquiry times matched to ad clicks by hour (anonymised)
+- Every real Google-ad enquiry had an ad click in the same or previous hour; mostly Child Speech, plus Adults (25 Nov 19h), Late Talkers (1 Dec 17h), Home Therapy (11 Dec 17h). Google's tracking and the owner's list agree on timing.
+- NEW SIGNAL: bursts of clicks from one ad group in one hour, Greater Noida only in Dec: 5 Dec 12h (5), 7 Dec 16h (7), 9 Dec 11h (4) + 19h (4), 11 Dec 18h (5). Before 30 Nov GN never exceeded 3/hour. None of these bursts produced an enquiry. Possible invalid / repeat / competitor clicks: NOT proven. Owner to check the "Invalid clicks" column and the search terms in those hours.
+- 30 Nov = 32 clicks, 5 enquiries (outlier day). 1-2 Dec = 15-17 clicks/day.
+- Hypothesis (label: unproven): launch-week "backlog" demand (parents who had been searching for weeks) inflated 23-30 Nov.
