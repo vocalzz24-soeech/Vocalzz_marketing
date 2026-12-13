@@ -57,3 +57,4 @@
 ## 12 Dec 2026: negatives added to BOTH test arms (owner approved)
 - Campaigns: Search - Speech Therapy Noida (24534307196) + [Old pages] trial (24622515794)
 - synaptica (broad), "rainbow speech", "grace foundation", homeopathy (broad), "folinic acid", "how to do speech therapy at home" (phrase). Cost ~Rs230 in prior 2 days, 0 leads.
+- 13 Dec daily check: 12 Dec data INCOMPLETE (Windsor cache only to early 12 Dec; free plan, no refresh). Partial: new pages 3 clicks Rs100, old pages 9 clicks Rs229, 0 leads both. 11 Dec final: 31 clicks Rs1,054, 1 WhatsApp + 3 directions. Suggest block 'agra' (speech therapist agra Rs38, old-pages arm).
