@@ -131,29 +131,97 @@ D.meters=el=>{el.innerHTML=`<div class="row" id="mm"><button class="chip on" dat
    x.fillStyle="rgba(255,255,255,.06)";x.fillRect(40,H/2-30,bw,60);x.fillStyle=g;x.fillRect(40,H/2-30,bw*lvl,60);x.fillStyle="#cfeaff";x.font="700 16px Inter,sans-serif";x.fillText("Too soft",40,H/2+60);x.fillText("Good",40+bw*.45,H/2+60);x.fillText("Loud",40+bw*.88,H/2+60);
    rd.textContent=lvl<.25?"Too soft":lvl<.8?"Good speaking level":"Loud"}})};
 
-D.xray=el=>{const M={live:["Live mic","Say “sssss”, then “shhhh”, or compare “zzz” with “j”, and “fff” with “ph”. A clear S makes a bright band high up (about 5–8 kHz); SH sits lower (about 2.5–4.5 kHz); a lisp looks weak and spread out."],s:["Reference: clear S","What a clear S usually looks like: a bright, sharp band high up."],th:["Reference: lisp","A lisp (S sounding like ‘th’): weak, blurry energy, no sharp band."],sh:["Reference: SH","SH: the band sits lower than S."],z:["Reference: Z","Z (as in ‘zero’): a hiss band like S, plus a strong buzzing bar at the very bottom: that is your voice switched on. Hold “zzzzz” and it keeps going."],j:["Reference: J","J (as in ‘jero’ for ‘zero’): a quick flash, then a short burst that sits lower, like SH. It cannot be held; it stops at once. Compare it with Z."],f:["Reference: F","F (as in ‘fan’): soft, faint hiss spread from top to bottom, with no sharp band. Top teeth lightly on the lower lip; hold “fffff” and it keeps going."],ph:["Reference: Ph","Ph (as in ‘phan’ for ‘fan’): silence while the lips close, then one sharp flash from top to bottom (the lips pop open), then a little breath. It cannot be held. Compare it with F."]};
- el.innerHTML=`<div class="row" id="xm">${Object.entries(M).map(([k,v],i)=>`<button class="chip${i?"":" on"}" data-k="${k}">${v[0]}</button>`).join("")}</div>
- <div class="row" style="margin-top:10px"><button class="btn pri" id="mic">🎙 Start microphone</button><span id="xs" style="color:var(--mut)"></span></div>
- <canvas id="xc" width="720" height="340" style="margin-top:10px;background:#000"></canvas><p class="explain" id="xt"></p>`;
- const c=el.querySelector("#xc"),x=c.getContext("2d"),W=720,H=340;let k="live";const R=Math.random,
- E={s:(f,t)=>t<1.7?(f>=5&&f<=8?.6+R()*.4:.08*R()):0,
-  th:(f,t)=>t<1.7?R()*.4*(f<9?1:.2):0,
-  sh:(f,t)=>t<1.7?(f>=2.5&&f<=4.5?.55+R()*.35:.07*R()):0,
-  z:(f,t)=>t<1.7?(f<.45?.75+R()*.25:(f>=4.5&&f<=8?.35+R()*.3:.05*R())):0,
-  j:(f,t)=>{const u=t%1.2;return u<.06?.55+R()*.3:(u<.4?(f<.45?.7+R()*.2:(f>=2.2&&f<=4.8?.5+R()*.35:.06*R())):0)},
-  f:(f,t)=>t<1.7?(f>=1&&f<=9.5?.18+R()*.22:.05*R()):0,
-  ph:(f,t)=>{const u=t%1.2;return u<.35?0:(u<.4?.75+R()*.25:(u<.6?(f<3?.2+R()*.2:.06*R()):0))}};
- const set=v=>{k=v;el.querySelectorAll("#xm .chip").forEach(b=>b.classList.toggle("on",b.dataset.k===v));el.querySelector("#xt").innerHTML="<b>"+M[v][0]+":</b> "+M[v][1]};set("live");
- el.querySelector("#xm").onclick=e=>{const b=e.target.closest(".chip");if(b)set(b.dataset.k)};
- el.querySelector("#mic").onclick=async function(){try{await mic();this.textContent="● Listening";this.disabled=true}catch(e){el.querySelector("#xs").textContent=micMsg(e)}};
- loop(now=>{const img=x.getImageData(56,0,W-56,H);x.putImageData(img,52,0);
-  if(k==="live"){if(MIC){const m=MIC,ny=m.ac.sampleRate/2;m.an.getByteFrequencyData(m.fb);for(let py=0;py<H-20;py+=3){const f=10000*(1-py/(H-20)),bi=Math.min(m.fb.length-1,Math.round(f/ny*m.fb.length));
-     const v=Math.min(1,Math.pow(m.fb[bi]/255,1.6)*1.4);x.fillStyle=`hsl(${210-v*170},90%,${6+v*58}%)`;x.fillRect(W-4,py,4,3)}}
-   else{x.fillStyle="#000";x.fillRect(W-4,0,4,H)}}
-  else{const t=(now/1000)%2.4;for(let py=0;py<H-20;py+=3){const f=10*(1-py/(H-20));const e=R()*.08+E[k](f,t);
-   const v=Math.min(1,e);x.fillStyle=`hsl(${210-v*170},90%,${8+v*55}%)`;x.fillRect(W-4,py,4,3)}}
-  x.fillStyle="#000";x.fillRect(0,H-20,W,20);x.fillRect(0,0,52,H);x.fillStyle="#9fc6ee";x.font="12px Inter,sans-serif";[2,4,6,8].forEach(f=>x.fillText(f+" kHz",4,(H-20)*(1-f/10)+4));
-  if(k==="live"&&!MIC){x.fillStyle="#9fc6ee";x.font="600 18px Inter,sans-serif";x.textAlign="center";x.fillText("Tap “Start microphone”, then say “sssss”",W/2+26,H/2);x.textAlign="left"}})};
+D.xray=el=>{
+ const SND={
+  s:{l:"S",w:"sun",c:"#22d3ee",zone:[4500,11000],how:["Smile a little. Bring your teeth almost together.","Put the tongue tip just behind the top teeth. Don't touch them.","Blow a thin stream of air: <b>sssss</b>, like air leaking from a tyre."],mis:"Tongue between the teeth gives a soft ‘th’ (a lisp): <i>thun</i> instead of <i>sun</i>.",see:"A bright <b>cyan band high up</b> in the S zone.",bad:"soft"},
+  sh:{l:"SH",w:"shop",c:"#a78bfa",zone:[1800,4500],how:["Push your lips forward a little, like a kiss.","Pull the tongue slightly back from the teeth.","Blow: <b>shhhhh</b>, like asking someone to be quiet."],mis:"Flat lips and tongue too far forward turn SH into S: <i>sop</i> instead of <i>shop</i>.",see:"A <b>violet band in the middle</b>, lower than S.",bad:"s"},
+  z:{l:"Z",w:"zero",c:"#34d399",zone:[4500,11000],voice:1,how:["Make the S position.","Now switch your voice on: hum while you hiss.","Hold it long: <b>zzzzz</b>, like a bee."],mis:"Many say a quick J: <i>jero</i> instead of <i>zero</i>.",see:"A <b>green band high up</b> plus a <b>green bar at the bottom</b>: that bar is your voice.",bad:"j"},
+  j:{l:"J",w:"job",c:"#fbbf24",zone:[1800,4500],voice:1,how:["Press the tongue on the roof just behind the top teeth.","Release it quickly, with your voice on.","Keep it short: <b>j</b>-ob. A J cannot be held."],mis:"Holding it long turns J into a buzz (ZH or Z).",see:"A quick <b>amber flash</b>, a short middle band, then it stops.",bad:"z"},
+  f:{l:"F",w:"fan",c:"#f472b6",zone:[1000,11000],soft:1,how:["Rest your top teeth lightly on your lower lip.","Keep the lips open at the sides.","Blow gently: <b>fffff</b>."],mis:"Closing both lips makes a pop: <i>phan</i> instead of <i>fan</i>.",see:"A <b>faint pink haze</b> spread from top to bottom, no sharp band.",bad:"burst"}};
+ const CL={s:["S","#22d3ee"],sh:["SH","#a78bfa"],z:["Z","#34d399"],j:["J / ZH","#fbbf24"],soft:["Soft hiss (F or TH)","#f472b6"],voice:["Voice / vowel","#60a5fa"],burst:["Pop (P / Ph)","#fb923c"],none:["Silence","#475569"]};
+ const TIP={s:{sh:"Too low: bring the tongue tip a little forward and smile.",soft:"Weak, spread hiss: keep the tongue behind the teeth, teeth almost closed.",z:"Switch your voice off: S is just air.",j:"Switch your voice off: S is just air."},
+  sh:{s:"Too high: push your lips forward and pull the tongue back a little.",soft:"Make it stronger: lips forward, blow a steady shhh.",j:"Switch your voice off: SH is just air."},
+  z:{s:"Add your voice: hum while you hiss.",j:"Make it long and steady: zzzzz.",burst:"Don't stop: make it long, zzzzz.",soft:"Stronger: tongue behind the teeth, voice on.",voice:"Add the hiss: tongue behind the teeth, then zzzz."},
+  j:{z:"Too long: J is a quick touch-and-release.",sh:"Switch your voice on.",s:"Tongue further back, and keep it short."},
+  f:{burst:"That's a pop (Ph): keep the lips open, teeth resting on the lip.",s:"Too sharp: relax the tongue; F comes from teeth on lip.",sh:"Relax the lips: top teeth lightly on the lower lip."}};
+ el.innerHTML=`<ol class="xr-steps"><li>Pick a sound</li><li>Read how to say it</li><li>Tap <b>Start microphone</b> and hold the sound for 3 seconds</li><li>See its colour and your match</li></ol>
+ <div class="xr-pick" id="xp">${Object.entries(SND).map(([k,v])=>`<button class="xr-card" data-k="${k}" style="--c:${v.c}"><b>${v.l}</b><small>${v.w}</small></button>`).join("")}</div>
+ <div class="xr-grid"><div class="xr-how" id="xh"></div>
+ <div><div class="row"><button class="btn pri" id="mic">🎙 Start microphone</button><button class="chip" id="exg">▶ Example: correct</button><button class="chip" id="exb">▶ Example: mistake</button></div>
+ <div class="xr-cv"><canvas id="xc" width="720" height="320"></canvas><canvas id="xo" width="720" height="320"></canvas></div>
+ <div class="xr-now"><span id="xd"></span><span id="xl">Tap “Start microphone”</span><span class="xr-m" id="xm"></span></div>
+ <div class="meter"><i id="xbar"></i></div><p class="xr-tip" id="xt">&nbsp;</p>
+ <div class="xr-leg">${Object.entries(CL).filter(([k])=>k!=="none").map(([k,v])=>`<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join("")}</div></div></div>`;
+ const c=el.querySelector("#xc"),x=c.getContext("2d"),o=el.querySelector("#xo"),ox=o.getContext("2d"),W=720,H=c.clientWidth&&c.clientWidth<600?560:320,F0=80,F1=11000,LX=52;c.height=o.height=H;
+ const yOf=f=>H*(1-Math.log(f/F0)/Math.log(F1/F0)),fOf=y=>F0*Math.pow(F1/F0,1-y/H);
+ let tgt="s",mode="live",hist=[],prevT=[],burstUntil=0,jEnd=0,jStart=0,succ=0;
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ function overlay(){const v=SND[tgt];ox.clearRect(0,0,W,H);const zone=(lo,hi,lab)=>{const y1=yOf(hi),y2=yOf(lo);ox.fillStyle=v.c+"22";ox.fillRect(LX,y1,W-LX,y2-y1);ox.strokeStyle=v.c+"aa";ox.setLineDash([6,5]);ox.strokeRect(LX+1,y1,W-LX-2,y2-y1);ox.setLineDash([]);
+   ox.fillStyle=v.c;ox.font="800 22px Inter,sans-serif";ox.textAlign="right";ox.fillText(lab,W-10,y1+26);ox.textAlign="left"};
+  zone(v.zone[0],v.zone[1],v.l+" zone");if(v.voice)zone(90,350,"voice");
+  ox.fillStyle="#05121f";ox.fillRect(0,0,LX,H);ox.fillStyle="#9fc6ee";ox.font="700 15px Inter,sans-serif";
+  [["high",8000],["",4000],["mid",2000],["",1000],["low",300]].forEach(([t,f])=>{const y=yOf(f);ox.fillText(t||(f/1000+"k"),4,y+4)});}
+ function how(){const v=SND[tgt];el.querySelector("#xh").innerHTML=`<h4 style="color:${v.c}">How to say ${v.l} <span>(as in “${v.w}”)</span></h4><ol>${v.how.map(h=>`<li>${h}</li>`).join("")}</ol>
+  <p class="xr-see">🎯 <b>What you should see:</b> ${v.see}</p><p class="xr-mis">⚠ <b>Common mistake:</b> ${v.mis}</p>`;
+  el.querySelectorAll(".xr-card").forEach(b=>b.classList.toggle("on",b.dataset.k===tgt));overlay();hist=[];succ=0}
+ el.querySelector("#xp").onclick=e=>{const b=e.target.closest(".xr-card");if(b){tgt=b.dataset.k;how()}};
+ const setMode=m=>{mode=m;el.querySelector("#exg").classList.toggle("on",m==="good");el.querySelector("#exb").classList.toggle("on",m==="bad")};
+ el.querySelector("#exg").onclick=()=>setMode(mode==="good"?"live":"good");el.querySelector("#exb").onclick=()=>setMode(mode==="bad"?"live":"bad");
+ el.querySelector("#mic").onclick=async function(){try{await mic();this.textContent="● Listening";this.disabled=true;setMode("live")}catch(e){el.querySelector("#xt").textContent=micMsg(e)}};
+ how();
+ /* ----- live analysis ----- */
+ let fd=null,prevSb=0,prevMid=0,jHeld=0;
+ function analyse(now){const m=MIC;if(!fd||fd.length!==m.an.frequencyBinCount)fd=new Float32Array(m.an.frequencyBinCount);m.an.getFloatFrequencyData(fd);
+  const bw=m.ac.sampleRate/m.an.fftSize,E=(lo,hi)=>{let s=0;for(let i=Math.max(1,Math.round(lo/bw));i<=Math.min(fd.length-1,Math.round(hi/bw));i++)s+=Math.pow(10,fd[i]/10);return s};
+  const low=E(90,350),mid=E(400,1700),shb=E(1800,4500),sb=E(4500,11000),tot=low+mid+shb+sb,r=rms();
+  const avg=prevT.length?prevT.reduce((a,b)=>a+b,0)/prevT.length:tot;prevT.push(tot);if(prevT.length>6)prevT.shift();
+  if(r<.006){return "none"}
+  if(tot>8*avg&&avg>0&&sb>4*(prevSb||1e-12)&&mid>4*(prevMid||1e-12)){burstUntil=now+70}prevSb=sb;prevMid=mid;
+  if(now<burstUntil)return "burst";
+  const hiss=shb+sb,hf=hiss/tot,ds=sb/6500,dsh=shb/2700,vo=low/(hiss+1e-12);
+  // hiss is noise: flat inside its band. A vowel's harmonics are peaky.
+  const FL=(lo,hi)=>{let g=0,a=0,n=0;for(let i=Math.round(lo/bw);i<=Math.min(fd.length-1,Math.round(hi/bw));i++){const p=Math.pow(10,fd[i]/10);g+=Math.log(p+1e-30);a+=p;n++}return Math.exp(g/n)/(a/n+1e-30)};
+  const fS=FL(4800,9000),fSh=FL(2000,4300);
+  window.__xr={low,mid,shb,sb,hf,fS,fSh,ds,dsh,vo,r};
+  let k;
+  if(hf>.4||(sb/tot>.03&&fS>.2)||(shb/tot>.05&&fSh>.2)){
+   if(ds>2.2*dsh)k="s";else if(dsh>2.2*ds)k="sh";else k="soft";
+   if(k!=="soft"&&low>.3*hiss)k=k==="s"?"z":"j";}
+  else k="voice";
+  return k}
+ /* ----- examples ----- */
+ const R=Math.random,band=(f,lo,hi,s)=>f>=lo&&f<=hi?s*(.6+R()*.4):0;
+ const EX={s:(f,t)=>t<1.6?["s",band(f,4500,10500,1)+.05*R()]:["none",0],
+  sh:(f,t)=>t<1.6?["sh",band(f,1900,4400,.95)+.05*R()]:["none",0],
+  z:(f,t)=>t<1.6?["z",band(f,4500,10000,.7)+band(f,95,330,1)+band(f,350,900,.25)]:["none",0],
+  j:(f,t)=>{const u=t%1.2;return u<.06?["burst",.6+R()*.3]:u<.38?["j",band(f,1900,4400,.8)+band(f,95,330,.9)]:["none",0]},
+  soft:(f,t)=>t<1.6?["soft",f>1000?.2+R()*.25:.05*R()]:["none",0],
+  burst:(f,t)=>{const u=t%1.2;return u<.3?["none",0]:u<.35?["burst",.75+R()*.25]:u<.55?["burst",f<2500?.25+R()*.2:.05*R()]:["none",0]}};
+ /* ----- draw loop ----- */
+ loop(now=>{const img=x.getImageData(LX+4,0,W-LX-4,H);x.putImageData(img,LX,0);x.fillStyle="#000";x.fillRect(W-4,0,4,H);
+  let k="none",col=(y)=>0;
+  if(mode!=="live"){const key=mode==="good"?tgt:SND[tgt].bad,t=(now/1000)%2.4;const probe=EX[key](3000,t);k=probe[0];col=y=>EX[key](fOf(y),t)[1]}
+  else if(MIC){k=analyse(now);const m=MIC,bw=m.ac.sampleRate/m.an.fftSize;col=y=>{const i=Math.min(fd.length-1,Math.round(fOf(y)/bw));return Math.max(0,Math.min(1,(fd[i]+95)/60))}}
+  if(k!=="none"){const [r,g,b]=rgb(CL[k][1]);for(let y=0;y<H;y+=3){const v=Math.min(1,col(y));if(v<.08)continue;x.fillStyle=`rgba(${r},${g},${b},${Math.min(1,v*1.25)})`;x.fillRect(W-4,y,4,3)}}
+  // status
+  if(mode==="live"&&!MIC){status("none","Tap “Start microphone”, then hold the sound","");return}
+  if(k==="burst"&&mode==="live"&&tgt!=="f"&&tgt!=="j")k="none";
+  hist.push(k);if(hist.length>14)hist.shift();const cnt={};hist.forEach(h=>cnt[h]=(cnt[h]||0)+1);const show=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];
+  let tip="";
+  if(mode!=="live"){tip=mode==="good"?"This is what a clear "+SND[tgt].l+" looks like.":"This is the common mistake. Compare it with the correct example."}
+  else if(show==="none")tip="Hold the sound for 3 seconds.";
+  else if(show==="voice")tip="That's your voice (a vowel). Now try just the "+SND[tgt].l+" sound and hold it.";
+  else if(tgt==="j"&&show==="j"&&now-jHeld>600)tip="Too long: J is a quick touch-and-release. Say “j-ob”, short.";
+  else if(matches(show))tip="✓ Good! That looks like a clear "+SND[tgt].l+". Keep it steady.";
+  else tip=(TIP[tgt]||{})[show]||"Read the steps on the left and try again.";
+  if(show!=="j")jHeld=now;
+  // match meter
+  if(mode==="live"){if(tgt==="j"){if(k==="burst")jStart=now;if((k==="j"||k==="voice")&&now-jStart<450)jEnd=now;if(jEnd&&k==="none"&&now-jStart<700&&now-jEnd<80){succ=Math.min(100,succ+40);jEnd=0}succ=Math.max(0,succ-.3)}
+   else if(show!=="none")succ+=((matches(show)?100:0)-succ)*.06}
+  status(show,CL[show][0],mode==="live"?"Match: "+Math.round(succ)+"%":"Example");el.querySelector("#xbar").style.width=(mode==="live"?succ:0)+"%";el.querySelector("#xt").textContent=tip});
+ function matches(k){return tgt==="j"?k==="j":tgt==="f"?k==="soft":k===tgt}
+ function status(k,label,m){el.querySelector("#xd").style.background=CL[k][1];el.querySelector("#xl").innerHTML=(k==="none"?"":"You're saying: ")+"<b>"+label+"</b>";el.querySelector("#xm").textContent=m}
+};
 
 
 /* ---------- language ---------- */
@@ -164,6 +232,7 @@ function applyLang(){document.documentElement.lang=lang==="hi"?"hi":"en";
  const msg=encodeURIComponent("["+P.waTag+"] "+T("wa_msg"));document.querySelectorAll(".wa-link").forEach(a=>a.href=WA+msg);
  const u=new URL(location.href);if(lang==="en")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);history.replaceState(null,"",u);
  try{localStorage.setItem("vz-lang",lang)}catch(e){}
+ const sp="../samples/"+P.code+"-"+lang;document.getElementById("smpBtn").href=sp+".pdf";document.getElementById("smpImgA").href=sp+".pdf";document.getElementById("smpImg").src=sp+".jpg";
  typeIdx=0;typed=0;checkResult()}
 document.getElementById("langs").onclick=e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;applyLang()};
 

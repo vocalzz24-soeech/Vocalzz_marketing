@@ -3,6 +3,9 @@
 
 COMMON = {
  "en": {
+  "smp_h": "See a free sample of your handbook",
+  "smp_p": "2 pages from the practice handbook for this topic, in the language you picked at the top: pictures, step-by-step practice and a tracker.",
+  "smp_btn": "Download free sample (PDF)", "smp_l": "English",
   "brand_sub": "Online Speech Lab",
   "t_stam": "Stammering", "t_voice": "Voice", "t_clear": "Clear Sounds",
   "eyebrow": "Online programme · Zoom or Google Meet · All India",
@@ -31,9 +34,10 @@ COMMON = {
   "path_p": "Tap a week to see what you'll practise. Your plan is set after the consultation; every person is different.",
   "wk": "Week",
   "fee_h": "Fees",
-  "f1a": "Regular", "f1c": "15 sessions · 3 months",
-  "f2a": "Offer · 20 Dec – 5 Jan", "f2c": "Pay in full by 5 Jan",
-  "f3a": "Pay upfront", "f3c": "Full payment at the start",
+  "f1a": "Offer price · pay upfront by 5 Jan", "f1c": "Christmas & New Year offer, 20 Dec 2026 – 5 Jan 2027 · 15 sessions",
+  "f2a": "Pay upfront", "f2c": "Full payment at the start · 15 sessions",
+  "f3a": "Pay per session", "f3c": "₹1,000 per session × 15 sessions",
+  "save": "Save",
   "fee_note": "All options include the weekly handbook and up to 4 follow-up calls.",
   "th_h": "Your programme is planned by",
   "th_name": "Dr. Tanu Garg", "th_role": "Speech-Language Therapist & Audiologist",
@@ -49,6 +53,9 @@ COMMON = {
   "foot": "Online sessions across India. Clinic: Tower E-004, Logix Blossom County, Sector 137, Noida, Uttar Pradesh 201304.",
  },
  "hi": {
+  "smp_h": "अपनी हैंडबुक का मुफ़्त नमूना देखें",
+  "smp_p": "इसी विषय की प्रैक्टिस हैंडबुक के 2 पेज, ऊपर चुनी गई भाषा में: चित्र, एक-एक स्टेप की प्रैक्टिस और ट्रैकर।",
+  "smp_btn": "मुफ़्त नमूना डाउनलोड करें (PDF)", "smp_l": "हिंदी",
   "brand_sub": "ऑनलाइन स्पीच लैब",
   "t_stam": "हकलाहट", "t_voice": "आवाज़", "t_clear": "साफ़ उच्चारण",
   "eyebrow": "ऑनलाइन प्रोग्राम · Zoom या Google Meet · पूरे भारत में",
@@ -77,9 +84,10 @@ COMMON = {
   "path_p": "हफ़्ते पर टैप करके देखें कि आप क्या प्रैक्टिस करेंगे। आपका प्लान कंसल्टेशन के बाद तय होता है; हर व्यक्ति अलग होता है।",
   "wk": "हफ़्ता",
   "fee_h": "फ़ीस",
-  "f1a": "सामान्य", "f1c": "15 सेशन · 3 महीने",
-  "f2a": "ऑफ़र · 20 दिसंबर – 5 जनवरी", "f2c": "5 जनवरी तक पूरी फ़ीस दें",
-  "f3a": "एडवांस में", "f3c": "शुरुआत में पूरी फ़ीस",
+  "f1a": "ऑफ़र कीमत · 5 जनवरी तक पूरी फ़ीस एडवांस में", "f1c": "क्रिसमस और नए साल का ऑफ़र, 20 दिसंबर 2026 – 5 जनवरी 2027 · 15 सेशन",
+  "f2a": "पूरी फ़ीस एडवांस में", "f2c": "शुरुआत में पूरी फ़ीस · 15 सेशन",
+  "f3a": "हर सेशन पर भुगतान", "f3c": "₹1,000 प्रति सेशन × 15 सेशन",
+  "save": "बचत",
   "fee_note": "हर विकल्प में हर हफ़्ते की हैंडबुक और 4 तक फ़ॉलो-अप कॉल शामिल हैं।",
   "th_h": "आपका प्रोग्राम तैयार करती हैं",
   "th_name": "डॉ. तनु गर्ग", "th_role": "स्पीच-लैंग्वेज थेरेपिस्ट और ऑडियोलॉजिस्ट",
@@ -95,6 +103,9 @@ COMMON = {
   "foot": "पूरे भारत में ऑनलाइन सेशन। क्लिनिक: Tower E-004, Logix Blossom County, Sector 137, Noida, Uttar Pradesh 201304.",
  },
  "hl": {
+  "smp_h": "Apni handbook ka free sample dekho",
+  "smp_p": "Isi topic ki practice handbook ke 2 pages, upar chuni hui language mein: pictures, step-by-step practice aur tracker.",
+  "smp_btn": "Free sample download karo (PDF)", "smp_l": "Hinglish",
   "brand_sub": "Online Speech Lab",
   "t_stam": "Stammering", "t_voice": "Voice", "t_clear": "Clear Sounds",
   "eyebrow": "Online programme · Zoom ya Google Meet · Poore India mein",
@@ -123,9 +134,10 @@ COMMON = {
   "path_p": "Week pe tap karke dekho kya practice karoge. Aapka plan consultation ke baad set hota hai; har insaan alag hota hai.",
   "wk": "Week",
   "fee_h": "Fees",
-  "f1a": "Regular", "f1c": "15 sessions · 3 mahine",
-  "f2a": "Offer · 20 Dec – 5 Jan", "f2c": "5 Jan tak poori fees do",
-  "f3a": "Upfront", "f3c": "Shuru mein poori payment",
+  "f1a": "Offer price · 5 Jan tak upfront payment", "f1c": "Christmas & New Year offer, 20 Dec 2026 – 5 Jan 2027 · 15 sessions",
+  "f2a": "Upfront payment", "f2c": "Shuru mein poori payment · 15 sessions",
+  "f3a": "Per session payment", "f3c": "₹1,000 per session × 15 sessions",
+  "save": "Bachat",
   "fee_note": "Har option mein weekly handbook aur 4 tak follow-up calls included hain.",
   "th_h": "Aapka programme plan karti hain",
   "th_name": "Dr. Tanu Garg", "th_role": "Speech-Language Therapist & Audiologist",
@@ -168,14 +180,14 @@ TOOLS = {
  "meters": {"en": ("Voice meters", "See your pitch and loudness live, and play the target game."),
             "hi": ("वॉइस मीटर", "अपनी पिच और आवाज़ का स्तर लाइव देखें, और टारगेट गेम खेलें।"),
             "hl": ("Voice meters", "Apni pitch aur loudness live dekho, aur target game khelo.")},
- "xray": {"en": ("Sound X-ray", "See your sounds as a live colour picture. Compare S, SH, Z, J, F and Ph."),
-          "hi": ("साउंड एक्स-रे", "अपनी आवाज़ों को लाइव रंगीन तस्वीर में देखें। स, श, ज़, ज, फ़ और फ की तुलना करें।"),
-          "hl": ("Sound X-ray", "Apne sounds ko live colour picture mein dekho. S, SH, Z, J, F aur Ph compare karo.")},
+ "xray": {"en": ("Sound X-ray", "Pick a sound, read how to say it, then hold it into the mic. Each sound shows in its own colour, with a match meter."),
+          "hi": ("साउंड एक्स-रे", "एक आवाज़ चुनें, उसे बोलने का तरीका पढ़ें, फिर माइक में बोलें। हर आवाज़ अपने रंग में दिखती है, साथ में मैच मीटर।"),
+          "hl": ("Sound X-ray", "Ek sound chuno, bolne ka tareeka padho, phir mic mein bolo. Har sound apne colour mein dikhta hai, saath mein match meter.")},
 }
 
 TOPICS = {
  "stam": {
-  "dir": "stammering", "label": "Stammering", "tools": ["tongue", "vbox", "breath", "pace", "warm", "phone", "ladder"],
+  "dir": "stammering", "code": "stam", "label": "Stammering", "tools": ["tongue", "vbox", "breath", "pace", "warm", "phone", "ladder"],
   "title": "Online Stammering Therapy for Teens & Adults | Vocalzz Speech & Audio",
   "desc": "Online stammering programme for students and young professionals across India: 15 one-to-one sessions with an RCI-registered speech therapist, weekly practice handbook and follow-up calls.",
   "en": {
@@ -210,7 +222,7 @@ TOPICS = {
   },
  },
  "voice": {
-  "dir": "voice", "label": "Voice", "tools": ["meters", "vbox", "breath", "warm"],
+  "dir": "voice", "code": "voice", "label": "Voice", "tools": ["meters", "vbox", "breath", "warm"],
   "title": "Online Voice Therapy for a High, Low or Strained Voice | Vocalzz Speech & Audio",
   "desc": "Online voice therapy across India for a voice that feels too high, too low, tired or strained: 15 one-to-one sessions with an RCI-registered speech therapist, weekly practice handbook and follow-up calls.",
   "en": {
@@ -245,7 +257,7 @@ TOPICS = {
   },
  },
  "clear": {
-  "dir": "clear-speech", "label": "Clear Sounds", "tools": ["xray", "tongue", "warm"],
+  "dir": "clear-speech", "code": "clear", "label": "Clear Sounds", "tools": ["xray", "tongue", "warm"],
   "title": "Online Therapy for Clear Speech Sounds (S, R, Z, F) | Vocalzz Speech & Audio",
   "desc": "Online therapy across India for speech sounds that come out wrong, such as S, SH, R, Z and F: 15 one-to-one sessions with an RCI-registered speech therapist, weekly practice handbook and follow-up calls.",
   "en": {
