@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Stammering Programme | Vocalzz Speech &amp; Audio (PREVIEW)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#061a33;--navy2:#0b2a4f;--blue:#2f8fdc;--cyan:#5cc8ff;--ink:#14202f;--grey:#5f6b7a;--soft:#eef6fd;--ok:#21a366;--bad:#e0464a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.previewbar{background:#ffd54a;color:#4a3a00;text-align:center;font-size:13px;font-weight:700;padding:6px}
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 500px at 70% -10%,#1b5fa8 0%,transparent 60%),linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;overflow:hidden;padding:22px 0 70px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.nav{position:relative;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em}
+.brand img{width:34px;height:34px;background:#fff;border-radius:10px;padding:3px}
+.brand small{display:block;font-weight:500;letter-spacing:.02em;color:#9fc6ee;font-size:11px}
+.chip{border:1px solid rgba(124,196,255,.45);background:rgba(47,143,220,.15);backdrop-filter:blur(6px);color:#cfe8ff;border-radius:30px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.herogrid{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;margin-top:48px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:14px 0 14px;letter-spacing:-.02em}
+h1 .glow{background:linear-gradient(90deg,#7fd3ff,#2f8fdc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c7dcf2;font-size:18px;max-width:560px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:14px 20px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.wa{background:#25d366;color:#05310f;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:pulse 2.4s infinite}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn.blue{background:var(--blue);color:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(140,200,255,.25);backdrop-filter:blur(10px);border-radius:22px;padding:20px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed rgba(255,255,255,.15);padding:10px 0}
+.stat:last-child{border:0}.stat b{font-size:22px;color:#7fd3ff}.stat span{color:#c7dcf2;font-size:14px}
+/* sections */
+section{padding:70px 0}
+.eyebrow{color:var(--blue);font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(26px,3.6vw,38px);margin:8px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--grey);max-width:640px;font-size:17px}
+.card{background:#fff;border:1px solid #dfe9f4;border-radius:22px;box-shadow:0 10px 40px -20px rgba(16,64,120,.35);padding:22px}
+/* self check */
+.tabs{display:flex;gap:8px;margin:22px 0 14px;flex-wrap:wrap}
+.tab{border:1.5px solid #cfe0f1;background:#fff;border-radius:30px;padding:9px 16px;font-weight:700;cursor:pointer;color:var(--grey)}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.q{padding:14px 0;border-bottom:1px solid #edf2f7}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:1.5px solid #cfe0f1;border-radius:12px;padding:8px 14px;background:#f8fbff;cursor:pointer;font-weight:600;font-size:14px}
+.opt.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.meter{height:10px;border-radius:10px;background:#e6eef7;overflow:hidden;margin:16px 0 6px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .5s}
+.result{display:none;margin-top:16px;background:var(--soft);border-radius:16px;padding:16px;border-left:5px solid var(--blue)}
+.result.show{display:block;animation:rise .5s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.small{font-size:13px;color:var(--grey)}
+/* explorer */
+.dark{background:linear-gradient(180deg,var(--navy),#0a2444);color:#fff}
+.dark .sub{color:#b8cfe7}
+.exgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;margin-top:24px}
+.stage{background:radial-gradient(circle at 40% 40%,#123d6c,#071c36);border:1px solid rgba(120,190,255,.3);border-radius:24px;padding:14px;position:relative}
+.stage svg{width:100%;display:block}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#7fd3ff,transparent);top:10%;animation:scan 3.5s linear infinite;opacity:.6}
+@keyframes scan{0%{top:6%}100%{top:94%}}
+.sounds{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.snd{min-width:58px;border-radius:14px;padding:10px 14px;font-weight:800;font-size:18px;background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(140,200,255,.35);cursor:pointer}
+.snd.on{background:var(--blue);box-shadow:0 0 22px rgba(47,143,220,.7)}
+.toggle{display:flex;background:rgba(255,255,255,.08);border-radius:14px;padding:4px;margin:6px 0 14px;width:max-content}
+.toggle button{border:0;background:transparent;color:#cfe3f7;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}
+.toggle button.on.bad{background:var(--bad);color:#fff}.toggle button.on.ok{background:var(--ok);color:#fff}
+.howto{font-size:17px;min-height:78px}
+.howto b{color:#7fd3ff}
+/* warm-up */
+.warm{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:24px}
+.ring{width:190px;height:190px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:40px;color:var(--navy2)}
+.ring .t small{font-size:12px;color:var(--grey);font-weight:600}
+.prompt{font-size:22px;font-weight:800;color:var(--navy2)}
+.tip{margin-top:10px;font-size:17px;background:var(--soft);border-radius:14px;padding:14px 16px;min-height:56px;transition:opacity .3s}
+/* timeline */
+.tl{position:relative;margin-top:30px;padding-left:34px}
+.tl:before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--cyan),var(--blue));border-radius:3px}
+.step{position:relative;margin-bottom:22px;opacity:0;transform:translateX(20px);transition:all .6s}
+.step.in{opacity:1;transform:none}
+.step:before{content:"";position:absolute;left:-29px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 0 0 5px rgba(47,143,220,.15)}
+.step b{font-size:18px}.step p{margin:2px 0 0;color:var(--grey)}
+/* price */
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.pc{border-radius:22px;padding:22px;border:1px solid #dfe9f4;background:#fff}
+.pc .amt{font-size:34px;font-weight:800;margin:6px 0}
+.pc.hot{background:linear-gradient(160deg,#0b2a4f,#1557a0);color:#fff;border:0;box-shadow:0 20px 50px -20px rgba(21,87,160,.8);transform:translateY(-8px)}
+.pc.hot .small{color:#cfe3f7}
+.tag{display:inline-block;background:#ffd54a;color:#4a3a00;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:800}
+.incl{columns:2;margin-top:22px;padding-left:18px;color:var(--ink)}
+.incl li{margin-bottom:6px}
+/* trust */
+.trust{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.avatar{width:110px;height:110px;border-radius:30px;background:linear-gradient(140deg,var(--cyan),var(--blue));display:flex;align-items:center;justify-content:center;color:#fff;font-size:38px;font-weight:800}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badges span{background:var(--soft);color:var(--navy2);border-radius:20px;padding:6px 12px;font-weight:700;font-size:13.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.how .card b{display:block;font-size:30px;color:var(--blue)}
+details{border-bottom:1px solid #e5edf5;padding:14px 0}summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{color:var(--grey);margin:8px 0 0}
+footer{background:var(--navy);color:#b8cfe7;padding:40px 0 100px;font-size:14px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px;z-index:9}
+.sticky a{flex:1;text-align:center;justify-content:center}
+@media(max-width:820px){.herogrid,.exgrid,.warm,.trust{grid-template-columns:1fr}.price,.how{grid-template-columns:1fr}.pc.hot{transform:none}
+ .incl{columns:1}.sticky{display:flex}.nav .chip,.brand small{display:none}.ring{margin:0 auto}section{padding:54px 0}.hero{padding-bottom:50px}}
+</style></head><body>
+<div class="previewbar">PREVIEW ONLY · not live · prices and wording to be approved</div>
+
+<header class="hero"><canvas id="wave"></canvas><div class="wrap">
+ <div class="nav"><div class="brand"><img src="data:image/png;base64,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" alt="">VOCALZZ<small>Speech &amp; Audio</small></div>
+ <span class="chip">● Online · All India</span></div>
+ <div class="herogrid"><div>
+  <span class="chip">For students &amp; young professionals</span>
+  <h1>Speak with more ease in <span class="glow">interviews, calls &amp; meetings.</span></h1>
+  <p class="lead">A one-to-one online stammering programme with an RCI-registered speech therapist. Hindi or English. Evening and weekend slots.</p>
+  <div class="btns"><a class="btn wa" href="https://wa.me/919910671188?text=[Online Programme] Hi Vocalzz, I'd like to know about the online stammering programme. My city: ">WhatsApp us</a>
+  <a class="btn ghost" href="#check">Take the 60-sec self-check →</a></div>
+ </div>
+ <div class="glass">
+  <div class="stat"><span>Google rating</span><b>4.9★ <small style="font-size:13px;color:#c7dcf2">130 reviews</small></b></div>
+  <div class="stat"><span>Therapist</span><b style="font-size:17px">RCI registered · BASLP</b></div>
+  <div class="stat"><span>Experience</span><b>10+ yrs</b></div>
+  <div class="stat"><span>Sessions</span><b style="font-size:17px">Zoom / Google Meet</b></div>
+ </div></div></div></header>
+
+<section id="check"><div class="wrap">
+ <div class="eyebrow">60-second self-check</div><h2>Where does speaking feel hard for you?</h2>
+ <p class="sub">Tap your answers. This is not a test or a diagnosis. It helps us understand you before we talk.</p>
+ <div class="card">
+  <div class="tabs" id="tabs"></div><div id="qs"></div>
+  <div class="meter"><i id="bar"></i></div><div class="small" id="prog">0 of 4 answered</div>
+  <div class="result" id="res"><b id="rtitle"></b><p id="rtext" style="margin:6px 0 12px"></p>
+   <a class="btn wa" id="rwa" href="#">Send my answers on WhatsApp</a></div>
+ </div></div></section>
+
+<section class="dark"><div class="wrap">
+ <div class="eyebrow" style="color:#7fd3ff">Inside the programme</div><h2>See what your tongue is doing</h2>
+ <p class="sub">In a stammering block, the tongue often presses too hard and the air stops. Tap a sound, then switch between "hard press" and "light contact".</p>
+ <div class="exgrid"><div class="stage"><div class="scan"></div><svg id="mouth" viewBox="0 0 300 240"></svg></div>
+ <div><div class="sounds" id="sounds"></div>
+  <div class="toggle" id="mode"><button data-m="bad">✗ Hard press</button><button data-m="ok" class="on ok">✓ Light contact</button></div>
+  <p class="howto" id="howto"></p>
+  <p class="small" style="color:#9fbfdf">Diagrams from your weekly practice handbook (PDF), shared step by step during the programme.</p></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="eyebrow">Interview warm-up</div><h2>Try a 60-second practice</h2>
+ <p class="sub">Read the question, press start and answer out loud. Tips appear as you go.</p>
+ <div class="card warm"><div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="84" stroke="#e6eef7" stroke-width="12" fill="none"/>
+  <circle id="arc" cx="95" cy="95" r="84" stroke="url(#g)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="0"/>
+  <defs><linearGradient id="g"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#2f8fdc"/></linearGradient></defs></svg>
+  <div class="t"><span id="sec">60</span><small>seconds</small></div></div>
+ <div><div class="prompt">“Tell me about yourself.”</div><div class="tip" id="tip">Tip: start with your name, slowly and softly. There is no rush.</div>
+ <div class="btns"><button class="btn blue" id="go">▶ Start</button></div></div></div>
+</div></section>
+
+<section style="background:var(--soft)"><div class="wrap">
+ <div class="eyebrow">How the programme works</div><h2>Not just sessions. A complete programme.</h2>
+ <div class="tl">
+  <div class="step"><b>1 · Online consultation</b><p>We understand your speech, your goals (interviews, calls, college) and plan your sessions.</p></div>
+  <div class="step"><b>2 · 15 one-to-one sessions (30 min)</b><p>On Zoom or Google Meet, in Hindi or English, within 3 months, at your pace.</p></div>
+  <div class="step"><b>3 · Weekly practice handbook (PDF)</b><p>Clear pictures and day-by-day practice, shared week by week.</p></div>
+  <div class="step"><b>4 · Real-life practice</b><p>Mock interviews, phone calls, introductions and group discussions.</p></div>
+  <div class="step"><b>5 · Up to 4 follow-up calls in 6 months</b><p>Doubt-solving calls after the programme, so you're not on your own.</p></div>
+ </div></div></section>
+
+<section><div class="wrap">
+ <div class="eyebrow">Fees</div><h2>Simple, honest pricing</h2>
+ <div class="price">
+  <div class="pc"><div class="small">Regular</div><div class="amt">₹15,000</div><div class="small">15 sessions · 3 months</div></div>
+  <div class="pc hot"><span class="tag">Christmas &amp; New Year · 20 Dec – 5 Jan</span><div class="amt">₹11,500</div><div class="small">Pay in full by 5 Jan 2027</div>
+   <div class="btns"><a class="btn wa" href="https://wa.me/919910671188?text=[Online Programme ₹11,500 offer] Hi Vocalzz, I'd like to join the online programme. My city: ">Book on WhatsApp</a></div></div>
+  <div class="pc"><div class="small">Pay upfront</div><div class="amt">₹12,500</div><div class="small">Full payment at the start</div></div>
+ </div>
+ <ul class="incl"><li>15 one-to-one sessions, 30 min each</li><li>Weekly practice handbook (PDF)</li><li>Evening and weekend slots</li><li>Hindi or English</li><li>Up to 4 follow-up calls in 6 months</li><li>Interview and phone-call practice</li></ul>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="card trust">
+ <div class="avatar">TG</div>
+ <div><div class="eyebrow">Your therapist</div><h2 style="margin-top:4px">Dr. Tanu Garg</h2>
+ <p class="sub" style="margin:0">Speech-Language Therapist with 10+ years of experience, previously at BL Kapoor Hospital and Fortis Noida. Sessions may also be taken by our clinic speech therapists.</p>
+ <div class="badges"><span>RCI registered</span><span>BASLP</span><span>Hindi &amp; English</span><span>4.9★ from 130 Google reviews</span></div></div></div>
+ <div class="how">
+  <div class="card"><b>01</b>WhatsApp us and pick a time</div>
+  <div class="card"><b>02</b>Join from your phone or laptop on Zoom or Google Meet</div>
+  <div class="card"><b>03</b>Practise with your weekly handbook between sessions</div>
+ </div>
+ <div style="margin-top:34px">
+  <details><summary>Can stammering be cured?</summary><p>No one can honestly promise a cure. Every person is different. Therapy teaches practical techniques that help many people speak with more ease and less fear.</p></details>
+  <details><summary>I'm under 18. Can I join?</summary><p>Yes, with a parent's permission. A parent joins the first call.</p></details>
+  <details><summary>What do I need?</summary><p>A phone or laptop, earphones and a quiet place. That's it.</p></details>
+  <details><summary>Do you also help with voice or unclear sounds?</summary><p>Yes. Our voice and clear-sounds programmes are coming soon. WhatsApp us to ask.</p></details>
+ </div></div></section>
+
+<footer><div class="wrap"><b style="color:#fff">Vocalzz Speech &amp; Audio</b><br>Tower E-004, Logix Blossom County, Sector 137, Noida 201304 · WhatsApp us 7 days a week: +91 99106 71188 · contactus@vocalzz.com</div></footer>
+<div class="sticky"><a class="btn wa" href="https://wa.me/919910671188?text=[Online Programme] Hi Vocalzz, I'd like to know about the online stammering programme. My city: ">WhatsApp</a><a class="btn blue" href="tel:+919910671188">Call</a></div>
+
+<script>
+/* ---------- hero waves ---------- */
+(function(){const c=document.getElementById('wave'),x=c.getContext('2d');let w,h,t=0;
+function rs(){w=c.width=c.offsetWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function d(){x.clearRect(0,0,w,h);for(let k=0;k<4;k++){x.beginPath();for(let i=0;i<=w;i+=6){const y=h*.62+Math.sin(i*.004+t*(.6+k*.15)+k)*h*.07*(1+k*.3)+Math.sin(i*.011+t)*h*.02;i?x.lineTo(i,y):x.moveTo(i,y)}
+x.strokeStyle=`rgba(${90+k*30},${180+k*15},255,${.5-k*.09})`;x.lineWidth=(2.2-k*.3)*devicePixelRatio;x.stroke()}t+=.012;if(!red)requestAnimationFrame(d)}d()})();
+
+/* ---------- self-check ---------- */
+const WA="https://wa.me/919910671188?text=";
+const SETS={stam:{name:"Stammering",qs:["Do words get stuck, repeat or stretch when you talk?","Do you switch words or avoid phone calls?","Does it get harder in interviews or meetings?","Do you plan what to say to avoid certain words?"]},
+voice:{name:"Voice",qs:["Does your voice sound higher than you'd like?","Do people on the phone mistake your voice?","Does your voice feel tired or strained after talking?","Do you avoid speaking up because of your voice?"]},
+clear:{name:"Clear sounds",qs:["Are some sounds (s, r, sh, t) hard to say clearly?","Do people ask you to repeat yourself?","Do you avoid some words because of a sound?","Does it bother you in interviews or presentations?"]}};
+const OPTS=["Often","Sometimes","Rarely"];let cur="stam",ans={};
+const tabs=document.getElementById('tabs'),qs=document.getElementById('qs');
+Object.entries(SETS).forEach(([k,v])=>{const b=document.createElement('button');b.className='tab'+(k==cur?' on':'');b.textContent=v.name;b.onclick=()=>{cur=k;ans={};[...tabs.children].forEach(n=>n.classList.remove('on'));b.classList.add('on');draw()};tabs.appendChild(b)});
+function draw(){qs.innerHTML='';SETS[cur].qs.forEach((q,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML='<p>'+(i+1)+'. '+q+'</p><div class="opts"></div>';
+OPTS.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{ans[i]=o;[...b.parentNode.children].forEach(n=>n.classList.remove('on'));b.classList.add('on');upd()};d.lastChild.appendChild(b)});qs.appendChild(d)});upd()}
+function upd(){const n=Object.keys(ans).length,bar=document.getElementById('bar');bar.style.width=n*25+'%';document.getElementById('prog').textContent=n+' of 4 answered';
+const r=document.getElementById('res');if(n<4){r.classList.remove('show');return}
+const often=Object.values(ans).filter(a=>a!='Rarely').length,s=SETS[cur];
+document.getElementById('rtitle').textContent=often>=2?s.name+' seems to affect moments that matter to you.':'Thanks. It sounds like this comes up now and then.';
+document.getElementById('rtext').textContent=(cur=='voice'?'For voice concerns we suggest an ENT check first. ':'')+'An online consultation helps you understand it and plan practice. Every person is different, so we start by listening.';
+const txt='[Online Programme · '+s.name+' self-check] Hi Vocalzz. My answers: '+s.qs.map((q,i)=>(i+1)+') '+ans[i]).join(', ')+'. My city: ';
+document.getElementById('rwa').href=WA+encodeURIComponent(txt);r.classList.add('show')}
+draw();
+
+/* ---------- mouth explorer ---------- */
+const S={rest:{tip:[66,142],m:[132,132],b:[132,152,196]},
+T:{label:"T / D",tip:[80,99],m:[128,128],b:[128,148,190],c:[80,99],air:1,ok:"Tongue tip <b>taps lightly</b> on the ridge just behind your top teeth, then lets go. Air keeps flowing.",bad:"Tongue <b>presses hard</b> on the ridge. Air gets stuck and the word won't start: a block."},
+P:{label:"त / द",tip:[63,110],m:[126,126],b:[126,146,188],c:[62,110],air:1,ok:"Hindi त and द: tip <b>touches lightly</b> on the back of your top teeth.",bad:"Tip <b>pushes hard</b> against the teeth. Jaw and throat tighten."},
+R:{label:"ट / ड",tip:[100,90],m:[124,124],b:[124,144,186],c:[100,89],air:1,ok:"Hindi ट and ड: tip lifts <b>a little further back</b> on the roof, with a soft touch.",bad:"Tip <b>jams</b> into the roof. Sound gets stuck."},
+K:{label:"K / G",tip:[66,140],m:[130,112],b:[88,104,170],c:[205,90],air:1,ok:"The <b>back</b> of the tongue touches the soft roof gently, then releases.",bad:"Back of the tongue <b>locks</b> against the roof. Often felt as a stuck throat."},
+S:{label:"S",tip:[74,110],m:[120,120],b:[120,140,184],c:[79,103],air:2,ok:"Tip <b>close to</b> the ridge but not touching. A thin line of air flows over it.",bad:"Tongue <b>squeezes</b> the ridge, so no air can flow and the S gets stuck."}};
+function tp(p,hard){const[tx,ty]=p.tip;let m=p.m.slice(),b=p.b.slice();if(hard){m=m.map(v=>v-16);b=b.map((v,i)=>i<2?v-10:v)}
+return[64,214,64,184,tx-8,ty+18,tx,ty,tx+14,ty-6,110,m[0],160,m[1],205,b[0],232,b[1],236,b[2]]}
+function pathOf(a){return`M${a[0]},${a[1]} C${a[2]},${a[3]} ${a[4]},${a[5]} ${a[6]},${a[7]} C${a[8]},${a[9]} ${a[10]},${a[11]} ${a[12]},${a[13]} C${a[14]},${a[15]} ${a[16]},${a[17]} ${a[18]},${a[19]} L236,240 L64,240 Z`}
+const svg=document.getElementById('mouth');
+svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7fd3ff"/></marker>
+<filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path d="M52,20 L250,20 L250,124 L226,124 C228,106 222,92 205,86 C165,76 105,84 82,97 C76,93 70,94 62,99 L52,99 Z" fill="#1d4d80" opacity=".85"/>
+<path d="M62,99 C70,94 76,93 82,97 C105,84 165,76 205,86 C222,92 228,108 224,124" fill="none" stroke="#7fd3ff" stroke-width="3" filter="url(#gl)"/>
+<rect x="252" y="20" width="48" height="220" fill="#1d4d80" opacity=".85"/>
+<path d="M20,150 Q30,205 64,240 L64,156 L52,156 Z" fill="#1d4d80" opacity=".85"/>
+<path id="tg" fill="#f08e9b" stroke="#ffd0d6" stroke-width="2" filter="url(#gl)"/>
+<path d="M52,95 L62,95 L62,121 Q57,128 52,121 Z" fill="#fff"/><path d="M52,134 Q57,127 62,134 L62,157 L52,157 Z" fill="#fff"/>
+<path d="M14,97 Q28,86 52,91 L53,114 Q34,118 18,110 Z" fill="#e59a9a"/><path d="M18,139 Q34,132 53,135 L53,154 Q30,163 16,152 Z" fill="#e59a9a"/>
+<circle id="ct" r="11" fill="none" stroke-width="3"/>
+<path id="air" fill="none" stroke="#7fd3ff" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar)"><animate attributeName="stroke-dashoffset" from="26" to="0" dur=".7s" repeatCount="indefinite"/></path>
+<g id="x" stroke="#ff6b6f" stroke-width="4" stroke-linecap="round" opacity="0"><path d="M150,165 l16,16 M166,165 l-16,16"/></g>
+<text x="150" y="232" text-anchor="middle" fill="#9fc6ee" font-size="10" font-family="Inter,sans-serif">side view · facing left</text>`;
+let curS="T",mode="ok",now=tp(S.rest,false);
+function go(){const p=S[curS],hard=mode=="bad",to=tp(p,hard),from=now.slice(),t0=performance.now();
+(function f(t){const k=Math.min(1,(t-t0)/600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;now=from.map((v,i)=>v+(to[i]-v)*e);
+document.getElementById('tg').setAttribute('d',pathOf(now));if(k<1)requestAnimationFrame(f)})(t0);
+const ct=document.getElementById('ct');ct.setAttribute('cx',p.c[0]);ct.setAttribute('cy',p.c[1]);ct.setAttribute('stroke',hard?'#ff6b6f':'#4ee39b');
+const air=document.getElementById('air');air.setAttribute('d',hard?'':(p.air==2?'M244,228 L244,160 C244,118 205,106 150,106 C108,106 88,104 79,104 C67,108 60,124 10,126':'M244,228 L244,165 C244,126 205,116 150,116 C112,116 96,114 86,115 C74,118 62,124 10,124'));
+document.getElementById('x').setAttribute('opacity',hard?1:0);
+document.getElementById('howto').innerHTML=hard?p.bad:p.ok}
+const sd=document.getElementById('sounds');["T","P","R","K","S"].forEach(k=>{const b=document.createElement('button');b.className='snd'+(k==curS?' on':'');b.textContent=S[k].label;
+b.onclick=()=>{curS=k;[...sd.children].forEach(n=>n.classList.remove('on'));b.classList.add('on');go()};sd.appendChild(b)});
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(n=>n.className='');b.className='on '+mode;go()});
+setTimeout(go,300);
+
+/* ---------- warm-up timer ---------- */
+const TIPS=["Tip: start with your name, slowly and softly. There is no rush.","Pause after each sentence. Pauses sound confident.","Use a light touch on the first sound of each sentence.","Talk about one thing you're proud of.","Finish strong: “That's a little about me.” Then smile."];
+let timer=null;document.getElementById('go').onclick=function(){if(timer){clearInterval(timer);timer=null;this.textContent='▶ Start';return}
+let s=60;this.textContent='■ Stop';const arc=document.getElementById('arc'),tip=document.getElementById('tip'),sec=document.getElementById('sec');
+timer=setInterval(()=>{s--;sec.textContent=s;arc.style.strokeDashoffset=528*(1-s/60);const i=Math.min(4,Math.floor((60-s)/12));if(tip.dataset.i!=i){tip.style.opacity=0;setTimeout(()=>{tip.textContent=TIPS[i];tip.style.opacity=1},250);tip.dataset.i=i}
+if(s<=0){clearInterval(timer);timer=null;document.getElementById('go').textContent='↺ Again';tip.textContent='Well done. In the programme we practise this with your therapist, step by step.';sec.textContent=60;arc.style.strokeDashoffset=0}},1000)};
+
+/* ---------- timeline reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.step').forEach((s,i)=>{s.style.transitionDelay=(i*.12)+'s';io.observe(s)});
+</script></body></html>
