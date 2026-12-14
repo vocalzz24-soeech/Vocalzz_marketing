@@ -90,6 +90,17 @@ footer b{color:var(--ink)}footer a{color:var(--cyan)}
 .sticky a{flex:1}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 .cursor-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(92,200,255,.12),transparent 65%);transform:translate(-50%,-50%);z-index:0;left:-400px;top:-400px}
+.smp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.smp img{width:220px;height:auto;border-radius:10px;display:block;box-shadow:0 20px 50px -10px rgba(0,0,0,.7),0 0 0 1px var(--line);transform:rotate(-3deg);transition:transform .4s}
+.smp img:hover{transform:rotate(0) scale(1.03)}.smp-l{color:var(--mut);margin:-8px 0 14px}
+@media(max-width:600px){.smp{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.smp img{width:180px}}
+.plist{display:grid;gap:10px}
+.pr{--c:#22c55e;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;border-radius:18px;padding:14px 18px 14px 0;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,#071a33),#071a33 70%);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.pr.g{--c:#22c55e;box-shadow:0 0 30px -6px rgba(34,197,94,.55)}.pr.a{--c:#f59e0b}.pr.r{--c:#ef4444}
+.pr i{align-self:stretch;background:var(--c);border-radius:0 6px 6px 0}
+.pr b{display:block;font-size:18px}.pr small{color:#c7dcf2;font-size:14px}
+.pr .amt{font-size:clamp(26px,4vw,36px);font-weight:800;color:var(--c);text-align:right;line-height:1.1}
+.pr .amt>span{display:block;font-size:13px;color:#e8f3ff;background:color-mix(in srgb,var(--c) 35%,transparent);border-radius:20px;padding:2px 10px;margin-top:4px;font-weight:700}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{height:300px}.steps{grid-template-columns:minmax(0,1fr)}.ticks{grid-template-columns:minmax(0,1fr)}.sticky{display:flex}.bar .wrap{gap:8px}.seg a,.seg button{padding:7px 9px;font-size:13px}.topics{order:3;width:100%}.topics a{flex:1;justify-content:center}.cursor-glow{display:none}}
 @media(max-width:420px){.tile{transform:scale(.88)}}
 """
@@ -109,6 +120,7 @@ function applyLang(){document.documentElement.lang=lang==="hi"?"hi":"en";
  const msg=encodeURIComponent("["+P.waTag+"] "+T("wa_msg"));document.querySelectorAll(".wa-link").forEach(a=>a.href=WA+msg);
  const u=new URL(location.href);if(lang==="en")u.searchParams.delete("lang");else u.searchParams.set("lang",lang);history.replaceState(null,"",u);
  try{localStorage.setItem("vz-lang",lang)}catch(e){}
+ const sp="../samples/"+P.code+"-"+lang;document.getElementById("smpBtn").href=sp+".pdf";document.getElementById("smpImgA").href=sp+".pdf";document.getElementById("smpImg").src=sp+".jpg";
  typeIdx=0;typed=0;checkResult()}
 document.getElementById("langs").onclick=e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;applyLang()};
 
@@ -194,7 +206,7 @@ def page(topic):
     labtabs = "".join(f'<button class="chip" data-t="{t}" data-k="tool_{t}_t">{e(en[f"tool_{t}_t"])}</button>' for t in T["tools"])
     weeks = "".join(f'<button class="wk"><div class="f"><span data-k="wk">{e(en["wk"])}</span>&nbsp;{i + 1}</div><div class="b" data-k="w{i}">{e(en[f"w{i}"])}</div></button>' for i in range(12))
     faq = "".join(f'<details><summary data-k="fq{i}">{e(en[f"fq{i}"])}</summary><p data-k="fa{i}">{e(en[f"fa{i}"])}</p></details>' for i in range(4))
-    data = {"topic": topic, "tools": T["tools"], "waTag": WA_TAG[topic], "L": L}
+    data = {"topic": topic, "code": TOPICS[topic]["code"], "tools": T["tools"], "waTag": WA_TAG[topic], "L": L}
     wa = "https://wa.me/919910671188?text=" + __import__("urllib.parse").parse.quote(f"[{WA_TAG[topic]}] " + en["wa_msg"])
     robots = '<meta name="robots" content="noindex, nofollow">' if PREVIEW else ""
     return f"""<!DOCTYPE html>
@@ -253,6 +265,13 @@ def page(topic):
  </div>
 </div></section>
 
+<section class="sec" id="sample"><div class="wrap rv"><div class="card smp">
+ <a id="smpImgA" href="#" target="_blank" rel="noopener"><img id="smpImg" src="../samples/{TOPICS[topic]['code']}-en.jpg" alt="" width="300" height="424" loading="lazy"></a>
+ <div><h2 data-k="smp_h">{e(en['smp_h'])}</h2><p class="lead" data-k="smp_p">{e(en['smp_p'])}</p>
+ <p class="smp-l">📄 2 pages · <b data-k="smp_l">{e(en['smp_l'])}</b></p>
+ <a class="btn pri" id="smpBtn" href="../samples/{TOPICS[topic]['code']}-en.pdf" target="_blank" rel="noopener">⬇ <span data-k="smp_btn">{e(en['smp_btn'])}</span></a></div>
+</div></div></section>
+
 <section class="sec"><div class="wrap rv">
  <h2 data-k="path_h">{e(en['path_h'])}</h2><p class="lead" data-k="path_p">{e(en['path_p'])}</p>
  <div class="weeks" id="weeks">{weeks}</div>
@@ -260,10 +279,10 @@ def page(topic):
 
 <section class="sec" id="fees"><div class="wrap rv">
  <h2 data-k="fee_h">{e(en['fee_h'])}</h2>
- <div class="prices">
-  <div><small data-k="f1a">{e(en['f1a'])}</small><b>₹15,000</b><small data-k="f1c">{e(en['f1c'])}</small></div>
-  <div class="hot"><small data-k="f2a">{e(en['f2a'])}</small><b>₹11,500 <span class="strike">₹15,000</span></b><small data-k="f2c">{e(en['f2c'])}</small></div>
-  <div><small data-k="f3a">{e(en['f3a'])}</small><b>₹12,500</b><small data-k="f3c">{e(en['f3c'])}</small></div>
+ <div class="plist">
+  <div class="pr g"><i></i><div><b data-k="f1a">{e(en['f1a'])}</b><small data-k="f1c">{e(en['f1c'])}</small></div><div class="amt">₹11,500<span><span data-k="save">{e(en['save'])}</span> ₹3,500</span></div></div>
+  <div class="pr a"><i></i><div><b data-k="f2a">{e(en['f2a'])}</b><small data-k="f2c">{e(en['f2c'])}</small></div><div class="amt">₹12,500<span><span data-k="save">{e(en['save'])}</span> ₹2,500</span></div></div>
+  <div class="pr r"><i></i><div><b data-k="f3a">{e(en['f3a'])}</b><small data-k="f3c">{e(en['f3c'])}</small></div><div class="amt">₹15,000</div></div>
  </div><p class="lead" style="margin-top:12px" data-k="fee_note">{e(en['fee_note'])}</p>
 </div></section>
 
@@ -297,6 +316,12 @@ def main():
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
     (OUT / "assets/app.css").write_text(lab_css + PAGE_CSS)
     (OUT / "assets/app.js").write_text("{\n" + ENGINE.replace("%%HELPERS%%", helpers).replace("%%TOOLS%%", tools) + "\n}\n")
+    import shutil, subprocess
+    smp = ROOT / "marketing/online-programme/handbook/web-samples"
+    (OUT / "samples").mkdir(exist_ok=True)
+    for pdf in sorted(smp.glob("*.pdf")):
+        shutil.copy(pdf, OUT / "samples" / pdf.name)
+        subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-scale-to", "440", "-jpeg", "-jpegopt", "quality=82", "-singlefile", str(pdf), str(OUT / "samples" / pdf.stem)], check=True, stderr=subprocess.DEVNULL)
     for t in TOPIC_KEYS:
         d = OUT / TOPICS[t]["dir"]
         d.mkdir(exist_ok=True)
