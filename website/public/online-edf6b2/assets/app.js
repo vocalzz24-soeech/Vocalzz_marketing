@@ -227,6 +227,7 @@ D.xray=el=>{
 /* ---------- language ---------- */
 function applyLang(){document.documentElement.lang=lang==="hi"?"hi":"en";
  document.querySelectorAll("[data-k]").forEach(e=>{const v=T(e.dataset.k);if(v!=null)e.textContent=v});
+ document.querySelectorAll("[data-kp]").forEach(i=>i.placeholder=T(i.dataset.kp));
  document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
  document.querySelectorAll(".topics a").forEach(a=>{a.href=a.dataset.href+(lang==="en"?"":"?lang="+lang)});
  const msg=encodeURIComponent("["+P.waTag+"] "+T("wa_msg"));document.querySelectorAll(".wa-link").forEach(a=>a.href=WA+msg);
@@ -273,6 +274,26 @@ function tool(id){stop.forEach(fn=>fn());stop=[];micOff();cur=id;lt.querySelecto
  stage.innerHTML="";D[id](stage);}
 lt.onclick=e=>{const b=e.target.closest(".chip");if(b)tool(b.dataset.t)};
 let labOn=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!labOn){labOn=true;tool(P.tools[0])}},{rootMargin:"200px"}).observe(document.getElementById("stage"));
+
+/* ---------- free sample: ask for a number first ---------- */
+try{const q=new URLSearchParams(location.search),gc=q.get("gclid")||q.get("gbraid")||q.get("wbraid");if(gc)sessionStorage.setItem("vz_gclid",gc);if(gc||q.get("gad_source"))sessionStorage.setItem("vz_ad","1")}catch(e){}
+const ss=k=>{try{return sessionStorage.getItem(k)||""}catch(e){return ""}};
+const modal=document.getElementById("smpModal"),ph=document.getElementById("smpPhone"),er=document.getElementById("smpErr");
+function badNumber(n){if(/^(\d)\1{9}$/.test(n))return true;let up=true,dn=true;for(let i=1;i<10;i++){const a=+n[i-1],b=+n[i];if(b!==(a+1)%10)up=false;if(b!==(a+9)%10)dn=false}return up||dn}
+function openSmp(ev){ev.preventDefault();er.textContent="";try{ph.value=localStorage.getItem("vz-phone")||""}catch(e){}modal.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>ph.focus(),50)}
+function closeSmp(){modal.hidden=true;document.body.style.overflow=""}
+document.getElementById("smpBtn").onclick=openSmp;document.getElementById("smpImgA").onclick=openSmp;
+document.getElementById("smpX").onclick=closeSmp;modal.onclick=e=>{if(e.target===modal)closeSmp()};addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeSmp()});
+document.querySelectorAll("[data-kp]").forEach(i=>i.placeholder=T(i.dataset.kp));
+document.getElementById("smpForm").onsubmit=e=>{e.preventDefault();let n=ph.value.replace(/\D/g,"");
+ if(n.length===12&&n.startsWith("91"))n=n.slice(2);else if(n.length===11&&n.startsWith("0"))n=n.slice(1);
+ if(n.length!==10){er.textContent=T("m_len");return}
+ if(!/^[6-9]/.test(n)||badNumber(n)){er.textContent=T("m_err");return}
+ try{localStorage.setItem("vz-phone",n)}catch(e){}
+ const file="../samples/"+P.code+"-"+lang+".pdf",a=document.createElement("a");a.href=file;a.download="Vocalzz-free-sample-"+P.code+"-"+lang+".pdf";document.body.appendChild(a);a.click();a.remove();
+ try{fetch("https://book.vocalzz.com/api/callback",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:n,topic:P.cbTopic,best_time:"asap",page:location.pathname+"free-sample-"+lang,gclid:ss("vz_gclid"),from_ad:ss("vz_ad"),website:document.getElementById("smpHp").value,consent:"yes"})}).catch(()=>{})}catch(e){}
+ if(window.dataLayer)dataLayer.push({event:"sample_download",topic:P.code,lang});
+ closeSmp()};
 
 /* ---------- journey ---------- */
 document.getElementById("weeks").onclick=e=>{const b=e.target.closest(".wk");if(b)b.classList.toggle("flip")};

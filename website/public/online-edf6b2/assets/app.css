@@ -202,6 +202,18 @@ footer b{color:var(--ink)}footer a{color:var(--cyan)}
 .smp img{width:220px;height:auto;border-radius:10px;display:block;box-shadow:0 20px 50px -10px rgba(0,0,0,.7),0 0 0 1px var(--line);transform:rotate(-3deg);transition:transform .4s}
 .smp img:hover{transform:rotate(0) scale(1.03)}.smp-l{color:var(--mut);margin:-8px 0 14px}
 @media(max-width:600px){.smp{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.smp img{width:180px}}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(2,8,18,.75);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:min(420px,100%);background:linear-gradient(160deg,#0f3460,#061730);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 80px -20px #000;animation:zoomin .35s cubic-bezier(.2,.9,.3,1)}
+.mbox h3{margin:0 0 4px;font-size:22px}.mbox p{margin:0 0 12px;color:#c7dcf2}
+.mx{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.mphone{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#04101f}
+.mphone span{padding:13px 12px;color:var(--mut);font-weight:700;border-right:1px solid var(--line)}
+.mphone input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:18px;padding:12px;letter-spacing:.04em;outline:none}
+.mphone:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(92,200,255,.2)}
+.merr{color:#ff8a8f!important;font-weight:700;min-height:22px;margin:8px 0!important}
+.mbox .btn{width:100%}.mcon{font-size:12px;color:var(--mut)!important;margin:10px 0 0!important}
+.cb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .plist{display:grid;gap:10px}
 .pr{--c:#22c55e;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;border-radius:18px;padding:14px 18px 14px 0;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,#071a33),#071a33 70%);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
 .pr.g{--c:#22c55e;box-shadow:0 0 30px -6px rgba(34,197,94,.55)}.pr.a{--c:#f59e0b}.pr.r{--c:#ef4444}
