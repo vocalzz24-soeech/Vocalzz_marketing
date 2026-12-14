@@ -103,7 +103,8 @@ footer b{color:var(--ink)}footer a{color:var(--cyan)}
 .mphone span{padding:13px 12px;color:var(--mut);font-weight:700;border-right:1px solid var(--line)}
 .mphone input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:18px;padding:12px;letter-spacing:.04em;outline:none}
 .mphone:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(92,200,255,.2)}
-.merr{color:#ff8a8f!important;font-weight:700;min-height:22px;margin:8px 0!important}
+.merr{color:#ff8a8f!important;font-weight:700;min-height:22px;margin:4px 0 8px!important}
+.mcount{font-size:13px;color:var(--warn)!important;font-weight:700;margin:6px 0 0!important;min-height:18px}.mcount.ok{color:var(--ok)!important}
 .mbox .btn{width:100%}.mcon{font-size:12px;color:var(--mut)!important;margin:10px 0 0!important}
 .cb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .plist{display:grid;gap:10px}
@@ -180,14 +181,17 @@ try{const q=new URLSearchParams(location.search),gc=q.get("gclid")||q.get("gbrai
 const ss=k=>{try{return sessionStorage.getItem(k)||""}catch(e){return ""}};
 const modal=document.getElementById("smpModal"),ph=document.getElementById("smpPhone"),er=document.getElementById("smpErr");
 function badNumber(n){if(/^(\d)\1{9}$/.test(n))return true;let up=true,dn=true;for(let i=1;i<10;i++){const a=+n[i-1],b=+n[i];if(b!==(a+1)%10)up=false;if(b!==(a+9)%10)dn=false}return up||dn}
-function openSmp(ev){ev.preventDefault();er.textContent="";try{ph.value=localStorage.getItem("vz-phone")||""}catch(e){}modal.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>ph.focus(),50)}
+function openSmp(ev){ev.preventDefault();er.textContent="";try{ph.value=localStorage.getItem("vz-phone")||""}catch(e){}ph.value=clean(ph.value);count();modal.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>ph.focus(),50)}
 function closeSmp(){modal.hidden=true;document.body.style.overflow=""}
 document.getElementById("smpBtn").onclick=openSmp;document.getElementById("smpImgA").onclick=openSmp;
 document.getElementById("smpX").onclick=closeSmp;modal.onclick=e=>{if(e.target===modal)closeSmp()};addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeSmp()});
 document.querySelectorAll("[data-kp]").forEach(i=>i.placeholder=T(i.dataset.kp));
-document.getElementById("smpForm").onsubmit=e=>{e.preventDefault();let n=ph.value.replace(/\D/g,"");
- if(n.length===12&&n.startsWith("91"))n=n.slice(2);else if(n.length===11&&n.startsWith("0"))n=n.slice(1);
- if(n.length!==10){er.textContent=T("m_len");return}
+/* digits only, at most 10: letters, spaces and symbols are removed as you type; a pasted or autofilled +91 / 0 is dropped */
+function clean(v){let d=v.replace(/\D/g,"");if(d.length>10){if(d.length===12&&d.startsWith("91"))d=d.slice(2);else if(d.length===11&&d.startsWith("0"))d=d.slice(1);else d=d.slice(0,10)}return d.replace(/^0+/,"")}
+function count(){const n=ph.value.length,c=document.getElementById("smpCount");c.textContent=n===0?"":n===9?T("m_left1"):n<10?T("m_left").replace("{n}",10-n):T("m_full");c.classList.toggle("ok",n===10)}
+ph.addEventListener("input",()=>{const d=clean(ph.value);if(d!==ph.value)ph.value=d;er.textContent="";count()});
+document.getElementById("smpForm").onsubmit=e=>{e.preventDefault();const n=clean(ph.value);ph.value=n;count();
+ if(n.length!==10){er.textContent=T("m_len");ph.focus();return}
  if(!/^[6-9]/.test(n)||badNumber(n)){er.textContent=T("m_err");return}
  try{localStorage.setItem("vz-phone",n)}catch(e){}
  const file="../samples/"+P.code+"-"+lang+".pdf",a=document.createElement("a");a.href=file;a.download="Vocalzz-free-sample-"+P.code+"-"+lang+".pdf";document.body.appendChild(a);a.click();a.remove();
@@ -341,8 +345,8 @@ def page(topic):
 <div class="modal" id="smpModal" role="dialog" aria-modal="true" aria-labelledby="mh" hidden><form class="mbox" id="smpForm" novalidate>
  <button type="button" class="mx" id="smpX" aria-label="Close">✕</button>
  <h3 id="mh" data-k="m_h">{e(en['m_h'])}</h3><p data-k="m_p">{e(en['m_p'])}</p>
- <div class="mphone"><span>+91</span><input id="smpPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="18" data-kp="m_ph" placeholder="{e(en['m_ph'])}" required></div>
- <p class="merr" id="smpErr" role="alert"></p>
+ <div class="mphone"><span>+91</span><input id="smpPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" data-kp="m_ph" placeholder="{e(en['m_ph'])}" required></div>
+ <p class="mcount" id="smpCount" aria-live="polite"></p><p class="merr" id="smpErr" role="alert"></p>
  <input class="cb-hp" name="website" id="smpHp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <button class="btn pri" type="submit">⬇ <span data-k="m_btn">{e(en['m_btn'])}</span></button>
  <p class="mcon" data-k="m_consent">{e(en['m_consent'])}</p>

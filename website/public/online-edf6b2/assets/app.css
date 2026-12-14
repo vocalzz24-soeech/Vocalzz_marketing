@@ -211,7 +211,8 @@ footer b{color:var(--ink)}footer a{color:var(--cyan)}
 .mphone span{padding:13px 12px;color:var(--mut);font-weight:700;border-right:1px solid var(--line)}
 .mphone input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:18px;padding:12px;letter-spacing:.04em;outline:none}
 .mphone:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(92,200,255,.2)}
-.merr{color:#ff8a8f!important;font-weight:700;min-height:22px;margin:8px 0!important}
+.merr{color:#ff8a8f!important;font-weight:700;min-height:22px;margin:4px 0 8px!important}
+.mcount{font-size:13px;color:var(--warn)!important;font-weight:700;margin:6px 0 0!important;min-height:18px}.mcount.ok{color:var(--ok)!important}
 .mbox .btn{width:100%}.mcon{font-size:12px;color:var(--mut)!important;margin:10px 0 0!important}
 .cb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .plist{display:grid;gap:10px}
