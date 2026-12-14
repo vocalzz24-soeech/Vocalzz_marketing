@@ -94,6 +94,18 @@ footer b{color:var(--ink)}footer a{color:var(--cyan)}
 .smp img{width:220px;height:auto;border-radius:10px;display:block;box-shadow:0 20px 50px -10px rgba(0,0,0,.7),0 0 0 1px var(--line);transform:rotate(-3deg);transition:transform .4s}
 .smp img:hover{transform:rotate(0) scale(1.03)}.smp-l{color:var(--mut);margin:-8px 0 14px}
 @media(max-width:600px){.smp{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.smp img{width:180px}}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(2,8,18,.75);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:min(420px,100%);background:linear-gradient(160deg,#0f3460,#061730);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 80px -20px #000;animation:zoomin .35s cubic-bezier(.2,.9,.3,1)}
+.mbox h3{margin:0 0 4px;font-size:22px}.mbox p{margin:0 0 12px;color:#c7dcf2}
+.mx{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.mphone{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#04101f}
+.mphone span{padding:13px 12px;color:var(--mut);font-weight:700;border-right:1px solid var(--line)}
+.mphone input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:18px;padding:12px;letter-spacing:.04em;outline:none}
+.mphone:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(92,200,255,.2)}
+.merr{color:#ff8a8f!important;font-weight:700;min-height:22px;margin:8px 0!important}
+.mbox .btn{width:100%}.mcon{font-size:12px;color:var(--mut)!important;margin:10px 0 0!important}
+.cb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .plist{display:grid;gap:10px}
 .pr{--c:#22c55e;display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:14px;align-items:center;border-radius:18px;padding:14px 18px 14px 0;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,#071a33),#071a33 70%);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
 .pr.g{--c:#22c55e;box-shadow:0 0 30px -6px rgba(34,197,94,.55)}.pr.a{--c:#f59e0b}.pr.r{--c:#ef4444}
@@ -115,6 +127,7 @@ const T=k=>(P.L[lang]&&P.L[lang][k]!=null)?P.L[lang][k]:P.L.en[k];
 /* ---------- language ---------- */
 function applyLang(){document.documentElement.lang=lang==="hi"?"hi":"en";
  document.querySelectorAll("[data-k]").forEach(e=>{const v=T(e.dataset.k);if(v!=null)e.textContent=v});
+ document.querySelectorAll("[data-kp]").forEach(i=>i.placeholder=T(i.dataset.kp));
  document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
  document.querySelectorAll(".topics a").forEach(a=>{a.href=a.dataset.href+(lang==="en"?"":"?lang="+lang)});
  const msg=encodeURIComponent("["+P.waTag+"] "+T("wa_msg"));document.querySelectorAll(".wa-link").forEach(a=>a.href=WA+msg);
@@ -162,6 +175,26 @@ function tool(id){stop.forEach(fn=>fn());stop=[];micOff();cur=id;lt.querySelecto
 lt.onclick=e=>{const b=e.target.closest(".chip");if(b)tool(b.dataset.t)};
 let labOn=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!labOn){labOn=true;tool(P.tools[0])}},{rootMargin:"200px"}).observe(document.getElementById("stage"));
 
+/* ---------- free sample: ask for a number first ---------- */
+try{const q=new URLSearchParams(location.search),gc=q.get("gclid")||q.get("gbraid")||q.get("wbraid");if(gc)sessionStorage.setItem("vz_gclid",gc);if(gc||q.get("gad_source"))sessionStorage.setItem("vz_ad","1")}catch(e){}
+const ss=k=>{try{return sessionStorage.getItem(k)||""}catch(e){return ""}};
+const modal=document.getElementById("smpModal"),ph=document.getElementById("smpPhone"),er=document.getElementById("smpErr");
+function badNumber(n){if(/^(\d)\1{9}$/.test(n))return true;let up=true,dn=true;for(let i=1;i<10;i++){const a=+n[i-1],b=+n[i];if(b!==(a+1)%10)up=false;if(b!==(a+9)%10)dn=false}return up||dn}
+function openSmp(ev){ev.preventDefault();er.textContent="";try{ph.value=localStorage.getItem("vz-phone")||""}catch(e){}modal.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>ph.focus(),50)}
+function closeSmp(){modal.hidden=true;document.body.style.overflow=""}
+document.getElementById("smpBtn").onclick=openSmp;document.getElementById("smpImgA").onclick=openSmp;
+document.getElementById("smpX").onclick=closeSmp;modal.onclick=e=>{if(e.target===modal)closeSmp()};addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeSmp()});
+document.querySelectorAll("[data-kp]").forEach(i=>i.placeholder=T(i.dataset.kp));
+document.getElementById("smpForm").onsubmit=e=>{e.preventDefault();let n=ph.value.replace(/\D/g,"");
+ if(n.length===12&&n.startsWith("91"))n=n.slice(2);else if(n.length===11&&n.startsWith("0"))n=n.slice(1);
+ if(n.length!==10){er.textContent=T("m_len");return}
+ if(!/^[6-9]/.test(n)||badNumber(n)){er.textContent=T("m_err");return}
+ try{localStorage.setItem("vz-phone",n)}catch(e){}
+ const file="../samples/"+P.code+"-"+lang+".pdf",a=document.createElement("a");a.href=file;a.download="Vocalzz-free-sample-"+P.code+"-"+lang+".pdf";document.body.appendChild(a);a.click();a.remove();
+ try{fetch("https://book.vocalzz.com/api/callback",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:n,topic:P.cbTopic,best_time:"asap",page:location.pathname+"free-sample-"+lang,gclid:ss("vz_gclid"),from_ad:ss("vz_ad"),website:document.getElementById("smpHp").value,consent:"yes"})}).catch(()=>{})}catch(e){}
+ if(window.dataLayer)dataLayer.push({event:"sample_download",topic:P.code,lang});
+ closeSmp()};
+
 /* ---------- journey ---------- */
 document.getElementById("weeks").onclick=e=>{const b=e.target.closest(".wk");if(b)b.classList.toggle("flip")};
 let wkOn=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!wkOn){wkOn=true;document.querySelectorAll(".wk").forEach((b,i)=>setTimeout(()=>{b.classList.add("flip");setTimeout(()=>b.classList.remove("flip"),900)},200+i*110))}},{threshold:.4}).observe(document.getElementById("weeks"));
@@ -206,7 +239,7 @@ def page(topic):
     labtabs = "".join(f'<button class="chip" data-t="{t}" data-k="tool_{t}_t">{e(en[f"tool_{t}_t"])}</button>' for t in T["tools"])
     weeks = "".join(f'<button class="wk"><div class="f"><span data-k="wk">{e(en["wk"])}</span>&nbsp;{i + 1}</div><div class="b" data-k="w{i}">{e(en[f"w{i}"])}</div></button>' for i in range(12))
     faq = "".join(f'<details><summary data-k="fq{i}">{e(en[f"fq{i}"])}</summary><p data-k="fa{i}">{e(en[f"fa{i}"])}</p></details>' for i in range(4))
-    data = {"topic": topic, "code": TOPICS[topic]["code"], "tools": T["tools"], "waTag": WA_TAG[topic], "L": L}
+    data = {"topic": topic, "code": TOPICS[topic]["code"], "cbTopic": {"stam": "stammering", "voice": "adult", "clear": "adult"}[topic], "tools": T["tools"], "waTag": WA_TAG[topic], "L": L}
     wa = "https://wa.me/919910671188?text=" + __import__("urllib.parse").parse.quote(f"[{WA_TAG[topic]}] " + en["wa_msg"])
     robots = '<meta name="robots" content="noindex, nofollow">' if PREVIEW else ""
     return f"""<!DOCTYPE html>
@@ -305,6 +338,15 @@ def page(topic):
 <footer><div class="wrap"><b>Vocalzz Speech &amp; Audio</b> · Better Communication, Better Life<br>
 <span data-k="foot">{e(en['foot'])}</span><br>
 <a href="tel:+919910671188">+91 99106 71188</a> · <a href="mailto:contactus@vocalzz.com">contactus@vocalzz.com</a></div></footer>
+<div class="modal" id="smpModal" role="dialog" aria-modal="true" aria-labelledby="mh" hidden><form class="mbox" id="smpForm" novalidate>
+ <button type="button" class="mx" id="smpX" aria-label="Close">✕</button>
+ <h3 id="mh" data-k="m_h">{e(en['m_h'])}</h3><p data-k="m_p">{e(en['m_p'])}</p>
+ <div class="mphone"><span>+91</span><input id="smpPhone" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="18" data-kp="m_ph" placeholder="{e(en['m_ph'])}" required></div>
+ <p class="merr" id="smpErr" role="alert"></p>
+ <input class="cb-hp" name="website" id="smpHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <button class="btn pri" type="submit">⬇ <span data-k="m_btn">{e(en['m_btn'])}</span></button>
+ <p class="mcon" data-k="m_consent">{e(en['m_consent'])}</p>
+</form></div>
 <div class="sticky"><a class="btn wa wa-link" href="{wa}" target="_blank" rel="noopener">💬 <span data-k="cta_wa">{e(en['cta_wa'])}</span></a><a class="btn" href="tel:+919910671188">📞 <span data-k="cta_call">{e(en['cta_call'])}</span></a></div>
 <script>window.PAGE={json.dumps(data, ensure_ascii=False)};</script>
 <script src="../assets/app.js" defer></script>
