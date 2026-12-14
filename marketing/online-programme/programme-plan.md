@@ -24,3 +24,9 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - English with Hindi practice words (default; owner to confirm).
 - Every topic: issue → what you want to say → what happens → what should happen → how to do it → how it feels → time/repeats → practice ladder → tracker.
 - Sample (8 pages) built 14 Dec: handbook/handbook-sample.pdf (build_handbook.py). Dr. Tanu must check all content before clients get it.
+
+### Handbook decisions (owner, 14 Dec) — FULL BOOK = OPEN ITEM, do NOT build until owner says
+- Full book for all 3 blocks (Stammering, Voice, Clear Sounds), in 3 language editions: English, Hindi (Devanagari), Hinglish. Client gets the edition they prefer.
+- "Spoon-feeding" style: very simple words, big clear pictures, one picture per step.
+- Blue & white theme; Vocalzz logo + watermark on every page (plus "Licensed to: ____" line to discourage sharing).
+- Sample 2 built 14 Dec: handbook/handbook-sample-2.pdf (build_sample2.py), topic "The S sound" in all 3 languages. Waiting for owner to finalise the sample.
