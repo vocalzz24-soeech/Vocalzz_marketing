@@ -37,3 +37,14 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - Owner loved the tongue explorer; asked for more advanced + moving blocks → Preview 2: website/drafts/online-programme-preview-2.html
   (3D floating tiles, animated bento blocks, voice box explorer, live pitch meter on-device, pacing coach, fear ladder → WhatsApp).
 - Separate pages per problem (stammering first). Not live; nothing published.
+
+## Point 5: campaign details discussed (14 Dec) — NOT final, decide later
+- Time windows: owner idea = night only 12–5 am (avoid bidding wars). Claude suggested testing two windows in one campaign
+  (evening 6 pm–12 am + weekend daytime vs night 12–5 am), compare hour report after 2 weeks; WhatsApp away message at night, reply first thing in the morning.
+- Budget: ₹100–300/day range from owner; Claude suggests ₹200 start.
+- Target: owner needs only 5–6 converted clients/month. Estimate: ₹200/day can do it only if page + follow-up convert well, else ~₹400–500/day.
+  Suggested cost-per-client ceiling ₹3,000 (Claude's suggestion, owner to set). Log in booking app which clients came from the online campaign.
+  Capacity check: 5–6 new/month builds to ~15–18 active clients by month 3 vs ~10/week capacity (3 Dec) → more therapist hours or lower target.
+- Locations: DECIDE LATER (owner). Suggested Group 1 Hindi-belt states + Group 2 Pune/Mumbai/Hyderabad; skip Bangalore (owner), Chennai, Kerala, Bengal, Odisha, NE.
+  Exam-hub/UPSC focus DROPPED (owner: aspirants usually can't pay). Focus = working professionals + job-seekers in private jobs. Possible later: part-payment option (owner decision).
+- Location option: "Presence" only.
