@@ -148,7 +148,7 @@ const F=[
 {id:"phone",n:"Phone-call simulator",src:"New",demo:1,where:"Stammering page",what:"A phone rings (HR calling). Pick up and practise each reply line, with a tip for each.",why:"Phone fear is very common; this feels real and personal.",mine:"Keep. Strong hook.",eff:"Low–medium",speed:"Light"},
 {id:"ladder",n:"Fear ladder",src:"Preview 2",where:"Stammering page",what:"Tap situations from easy to hard; coloured blocks drop and stack. Send your ladder on WhatsApp.",why:"Personal, and the enquiry arrives with their situations listed.",mine:"Keep.",eff:"Done",speed:"Light"},
 {id:"meters",n:"Voice meters",src:"Preview 2 + new",where:"Voice page",what:"Three modes: live pitch line, pitch target game (keep the dot in the zone), loudness bar.",why:"Lets voice clients see their voice. Feels like a real tool.",mine:"Keep the pitch line; add the game and loudness later.",eff:"Medium",speed:"Light",demo:1},
-{id:"xray",n:"Sound X-ray",src:"New",where:"Clear sounds page",what:"A live colour picture of sound. A clear S shows a bright band high up; a lisp looks weak and blurry; SH sits lower.",why:"Makes misarticulation visible. Nobody else in India shows this (to my knowledge).",mine:"Keep, but test on cheap phones first.",eff:"Medium–high",speed:"Medium",demo:1},
+{id:"xray",n:"Sound X-ray",src:"New",where:"Clear sounds page",what:"A live colour picture of sound. A clear S shows a bright band high up; a lisp looks weak and blurry; SH sits lower. Also compares Z vs J and F vs Ph.",why:"Makes misarticulation visible. Nobody else in India shows this (to my knowledge).",mine:"Keep, but test on cheap phones first.",eff:"Medium–high",speed:"Medium",demo:1},
 {id:"journey",n:"12-week journey + fees",src:"New + Preview 1",where:"Bottom of every page",what:"12 week blocks flip to show what you learn; fee cards with the real offer end date.",why:"Makes ₹15,000 feel like a full programme, and prices are clear.",mine:"Keep. Must-have (fees).",eff:"Low",speed:"Light"},
 {id:"summary",n:"My decisions",src:"",where:"",what:"",why:"",mine:"",eff:"",speed:""}];
 
@@ -356,11 +356,18 @@ D.meters=el=>{el.innerHTML=`<div class="row" id="mm"><button class="chip on" dat
    x.fillStyle="rgba(255,255,255,.06)";x.fillRect(40,H/2-30,bw,60);x.fillStyle=g;x.fillRect(40,H/2-30,bw*lvl,60);x.fillStyle="#cfeaff";x.font="700 16px Inter,sans-serif";x.fillText("Too soft",40,H/2+60);x.fillText("Good",40+bw*.45,H/2+60);x.fillText("Loud",40+bw*.88,H/2+60);
    rd.textContent=lvl<.25?"Too soft":lvl<.8?"Good speaking level":"Loud"}})};
 
-D.xray=el=>{const M={live:["Live mic","Say “sssss”, then “shhhh”. A clear S makes a bright band high up (about 5–8 kHz); SH sits lower (about 2.5–4.5 kHz); a lisp looks weak and spread out."],s:["Reference: clear S","What a clear S usually looks like: a bright, sharp band high up."],th:["Reference: lisp","A lisp (S sounding like ‘th’): weak, blurry energy, no sharp band."],sh:["Reference: SH","SH: the band sits lower than S."]};
+D.xray=el=>{const M={live:["Live mic","Say “sssss”, then “shhhh”, or compare “zzz” with “j”, and “fff” with “ph”. A clear S makes a bright band high up (about 5–8 kHz); SH sits lower (about 2.5–4.5 kHz); a lisp looks weak and spread out."],s:["Reference: clear S","What a clear S usually looks like: a bright, sharp band high up."],th:["Reference: lisp","A lisp (S sounding like ‘th’): weak, blurry energy, no sharp band."],sh:["Reference: SH","SH: the band sits lower than S."],z:["Reference: Z","Z (as in ‘zero’): a hiss band like S, plus a strong buzzing bar at the very bottom: that is your voice switched on. Hold “zzzzz” and it keeps going."],j:["Reference: J","J (as in ‘jero’ for ‘zero’): a quick flash, then a short burst that sits lower, like SH. It cannot be held; it stops at once. Compare it with Z."],f:["Reference: F","F (as in ‘fan’): soft, faint hiss spread from top to bottom, with no sharp band. Top teeth lightly on the lower lip; hold “fffff” and it keeps going."],ph:["Reference: Ph","Ph (as in ‘phan’ for ‘fan’): silence while the lips close, then one sharp flash from top to bottom (the lips pop open), then a little breath. It cannot be held. Compare it with F."]};
  el.innerHTML=`<div class="row" id="xm">${Object.entries(M).map(([k,v],i)=>`<button class="chip${i?"":" on"}" data-k="${k}">${v[0]}</button>`).join("")}</div>
  <div class="row" style="margin-top:10px"><button class="btn pri" id="mic">🎙 Start microphone</button><span id="xs" style="color:var(--mut)"></span></div>
  <canvas id="xc" width="720" height="340" style="margin-top:10px;background:#000"></canvas><p class="explain" id="xt"></p>`;
- const c=el.querySelector("#xc"),x=c.getContext("2d"),W=720,H=340;let k="live";const band={s:[5,8,1],th:[2,9,.35],sh:[2.5,4.5,.9]};
+ const c=el.querySelector("#xc"),x=c.getContext("2d"),W=720,H=340;let k="live";const R=Math.random,
+ E={s:(f,t)=>t<1.7?(f>=5&&f<=8?.6+R()*.4:.08*R()):0,
+  th:(f,t)=>t<1.7?R()*.4*(f<9?1:.2):0,
+  sh:(f,t)=>t<1.7?(f>=2.5&&f<=4.5?.55+R()*.35:.07*R()):0,
+  z:(f,t)=>t<1.7?(f<.45?.75+R()*.25:(f>=4.5&&f<=8?.35+R()*.3:.05*R())):0,
+  j:(f,t)=>{const u=t%1.2;return u<.06?.55+R()*.3:(u<.4?(f<.45?.7+R()*.2:(f>=2.2&&f<=4.8?.5+R()*.35:.06*R())):0)},
+  f:(f,t)=>t<1.7?(f>=1&&f<=9.5?.18+R()*.22:.05*R()):0,
+  ph:(f,t)=>{const u=t%1.2;return u<.35?0:(u<.4?.75+R()*.25:(u<.6?(f<3?.2+R()*.2:.06*R()):0))}};
  const set=v=>{k=v;el.querySelectorAll("#xm .chip").forEach(b=>b.classList.toggle("on",b.dataset.k===v));el.querySelector("#xt").innerHTML="<b>"+M[v][0]+":</b> "+M[v][1]};set("live");
  el.querySelector("#xm").onclick=e=>{const b=e.target.closest(".chip");if(b)set(b.dataset.k)};
  el.querySelector("#mic").onclick=async function(){try{await mic();this.textContent="● Listening";this.disabled=true}catch(e){el.querySelector("#xs").textContent=micMsg(e)}};
@@ -368,7 +375,7 @@ D.xray=el=>{const M={live:["Live mic","Say “sssss”, then “shhhh”. A clea
   if(k==="live"){if(MIC){const m=MIC,ny=m.ac.sampleRate/2;m.an.getByteFrequencyData(m.fb);for(let py=0;py<H-20;py+=3){const f=10000*(1-py/(H-20)),bi=Math.min(m.fb.length-1,Math.round(f/ny*m.fb.length));
      const v=Math.min(1,Math.pow(m.fb[bi]/255,1.6)*1.4);x.fillStyle=`hsl(${210-v*170},90%,${6+v*58}%)`;x.fillRect(W-4,py,4,3)}}
    else{x.fillStyle="#000";x.fillRect(W-4,0,4,H)}}
-  else{const sounding=(now/1000)%2.4<1.7,[lo,hi,str]=band[k];for(let py=0;py<H-20;py+=3){const f=10*(1-py/(H-20));let e=Math.random()*.08;if(sounding){if(f>=lo&&f<=hi)e+=str*(.6+Math.random()*.4);else e+=str*.08*Math.random();if(k==="th")e=Math.random()*.4*(f<9?1:.2)}
+  else{const t=(now/1000)%2.4;for(let py=0;py<H-20;py+=3){const f=10*(1-py/(H-20));const e=R()*.08+E[k](f,t);
    const v=Math.min(1,e);x.fillStyle=`hsl(${210-v*170},90%,${8+v*55}%)`;x.fillRect(W-4,py,4,3)}}
   x.fillStyle="#000";x.fillRect(0,H-20,W,20);x.fillRect(0,0,52,H);x.fillStyle="#9fc6ee";x.font="12px Inter,sans-serif";[2,4,6,8].forEach(f=>x.fillText(f+" kHz",4,(H-20)*(1-f/10)+4));
   if(k==="live"&&!MIC){x.fillStyle="#9fc6ee";x.font="600 18px Inter,sans-serif";x.textAlign="center";x.fillText("Tap “Start microphone”, then say “sssss”",W/2+26,H/2);x.textAlign="left"}})};
