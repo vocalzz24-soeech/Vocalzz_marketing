@@ -54,3 +54,10 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
   15 feature tabs + "My decisions". Owner marks Keep/Change/Remove, colour, notes → saved in the artifact's db (collection "reviews"; Claude reads with db_list).
 - Source: marketing/online-programme/feature-lab/index.html
 - Owner goal: online pages = separate mini-site; NO links to the old static website (logo → Lab hub); keep own privacy/terms/contact pages in the new style.
+
+## Online pages preview (14 Dec) — LIVE on a hidden address
+- vocalzz.com/online-edf6b2/stammering/ · /voice/ · /clear-speech/ (noindex, not linked anywhere, no links to the old site)
+- Topic switch + language switch (EN / हिंदी / Hinglish); ad links can set the language with ?lang=hi or ?lang=hl
+- Build: `python3 website/drafts/build_online_pages.py` (text in website/drafts/online_pages_content.py; tools come from the feature lab)
+- Owner rule: when the owner says "commit", rebuild with base "online" (`python3 website/drafts/build_online_pages.py online`), giving vocalzz.com/online/stammering/ etc., then merge to the live branch.
+- Before real ads: add conversion tracking, own Privacy/Terms page in the new style, translate the text inside the tools.
