@@ -48,3 +48,9 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - Locations: DECIDE LATER (owner). Suggested Group 1 Hindi-belt states + Group 2 Pune/Mumbai/Hyderabad; skip Bangalore (owner), Chennai, Kerala, Bengal, Odisha, NE.
   Exam-hub/UPSC focus DROPPED (owner: aspirants usually can't pay). Focus = working professionals + job-seekers in private jobs. Possible later: part-payment option (owner decision).
 - Location option: "Presence" only.
+
+## Feature lab (14 Dec)
+- Live private page (claude.ai artifact) "Online pages feature lab": https://claude.ai/artifact/1b8Gd2yXov3NdXhF3B169V
+  15 feature tabs + "My decisions". Owner marks Keep/Change/Remove, colour, notes → saved in the artifact's db (collection "reviews"; Claude reads with db_list).
+- Source: marketing/online-programme/feature-lab/index.html
+- Owner goal: online pages = separate mini-site; NO links to the old static website (logo → Lab hub); keep own privacy/terms/contact pages in the new style.
