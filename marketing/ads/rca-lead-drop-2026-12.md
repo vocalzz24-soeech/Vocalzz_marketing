@@ -108,3 +108,10 @@ Estimated share of the lead drop (ESTIMATE, not measured): core searches in lowe
 
 ## 12 Dec: website contact rate (owner question)
 Website clicks 89 (Nov) -> 141 (Dec). Google WhatsApp/call taps ~11 each period (12% -> 8%); real enquiries Dec ~3-4% of website clicks. Benchmarks: Unbounce healthcare median 5.1%, all-industry 6.6%, UK healthcare paid search ~7.6%; WhatsApp tap->sent ~60% (Sudonum). Dec website visitors: ~17% research ("child not talking" etc., 24 clicks, 0 leads), ~25% Greater Noida comparison (35 clicks, ~1 lead). Plan parked in OPEN-ITEMS.
+
+## 14 Dec: keyword insight, 8–14 Dec (cache; "actions" = Google all-conversions incl. map actions)
+- Spend ₹3,994 / 151 clicks / CPC ₹26.5 (1–7 Dec: ₹2,876 / 139 / ₹20.7; 12–14 Dec after ₹40 cap: ₹1,404 / 44 / ₹31.9).
+- Greater Noida 4 keywords = ₹1,486 (37%), 57 clicks, ~13 actions, 0 real-lead taps in test so far.
+- Zero-action keywords ₹1,149 (29%): speech therapist noida ₹434/13, late-talker research (child not talking, 2 yr old not talking, speech delay treatment) ₹428/15, speech therapy noida ₹151/5, speech therapist near me ₹136/5.
+- Best value: speech therapy near me ₹341/11/14.5 actions; OT near me ₹123/6/7; speech therapy for child ₹158/5/4.5.
+- Impression share 36–43% (1–7 Dec) → 45–57% (8–13 Dec); abs-top 10–12% → 13–31%.
