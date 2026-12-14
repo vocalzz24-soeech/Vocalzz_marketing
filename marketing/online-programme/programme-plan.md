@@ -1,0 +1,26 @@
+# Online programme: running plan (session "Vocals Online Therapy", started 14 Dec 2026)
+
+Scope rule for this discussion: online therapy only; anything else is flagged first.
+
+## Campaign start (owner chose Option A, 14 Dec)
+- ₹200/day, all India, stammering only at first, ads evenings (~6–11 pm) + weekends, strongest keywords only.
+- Later (Option B, only after A brings real enquiries): ₹300–400/day, add voice + misarticulation.
+- Existing paused setup: campaign "Search - Online Stammering Adults (India)" 24598744798; page /online-stammering-therapy/ (not live, prices outdated).
+- Target people: 15–30, interview / job confidence (Google age targeting starts at 18; check health-ad limits).
+
+## Point 1: pricing ✅
+- 15 sessions × 30 min, to be used within 3 months.
+- Regular ₹15,000 · paid upfront ₹12,500 · Christmas/New Year offer ₹11,500 (upfront), 20 Dec 2026 – 5 Jan 2027, for anyone who pays by 5 Jan (Claude's suggestion, owner may change).
+- Replaces 3 Dec prices (₹13,500 / ₹12,000).
+
+## Point 2: programme contents ✅
+- 15 one-to-one online sessions.
+- Practice handbook: PDF only (no paperback), shared week by week.
+- After the 15 sessions: 3–4 follow-up calls, doubt-solving only (nothing new), 20–25 min, max once a month, for 6 months. Ad wording: "up to 4 follow-up calls in 6 months".
+
+## Point 3: handbook (in progress)
+- One master PDF, three blocks: A Stammering, B Voice, C Clear Sounds (misarticulation); pages can be pulled out per block.
+- Diagrams only (tongue/mouth side views, breathing, voice box): no photos, no faces.
+- English with Hindi practice words (default; owner to confirm).
+- Every topic: issue → what you want to say → what happens → what should happen → how to do it → how it feels → time/repeats → practice ladder → tracker.
+- Sample (8 pages) built 14 Dec: handbook/handbook-sample.pdf (build_handbook.py). Dr. Tanu must check all content before clients get it.
