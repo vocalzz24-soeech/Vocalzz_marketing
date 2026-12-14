@@ -30,3 +30,10 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - "Spoon-feeding" style: very simple words, big clear pictures, one picture per step.
 - Blue & white theme; Vocalzz logo + watermark on every page (plus "Licensed to: ____" line to discourage sharing).
 - Sample 2 built 14 Dec: handbook/handbook-sample-2.pdf (build_sample2.py), topic "The S sound" in all 3 languages. Waiting for owner to finalise the sample.
+
+## Point 4: landing page (in progress, 14 Dec)
+- Audience 15–30, tech-savvy, careful buyers → interactive, "futuristic" pages; mobile first; must stay fast.
+- Preview 1: website/drafts/online-programme-preview.html (self-check → WhatsApp, tongue explorer, interview timer, timeline, prices).
+- Owner loved the tongue explorer; asked for more advanced + moving blocks → Preview 2: website/drafts/online-programme-preview-2.html
+  (3D floating tiles, animated bento blocks, voice box explorer, live pitch meter on-device, pacing coach, fear ladder → WhatsApp).
+- Separate pages per problem (stammering first). Not live; nothing published.
