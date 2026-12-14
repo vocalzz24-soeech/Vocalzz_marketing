@@ -36,3 +36,24 @@ medicine (stammering medicine 320, haklana medicine 140), homeopathic (210 ×3 v
 4. Hindi/Hinglish matters: "haklana kaise thik kare" 880, "haklane ka ilaj" 260 — low competition.
 5. Adult keywords are cheap: ₹6–20.
 6. ~1,500+ searches/mo are medicine/homeopathy/ayurveda/home-remedy → must be blocked from day one.
+
+## Hindi-language pull (India, language Hindi 1023), 14 Dec
+| Keyword | Searches/mo | Competition | Top-of-page bid ₹ | Use? |
+|---|---|---|---|---|
+| haklana kaise thik kare | 880 | 3 | 12–55 | ✅ (research-ish, but strong) |
+| हकलाना कैसे ठीक करें | 720 | 3 | 12–42 | ✅ |
+| haklane ka ilaj | 260 | 5 | 12–49 | ✅ |
+| हकलाना का इलाज | 90 | 3 | n/a (very few advertisers) | ✅ |
+| haklana kaise theek karen / haklane ka ilaj kya hai | 90 each | 2 | n/a | ✅ test |
+| हकलाने का डॉक्टर | 70 | 2 | n/a | ✅ buyer intent |
+| stammering treatment in hindi / stammer problem solution in hindi | 30 each | 1–5 | n/a | ✅ test |
+| जीभ के कारण हकलाना ("stammering because of the tongue") | 170 | 0 | n/a | content idea (ties to tongue explorer) |
+| हकलाना / हकलाने (single word) | 320 each | 0 | n/a | ❌ too broad |
+| hakla | 9,900 | 0 | n/a | ❌ BLOCK: insult/slang, meanings, memes |
+| हकलाने की दवा / अंग्रेजी दवा / तुतलाने की आयुर्वेदिक दवा / haklana ki dawa | 140 / 110 / 170 / 40 | 0 | n/a | ❌ BLOCK (medicine) |
+| bacche / baccho / बच्चों ke haklane… | 10–50 | — | — | ❌ block in adult campaign (children → clinic) |
+| tutlana / तुतलाने (unclear speech in kids) | 10–70 | — | — | later: Clear Sounds block |
+
+Findings: Hindi "how to fix stammering" searches ≈ 1,600/mo with almost no competition; most Hindi terms have NO bid estimate
+(too few advertisers) → likely cheap clicks. Add 1–2 Devanagari headlines in ads (existing RSA draft has "हकलाना? Online Therapy").
+Negatives to add: hakla (exact), dawa, दवा, medicine, आयुर्वेदिक, ayurvedic, homeopathic, bacche, baccho, बच्चों, gharelu, घरेलू, desi.
