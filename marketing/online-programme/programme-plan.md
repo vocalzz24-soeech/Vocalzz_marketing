@@ -81,3 +81,5 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - Private page: https://claude.ai/artifact/2k91XB77n39xe1688jGaeY (source: marketing/online-programme/file-library/index.html).
 - Upload, tag (topic, type, language), filter, download, delete. Holds PDFs, images, video, CSV/text up to 32 MB; not Word/Excel.
 - Pre-loaded: 6 stammering v2 books (EN/HI/HL) + 9 free samples.
+- 15 Dec: hidden file page on the website: vocalzz.com/files-e54a6e/ (noindex, not linked). Files in website/public/files-e54a6e/docs,
+  list in files.json. To add a file: copy it into docs/ and add one entry to files.json, then deploy.

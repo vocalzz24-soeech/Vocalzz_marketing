@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vocalzz · Online programme files</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--blue:#1677d2;--dark:#0b3b6f;--ink:#1b2a3a;--mute:#5d6b7b;--line:#dbe6f2;--bg:#f4f8fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+header{background:linear-gradient(120deg,var(--dark),var(--blue));color:#fff;padding:22px 18px 28px}
+.in{max-width:980px;margin:0 auto}
+.k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+h1{margin:6px 0;font-size:26px}
+header p{margin:0;opacity:.9;font-size:15px}
+main{max-width:980px;margin:-14px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(11,59,111,.05)}
+.lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;border:0;background:#eef4fb;color:var(--dark);border-radius:20px;padding:8px 13px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+input[type=search]{font:inherit;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px}
+.count{font-size:14px;color:var(--mute);margin:4px 2px 10px}
+.grp{font-size:13px;font-weight:700;color:var(--mute);margin:16px 2px 6px;text-transform:uppercase;letter-spacing:.05em}
+.item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin-bottom:8px}
+.ico{width:42px;height:42px;border-radius:10px;background:#d9363e;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.meta{flex:1;min-width:0}.name{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tag{font-size:12px;padding:2px 8px;border-radius:10px;background:#eef4fb;color:var(--dark)}
+.sub{font-size:12px;color:var(--mute);margin-top:3px}
+.dl{text-decoration:none;background:var(--blue);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;flex:none}
+.empty{text-align:center;color:var(--mute);padding:26px}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin-top:18px}
+@media(max-width:560px){.item{flex-wrap:wrap}.dl{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="k">Vocalzz Speech &amp; Audio · Online programme</div>
+  <h1>Files</h1>
+  <p>Pick a topic, type and language, then tap Download. A file only loads when you tap it.</p>
+</div></header>
+<main>
+  <section class="card">
+    <input type="search" id="q" placeholder="Search by file name" aria-label="Search">
+    <div class="lab">Topic</div><div class="chips" id="fTopic"></div>
+    <div class="lab">Type</div><div class="chips" id="fType"></div>
+    <div class="lab">Language</div><div class="chips" id="fLang"></div>
+  </section>
+  <div class="count" id="count"></div>
+  <div id="list"><div class="empty">Loading the file list…</div></div>
+  <p class="foot">Private page for the Vocalzz team. Please don't share this link.</p>
+</main>
+<script>
+const ORDER={topic:["Stammering","Voice","Clear Sounds","General"],type:["Handbook","Practice Book","Free sample","Ads & marketing","Other"],lang:["English","Hindi","Hinglish","Not language-specific"]};
+const st={topic:"All",type:"All",lang:"All",q:""};let files=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const size=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+function chips(id,key){const vals=["All",...ORDER[key].filter(v=>files.some(f=>f[key]===v)),...[...new Set(files.map(f=>f[key]))].filter(v=>!ORDER[key].includes(v))];
+  const el=$(id);el.innerHTML="";vals.forEach(v=>{const b=document.createElement("button");b.className="chip"+(st[key]===v?" on":"");b.textContent=v;b.onclick=()=>{st[key]=v;chips(id,key);render()};el.appendChild(b)})}
+function idx(k,v){const i=ORDER[k].indexOf(v);return i<0?99:i}
+function render(){
+  const r=files.filter(f=>(st.topic==="All"||f.topic===st.topic)&&(st.type==="All"||f.type===st.type)&&(st.lang==="All"||f.lang===st.lang)&&(!st.q||f.name.toLowerCase().includes(st.q)))
+    .sort((a,b)=>idx("topic",a.topic)-idx("topic",b.topic)||idx("type",a.type)-idx("type",b.type)||idx("lang",a.lang)-idx("lang",b.lang));
+  $("count").textContent=r.length+" of "+files.length+" files";
+  if(!r.length){$("list").innerHTML='<div class="empty">No files match these filters.</div>';return}
+  let h="",g="";
+  for(const f of r){
+    if(f.topic!==g){g=f.topic;h+=`<div class="grp">${esc(g)}</div>`}
+    const ext=(f.file.split(".").pop()||"").toUpperCase();
+    h+=`<div class="item"><div class="ico">${esc(ext)}</div><div class="meta"><div class="name">${esc(f.name)}</div>
+      <div class="tags"><span class="tag">${esc(f.type)}</span><span class="tag">${esc(f.lang)}</span></div>
+      <div class="sub">${esc(size(f.size))} · added ${esc(f.added)}</div></div>
+      <a class="dl" href="docs/${encodeURIComponent(f.file)}" download="${esc(f.file)}">Download</a></div>`;
+  }
+  $("list").innerHTML=h;
+}
+$("q").oninput=e=>{st.q=e.target.value.toLowerCase();render()};
+fetch("files.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{files=d;chips("fTopic","topic");chips("fType","type");chips("fLang","lang");render()})
+  .catch(()=>{$("list").innerHTML='<div class="empty">The file list could not load. Please refresh.</div>'});
+</script>
+</body>
+</html>
