@@ -86,3 +86,9 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - 15 Dec: file page now has "Weekly pack for a client" (pick language + weeks → one PDF of Handbook + Practice Book pages)
   and "Choose pages" per book (tick weeks/activities or type page numbers). Trimming runs in the browser (pdf-lib, loaded only on click).
   Page map: files-e54a6e/maps.json (same layout for EN/HI/HL). Rebuild maps.json if the books' page order changes.
+
+## Voice and Clear Sounds books (15 Dec 2026)
+- Research round done for both (voice: ENT-first, voice care + SOVT/resonant voice, puberphonia pitch work; clear sounds: ear training, sound-by-sound practice, no non-speech tongue exercises, accent is not a disorder).
+- Built v1 Handbook (70 pages) + Practice Book (31 pages) for Voice and Clear Sounds, each in English, Hindi and Hinglish (12 PDFs).
+- Published on the hidden files page vocalzz.com/files-e54a6e/ with weekly-pack and page-picking support.
+- Before any client gets them: Dr. Tanu checks content; a native Hindi reader proofreads the Hindi books.

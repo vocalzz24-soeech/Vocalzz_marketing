@@ -61,7 +61,7 @@ input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--line);bord
   <section class="card pack">
     <h2>Weekly pack for a client</h2>
     <p class="d">Makes one PDF with only the weeks you pick, ready to send on WhatsApp.</p>
-    <div class="rowb"><select id="pTopic" aria-label="Topic"><option value="stam">Stammering</option></select>
+    <div class="rowb"><select id="pTopic" aria-label="Topic"><option value="stam">Stammering</option><option value="voice">Voice</option><option value="clear">Clear Sounds</option></select>
       <select id="pLang" aria-label="Language"><option value="en">English</option><option value="hi">Hindi</option><option value="hl">Hinglish</option></select></div>
     <div class="lab">Weeks (tap one or more)</div><div class="chips" id="pWeeks"></div>
     <div class="lab">Include</div>
@@ -140,14 +140,14 @@ $("pGo").onclick=async()=>{const st=$("pSt"),btn=$("pGo");
   const hb=$("iHb").checked,pb=$("iPb").checked;if(!hb&&!pb){st.className="st err";st.textContent="Tick Handbook pages or Practice Book pages.";return}
   btn.disabled=true;
   try{const m=await getMaps(),L=$("pLang").value,T=$("pTopic").value,ws=[...pw].sort((a,b)=>a-b);
-    const hf=`stammering-${L}-handbook-v2.pdf`,pf=`stammering-${L}-practice-book-v2.pdf`,H=m[T+"-handbook"],P=m[T+"-practice"];
+    const FN={stam:["stammering","v2"],voice:["voice","v1"],clear:["clear","v1"]}[T],hf=`${FN[0]}-${L}-handbook-${FN[1]}.pdf`,pf=`${FN[0]}-${L}-practice-book-${FN[1]}.pdf`,H=m[T+"-handbook"],P=m[T+"-practice"];
     const parts=[];const startH=H.find(s=>s.id==="start").items,startP=P.find(s=>s.id==="start").items;
     const hp=[];if($("iCover").checked)hp.push(1);if($("iStart").checked)startH.filter(i=>i.id!=="cover").forEach(i=>hp.push(...i.pages));
     if(hp.length)parts.push({file:hf,pages:hp});
     if($("iPbStart").checked)parts.push({file:pf,pages:startP.filter(i=>i.id!=="cover").flatMap(i=>i.pages)});
     for(const w of ws){if(hb)parts.push({file:hf,pages:pagesOf(H.find(s=>s.week===w))});if(pb)parts.push({file:pf,pages:pagesOf(P.find(s=>s.week===w))})}
     if(ws.includes(12)&&pb)parts.push({file:pf,pages:pagesOf(P.find(s=>s.id==="end"))});
-    await makePdf(parts,`vocalzz-stammering-${L}-week-${weekRange(ws)}.pdf`,st)}
+    await makePdf(parts,`vocalzz-${FN[0]}-${L}-week-${weekRange(ws)}.pdf`,st)}
   catch(e){st.className="st err";st.textContent="Could not make the pack: "+(e.message||e)}finally{btn.disabled=false}};
 async function openPick(file){
   cur=files.find(f=>f.file===file);const st=$("bSt");st.textContent="";$("extra").value="";$("bT").textContent=cur.name;$("tree").innerHTML='<div class="st">Loading page list…</div>';$("ov").classList.add("on");

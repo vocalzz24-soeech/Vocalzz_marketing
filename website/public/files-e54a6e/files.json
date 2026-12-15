@@ -1,149 +1,281 @@
 [
- {
-  "name": "Stammering Handbook v2 (English)",
-  "file": "stammering-en-handbook-v2.pdf",
-  "topic": "Stammering",
-  "type": "Handbook",
-  "lang": "English",
-  "size": 1828680,
-  "added": "2026-12-15",
-  "map": "stam-handbook",
-  "set": "stam-en"
- },
- {
-  "name": "Stammering Practice Book v2 (English)",
-  "file": "stammering-en-practice-book-v2.pdf",
-  "topic": "Stammering",
-  "type": "Practice Book",
-  "lang": "English",
-  "size": 743570,
-  "added": "2026-12-15",
-  "map": "stam-practice",
-  "set": "stam-en"
- },
- {
-  "name": "Stammering Handbook v2 (Hindi)",
-  "file": "stammering-hi-handbook-v2.pdf",
-  "topic": "Stammering",
-  "type": "Handbook",
-  "lang": "Hindi",
-  "size": 2198986,
-  "added": "2026-12-15",
-  "map": "stam-handbook",
-  "set": "stam-hi"
- },
- {
-  "name": "Stammering Practice Book v2 (Hindi)",
-  "file": "stammering-hi-practice-book-v2.pdf",
-  "topic": "Stammering",
-  "type": "Practice Book",
-  "lang": "Hindi",
-  "size": 868204,
-  "added": "2026-12-15",
-  "map": "stam-practice",
-  "set": "stam-hi"
- },
- {
-  "name": "Stammering Handbook v2 (Hinglish)",
-  "file": "stammering-hl-handbook-v2.pdf",
-  "topic": "Stammering",
-  "type": "Handbook",
-  "lang": "Hinglish",
-  "size": 1850244,
-  "added": "2026-12-15",
-  "map": "stam-handbook",
-  "set": "stam-hl"
- },
- {
-  "name": "Stammering Practice Book v2 (Hinglish)",
-  "file": "stammering-hl-practice-book-v2.pdf",
-  "topic": "Stammering",
-  "type": "Practice Book",
-  "lang": "Hinglish",
-  "size": 744733,
-  "added": "2026-12-15",
-  "map": "stam-practice",
-  "set": "stam-hl"
- },
- {
-  "name": "Free sample: Stammering (English)",
-  "file": "sample-stam-en.pdf",
-  "topic": "Stammering",
-  "type": "Free sample",
-  "lang": "English",
-  "size": 219442,
-  "added": "2026-12-15"
- },
- {
-  "name": "Free sample: Stammering (Hindi)",
-  "file": "sample-stam-hi.pdf",
-  "topic": "Stammering",
-  "type": "Free sample",
-  "lang": "Hindi",
-  "size": 293426,
-  "added": "2026-12-15"
- },
- {
-  "name": "Free sample: Stammering (Hinglish)",
-  "file": "sample-stam-hl.pdf",
-  "topic": "Stammering",
-  "type": "Free sample",
-  "lang": "Hinglish",
-  "size": 223682,
-  "added": "2026-12-15"
- },
- {
-  "name": "Free sample: Voice (English)",
-  "file": "sample-voice-en.pdf",
-  "topic": "Voice",
-  "type": "Free sample",
-  "lang": "English",
-  "size": 227637,
-  "added": "2026-12-15"
- },
- {
-  "name": "Free sample: Voice (Hindi)",
-  "file": "sample-voice-hi.pdf",
-  "topic": "Voice",
-  "type": "Free sample",
-  "lang": "Hindi",
-  "size": 299010,
-  "added": "2026-12-15"
- },
- {
-  "name": "Free sample: Voice (Hinglish)",
-  "file": "sample-voice-hl.pdf",
-  "topic": "Voice",
-  "type": "Free sample",
-  "lang": "Hinglish",
-  "size": 226922,
-  "added": "2026-12-15"
- },
- {
-  "name": "Free sample: Clear Sounds (English)",
-  "file": "sample-clear-en.pdf",
-  "topic": "Clear Sounds",
-  "type": "Free sample",
-  "lang": "English",
-  "size": 252463,
-  "added": "2026-12-15"
- },
- {
-  "name": "Free sample: Clear Sounds (Hindi)",
-  "file": "sample-clear-hi.pdf",
-  "topic": "Clear Sounds",
-  "type": "Free sample",
-  "lang": "Hindi",
-  "size": 313155,
-  "added": "2026-12-15"
- },
- {
-  "name": "Free sample: Clear Sounds (Hinglish)",
-  "file": "sample-clear-hl.pdf",
-  "topic": "Clear Sounds",
-  "type": "Free sample",
-  "lang": "Hinglish",
-  "size": 255554,
-  "added": "2026-12-15"
- }
+{
+"name": "Stammering Handbook v2 (English)",
+"file": "stammering-en-handbook-v2.pdf",
+"topic": "Stammering",
+"type": "Handbook",
+"lang": "English",
+"size": 1828680,
+"added": "2026-12-15",
+"map": "stam-handbook",
+"set": "stam-en"
+},
+{
+"name": "Stammering Practice Book v2 (English)",
+"file": "stammering-en-practice-book-v2.pdf",
+"topic": "Stammering",
+"type": "Practice Book",
+"lang": "English",
+"size": 743570,
+"added": "2026-12-15",
+"map": "stam-practice",
+"set": "stam-en"
+},
+{
+"name": "Stammering Handbook v2 (Hindi)",
+"file": "stammering-hi-handbook-v2.pdf",
+"topic": "Stammering",
+"type": "Handbook",
+"lang": "Hindi",
+"size": 2198986,
+"added": "2026-12-15",
+"map": "stam-handbook",
+"set": "stam-hi"
+},
+{
+"name": "Stammering Practice Book v2 (Hindi)",
+"file": "stammering-hi-practice-book-v2.pdf",
+"topic": "Stammering",
+"type": "Practice Book",
+"lang": "Hindi",
+"size": 868204,
+"added": "2026-12-15",
+"map": "stam-practice",
+"set": "stam-hi"
+},
+{
+"name": "Stammering Handbook v2 (Hinglish)",
+"file": "stammering-hl-handbook-v2.pdf",
+"topic": "Stammering",
+"type": "Handbook",
+"lang": "Hinglish",
+"size": 1850244,
+"added": "2026-12-15",
+"map": "stam-handbook",
+"set": "stam-hl"
+},
+{
+"name": "Stammering Practice Book v2 (Hinglish)",
+"file": "stammering-hl-practice-book-v2.pdf",
+"topic": "Stammering",
+"type": "Practice Book",
+"lang": "Hinglish",
+"size": 744733,
+"added": "2026-12-15",
+"map": "stam-practice",
+"set": "stam-hl"
+},
+{
+"name": "Free sample: Stammering (English)",
+"file": "sample-stam-en.pdf",
+"topic": "Stammering",
+"type": "Free sample",
+"lang": "English",
+"size": 219442,
+"added": "2026-12-15"
+},
+{
+"name": "Free sample: Stammering (Hindi)",
+"file": "sample-stam-hi.pdf",
+"topic": "Stammering",
+"type": "Free sample",
+"lang": "Hindi",
+"size": 293426,
+"added": "2026-12-15"
+},
+{
+"name": "Free sample: Stammering (Hinglish)",
+"file": "sample-stam-hl.pdf",
+"topic": "Stammering",
+"type": "Free sample",
+"lang": "Hinglish",
+"size": 223682,
+"added": "2026-12-15"
+},
+{
+"name": "Free sample: Voice (English)",
+"file": "sample-voice-en.pdf",
+"topic": "Voice",
+"type": "Free sample",
+"lang": "English",
+"size": 227637,
+"added": "2026-12-15"
+},
+{
+"name": "Free sample: Voice (Hindi)",
+"file": "sample-voice-hi.pdf",
+"topic": "Voice",
+"type": "Free sample",
+"lang": "Hindi",
+"size": 299010,
+"added": "2026-12-15"
+},
+{
+"name": "Free sample: Voice (Hinglish)",
+"file": "sample-voice-hl.pdf",
+"topic": "Voice",
+"type": "Free sample",
+"lang": "Hinglish",
+"size": 226922,
+"added": "2026-12-15"
+},
+{
+"name": "Free sample: Clear Sounds (English)",
+"file": "sample-clear-en.pdf",
+"topic": "Clear Sounds",
+"type": "Free sample",
+"lang": "English",
+"size": 252463,
+"added": "2026-12-15"
+},
+{
+"name": "Free sample: Clear Sounds (Hindi)",
+"file": "sample-clear-hi.pdf",
+"topic": "Clear Sounds",
+"type": "Free sample",
+"lang": "Hindi",
+"size": 313155,
+"added": "2026-12-15"
+},
+{
+"name": "Free sample: Clear Sounds (Hinglish)",
+"file": "sample-clear-hl.pdf",
+"topic": "Clear Sounds",
+"type": "Free sample",
+"lang": "Hinglish",
+"size": 255554,
+"added": "2026-12-15"
+},
+{
+"name": "Voice Handbook v1 (English)",
+"file": "voice-en-handbook-v1.pdf",
+"topic": "Voice",
+"type": "Handbook",
+"lang": "English",
+"size": 1789142,
+"added": "2026-12-15",
+"map": "voice-handbook",
+"set": "voice-en"
+},
+{
+"name": "Voice Practice Book v1 (English)",
+"file": "voice-en-practice-book-v1.pdf",
+"topic": "Voice",
+"type": "Practice Book",
+"lang": "English",
+"size": 744784,
+"added": "2026-12-15",
+"map": "voice-practice",
+"set": "voice-en"
+},
+{
+"name": "Voice Handbook v1 (Hindi)",
+"file": "voice-hi-handbook-v1.pdf",
+"topic": "Voice",
+"type": "Handbook",
+"lang": "Hindi",
+"size": 2134749,
+"added": "2026-12-15",
+"map": "voice-handbook",
+"set": "voice-hi"
+},
+{
+"name": "Voice Practice Book v1 (Hindi)",
+"file": "voice-hi-practice-book-v1.pdf",
+"topic": "Voice",
+"type": "Practice Book",
+"lang": "Hindi",
+"size": 887004,
+"added": "2026-12-15",
+"map": "voice-practice",
+"set": "voice-hi"
+},
+{
+"name": "Voice Handbook v1 (Hinglish)",
+"file": "voice-hl-handbook-v1.pdf",
+"topic": "Voice",
+"type": "Handbook",
+"lang": "Hinglish",
+"size": 1792031,
+"added": "2026-12-15",
+"map": "voice-handbook",
+"set": "voice-hl"
+},
+{
+"name": "Voice Practice Book v1 (Hinglish)",
+"file": "voice-hl-practice-book-v1.pdf",
+"topic": "Voice",
+"type": "Practice Book",
+"lang": "Hinglish",
+"size": 749370,
+"added": "2026-12-15",
+"map": "voice-practice",
+"set": "voice-hl"
+},
+{
+"name": "Clear Sounds Handbook v1 (English)",
+"file": "clear-en-handbook-v1.pdf",
+"topic": "Clear Sounds",
+"type": "Handbook",
+"lang": "English",
+"size": 1837901,
+"added": "2026-12-15",
+"map": "clear-handbook",
+"set": "clear-en"
+},
+{
+"name": "Clear Sounds Practice Book v1 (English)",
+"file": "clear-en-practice-book-v1.pdf",
+"topic": "Clear Sounds",
+"type": "Practice Book",
+"lang": "English",
+"size": 745896,
+"added": "2026-12-15",
+"map": "clear-practice",
+"set": "clear-en"
+},
+{
+"name": "Clear Sounds Handbook v1 (Hindi)",
+"file": "clear-hi-handbook-v1.pdf",
+"topic": "Clear Sounds",
+"type": "Handbook",
+"lang": "Hindi",
+"size": 2145089,
+"added": "2026-12-15",
+"map": "clear-handbook",
+"set": "clear-hi"
+},
+{
+"name": "Clear Sounds Practice Book v1 (Hindi)",
+"file": "clear-hi-practice-book-v1.pdf",
+"topic": "Clear Sounds",
+"type": "Practice Book",
+"lang": "Hindi",
+"size": 890255,
+"added": "2026-12-15",
+"map": "clear-practice",
+"set": "clear-hi"
+},
+{
+"name": "Clear Sounds Handbook v1 (Hinglish)",
+"file": "clear-hl-handbook-v1.pdf",
+"topic": "Clear Sounds",
+"type": "Handbook",
+"lang": "Hinglish",
+"size": 1838204,
+"added": "2026-12-15",
+"map": "clear-handbook",
+"set": "clear-hl"
+},
+{
+"name": "Clear Sounds Practice Book v1 (Hinglish)",
+"file": "clear-hl-practice-book-v1.pdf",
+"topic": "Clear Sounds",
+"type": "Practice Book",
+"lang": "Hinglish",
+"size": 753262,
+"added": "2026-12-15",
+"map": "clear-practice",
+"set": "clear-hl"
+}
 ]
