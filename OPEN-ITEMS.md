@@ -95,6 +95,7 @@ Also open: ✅ funds added 1 Dec (owner) and new Available funds entered in the 
 ### Personal: Protiviti PM interview (L1, Tue 15 Dec 2026, 12:30–1:00 pm, Teams)
 - [ ] Prepare from interview-prep/protiviti-pm-l1-qa.md (64 questions, crisp answers); fill [brackets] with own projects
 - [ ] Mock interview with Claude before the real L1
+- [ ] Study topics in priority order: interview-prep/protiviti-pm-topics-priority.md (P1 first)
 
 ### WhatsApp Business on 99106 71188 (kept open on purpose; owner will finish later)
 - [x] Business hours (owner confirmed done, 23 Nov)
