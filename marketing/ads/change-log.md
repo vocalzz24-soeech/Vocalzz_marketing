@@ -69,3 +69,4 @@
 
 ## 15 Dec 2026 (~4:40 pm): TEMPORARY negative in BOTH arms (owner approved, exception to freeze)
 - "best speech therapist in greater noida" (PHRASE) added to main 24534307196 + trial 24622515794. Reason: Dec 1–15 26 clicks, ₹556, 0 WhatsApp/call leads, burst clicks (14 Dec 11 clicks, 17% invalid rate). REVIEW: unblock after Google's invalid-click reply or on 26 Dec, then retest on small budget (it worked in Nov: 8 clicks, 2.1 leads).
+- 15 Dec ~6 pm: Dr. Samriddhi removed from website (owner: she has left). Home + About team cards, About schema, team chart image re-cut (Tanu → Minhaj + Tanishk). Same on all page versions; landing pages untouched (she was not on them) → page test unaffected.

@@ -8,7 +8,7 @@ You are working for **Vocalzz Speech & Audio** (Vocalzz), a speech, occupational
 - **What it is:** a multi-therapy clinic for children, adults and seniors
 - **Founder / lead clinician:** Dr. Tanu Garg, Speech-Language Therapist & Audiologist, 10+ years' experience (previously at Fortis Noida and BL Kapoor Hospital; owner confirmed both, 7 Dec 2026. Owner wanted ads to lead with BL Kapoor)
   - Owner, 28 Nov 2026: Dr. Tanu is **RCI registered** (Rehabilitation Council of India) and holds a **BASLP** (Bachelor in Audiology and Speech-Language Pathology; confirmed by owner). She takes sessions in **Hindi and English**. No "free first visit" offer. Review quotes on landing pages: NOT approved yet
-- **Team:** Dr. Samriddhi (PT & certified occupational therapist), Tanishk Kaushik (occupational therapist), Minhaj Hashmi (special educator & communication therapist)
+- **Team:** Tanishk Kaushik (occupational therapist), Minhaj Hashmi (special educator & communication therapist). Dr. Samriddhi has LEFT (owner, 15 Dec 2026): removed from the website; never mention her
 - **Address:** Tower E-004, Logix Blossom County, Sector 137, Noida, Uttar Pradesh 201304 (same format everywhere: website, Google, directories; PIN kept as 201304 to match the verified Google Business Profile)
 - **Hours:** clinic visits Monday to Saturday, 10 am to 8 pm, by appointment (Sunday closed; special cases only). Calls and WhatsApp are answered 7 days a week. In marketing say "WhatsApp us 7 days a week", never "open 7 days"
 - **Phone / WhatsApp:** +91 99106 71188 (from 20 Nov 2026; the old +91 88002 30240 is now a personal number and not used for the business)
@@ -27,7 +27,7 @@ You are working for **Vocalzz Speech & Audio** (Vocalzz), a speech, occupational
 - **Audiology:** hearing tests for children and adults, hearing aid consultation
 - **Voice therapy (Dr. Tanu):** hoarse, tired or strained voice; teachers, singers, professionals (page vocalzz.com/voice-therapy/, added 28 Nov 2026)
 - **Hearing / audiology (owner decision, 28 Nov 2026): NO PAID ADS for hearing.** Keep audiology on the Google Business Profile and the website (organic enquiries are fine and go to the right person; services planned again in future). Don't push hearing in ads, offers or campaigns. Plan: marketing/hearing-pause-plan.md
-- **Not offered:** physiotherapy (removed from the website 23 Nov 2026; Dr. Samriddhi's PT qualification stays in her title only). Never advertise physiotherapy
+- **Not offered:** physiotherapy (removed from the website 23 Nov 2026). Never advertise physiotherapy
 - **Formats:** one-on-one sessions, group sessions, online therapy, home sessions of speech therapy and occupational therapy in parts of Noida and Greater Noida (subject to therapist availability; page vocalzz.com/therapy-at-home/)
 
 **Main selling point:** every therapy under one roof, with a team that plans together and parents who get guidance on what to practise at home after every session.
