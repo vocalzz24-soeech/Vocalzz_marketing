@@ -386,83 +386,203 @@ def home_therapy():
 </div>"""
 
 
-# ------------------------------------------------------------------ Online stammering for adults (calm) — owner 3 Dec
-# Fees approved by owner 3 Dec: ₹13,500 / 15 × 30-min online sessions; ₹12,000 if paid in full upfront.
+# ------------------------------------------------------------------ Online stammering for adults (calm) — owner 3 Dec, prices 14 Dec
+# Owner, 14 Dec 2026: 15 × 30-min online sessions, use within 3 months. Regular ₹15,000 · paid upfront ₹12,500 ·
+# Christmas/New Year offer ₹11,500 if paid by 5 Jan 2027 (offer may be extended; the JS below hides it after OS_OFFER_END).
+# Includes practice handbook (PDF; English/Hindi/Hinglish) + up to 4 follow-up calls in 6 months. Consultation ₹399 (owner, 7 Dec: same for everyone).
+# Language switch EN / हिंदी (ads can open Hindi with ?lang=hi). Judge plan 15 Dec: simple fast page first; mini-site is a later test.
 ONLINE_LIVE = False  # flip to True when the owner approves the preview → page goes live at /online-stammering-therapy/
 OS_SLUG = "online-stammering-therapy"
+OS_OFFER_END = "2027-01-05T23:59:59+05:30"
 OS_TITLE = "Online Stammering Therapy for Adults | Hindi & English | Vocalzz Speech & Audio"
-OS_DESC = ("Online stammering (हकलाना) therapy for working adults anywhere in India: 30-minute one-to-one sessions on Zoom or "
-           "Google Meet, evening and weekend slots, Hindi or English. 15 sessions ₹13,500, or ₹12,000 paid upfront.")
-OS_FAQS = [
+OS_DESC = ("Online stammering (हकलाना) therapy for working adults anywhere in India: 15 one-to-one 30-minute sessions on Zoom or "
+           "Google Meet with an RCI-registered speech therapist, evening and weekend slots, Hindi or English. From ₹12,500 paid upfront.")
+OS_FAQS = {
+ "en": [
     ("Does online stammering therapy work as well as coming to the clinic?",
      "For many adults, yes. Much of the work is practising techniques and using them in real situations, and doing that from your own home or office is part of the therapy. After the first consultation we'll tell you honestly whether online suits you."),
     ("Will I stop stammering completely?",
-     "No honest therapist can promise that. Therapy can help many adults speak more easily, stammer with less struggle and feel more in control in interviews, meetings and calls. Every person is different."),
-    ("Interview ke liye prepare karna hai. Kya practice interview bhi ho sakta hai?",
-     "Yes. We practise your self-introduction, common interview questions and phone or video rounds in sessions, step by step, once the basic techniques feel comfortable."),
+     "No honest therapist can promise that. Therapy may help you speak more easily, stammer with less struggle and feel more in control in interviews, meetings and calls. Every person is different."),
+    ("Can we practise for interviews?",
+     "Yes. Once the basic techniques feel comfortable, we practise your self-introduction, common interview questions and phone or video rounds in sessions, step by step."),
     ("What do I need for the sessions?",
      "A laptop or phone with a camera, earphones, a quiet place and a stable internet connection. Sessions are on Zoom or Google Meet; we send the link before each session."),
     ("Can the 15 sessions fit around my job?",
-     "Yes. Evening and weekend slots are available, and the 15 sessions can be spread out to suit your schedule (within about 6 months)."),
-    ("Can sessions be in Hindi?",
-     "Yes. Sessions are in Hindi or English, whichever you're more comfortable with."),
-]
+     "Yes. Evening and weekend slots are available. The 15 sessions are used within 3 months, at a pace we plan together."),
+    ("What happens after the 15 sessions?",
+     "You keep your practice handbook, and you can book up to 4 short follow-up calls over the next 6 months to clear doubts while you keep practising."),
+ ],
+ "hi": [
+    ("क्या ऑनलाइन थेरेपी क्लिनिक जितनी काम करती है?",
+     "कई वयस्कों के लिए हाँ। ज़्यादातर काम तकनीकों की प्रैक्टिस और उन्हें असली बातचीत में इस्तेमाल करने का है, और यह घर या ऑफिस से करना थेरेपी का ही हिस्सा है। पहली कंसल्टेशन के बाद हम ईमानदारी से बताएँगे कि ऑनलाइन आपके लिए ठीक है या नहीं।"),
+    ("क्या हकलाना पूरी तरह बंद हो जाएगा?",
+     "कोई भी ईमानदार थेरेपिस्ट इसका वादा नहीं कर सकता। थेरेपी से बोलना आसान हो सकता है, अटकना कम हो सकता है और इंटरव्यू, मीटिंग और कॉल में आप ज़्यादा कंट्रोल महसूस कर सकते हैं। हर व्यक्ति अलग होता है।"),
+    ("क्या इंटरव्यू की प्रैक्टिस भी होगी?",
+     "हाँ। बेसिक तकनीकें आरामदायक लगने के बाद हम आपका self-introduction, आम इंटरव्यू सवाल और फ़ोन या वीडियो राउंड सेशन में धीरे-धीरे प्रैक्टिस करते हैं।"),
+    ("सेशन के लिए क्या चाहिए?",
+     "कैमरा वाला लैपटॉप या फ़ोन, ईयरफ़ोन, शांत जगह और अच्छा इंटरनेट। सेशन Zoom या Google Meet पर होते हैं; हर सेशन से पहले हम लिंक भेजते हैं।"),
+    ("क्या 15 सेशन मेरी नौकरी के साथ हो पाएँगे?",
+     "हाँ। शाम और वीकेंड के स्लॉट मिलते हैं। 15 सेशन 3 महीने के अंदर पूरे होते हैं, जिस रफ़्तार से हम साथ में तय करें।"),
+    ("15 सेशन के बाद क्या होगा?",
+     "प्रैक्टिस हैंडबुक आपके पास रहती है, और अगले 6 महीनों में आप 4 तक छोटी फ़ॉलो-अप कॉल ले सकते हैं ताकि प्रैक्टिस के दौरान सवाल पूछ सकें।"),
+ ],
+}
+
+OS_TXT = {
+ "en": dict(
+    tag="Online · For working adults · Hindi &amp; English",
+    h1="Speak with more ease in interviews, meetings and calls",
+    lead="Online stammering (हकलाना) therapy from anywhere in India. 15 one-to-one 30-minute sessions on Zoom or Google Meet with an RCI-registered speech therapist, with evening and weekend slots that fit around your job.",
+    wa="[Online Stammering Programme] Hi Vocalzz, I'd like to know about online stammering therapy. My city: ",
+    wa_join="[Online Stammering Programme] Hi Vocalzz, I'd like to join the 15-session online programme. My city: ",
+    btn="💬 WhatsApp us", call="📞 Call +91 99106 71188",
+    fee_line="15 sessions from ₹12,500 · First online consultation ₹399 (adjusted if you join)",
+    trust=["★ 4.9 on Google · 130 reviews", "Dr. Tanu Garg · BASLP · RCI registered", "10+ years · ex-Fortis Noida & BL Kapoor Hospital", "Hindi & English"],
+    s1="Built around your working day",
+    cards=[("🌙 Evenings &amp; weekends", "Book slots after office hours or on weekends."),
+           ("⏱ 30-minute sessions", "Short, focused sessions with practice to do between them."),
+           ("💻 Zoom or Google Meet", "Join from home or a quiet room at work. We send the link."),
+           ("🗣 Hindi or English", "Whichever you're more comfortable speaking in.")],
+    s2="Practice for the moments that matter",
+    s2sub="We start with techniques in calm conversation, then use them step by step in the situations you find hardest.",
+    work=("At work", ["Introducing yourself and speaking up in meetings", "Phone and video calls, including with clients", "Presentations and demos"]),
+    intv=("For interviews", ["Your self-introduction (\"Tell me about yourself\")", "Common HR and technical-round questions, practised aloud", "Phone and video interview rounds"]),
+    note="General information, not a diagnosis or a guarantee. Every person is different.",
+    fees="Fees", inc_t="What's included",
+    inc=["15 one-to-one online sessions, 30 minutes each, used within 3 months", "Practice handbook (PDF) in English, Hindi or Hinglish", "Up to 4 follow-up calls in the 6 months after your sessions, to clear doubts"],
+    offer_tag="🎉 New Year offer · pay in full by 5 Jan 2027", offer_t="15 sessions, paid in full", offer_per="Save ₹3,500 on the regular fee",
+    up_tag="Pay upfront and save ₹2,500", up_t="15 sessions, paid in full", up_per="about ₹833 per session",
+    reg_t="15 sessions, pay in parts", reg_per="₹1,000 per session",
+    fee_note="First online consultation ₹399, adjusted in the fee if you join. Message us for available slots.",
+    ask="💬 Ask about the programme on WhatsApp",
+    doc="Dr. Tanu and the Vocalzz speech therapists work with teens and adults who stammer, using practical techniques and real-life practice. They don't promise a cure; they focus on what helps you speak more easily at work and in daily life.",
+    how="How it works",
+    steps=[("Message us", "Tell us your city and what feels hardest when speaking: interviews, calls, meetings or something else."),
+           ("Online consultation (₹399)", "A relaxed video call to understand your stammer, the situations that matter most and your goals."),
+           ("Your 15-session plan", "Techniques, practice between sessions and real-situation practice, reviewed with you as you go.")],
+    faq="Questions people ask",
+    end_t="Take the first step today", end_l="Send us your city and your main concern. We reply on WhatsApp 7 days a week.",
+    end_btn="💬 WhatsApp us 7 days a week",
+    addr="Vocalzz Speech &amp; Audio · Tower E-004, Logix Blossom County, Sector 137, Noida · Online sessions across India",
+ ),
+ "hi": dict(
+    tag="ऑनलाइन · कामकाजी लोगों के लिए · हिंदी और English",
+    h1="इंटरव्यू, मीटिंग और कॉल में आसानी से बोलें",
+    lead="भारत में कहीं से भी ऑनलाइन हकलाने (stammering) की थेरेपी। RCI रजिस्टर्ड स्पीच थेरेपिस्ट के साथ Zoom या Google Meet पर 15 वन-टू-वन सेशन, हर सेशन 30 मिनट। शाम और वीकेंड के स्लॉट, ताकि नौकरी के साथ आसानी से हो सके।",
+    wa="[Online Stammering Programme] नमस्ते Vocalzz, मुझे ऑनलाइन हकलाने की थेरेपी के बारे में जानना है। मेरा शहर: ",
+    wa_join="[Online Stammering Programme] नमस्ते Vocalzz, मैं 15 सेशन वाला ऑनलाइन प्रोग्राम जॉइन करना चाहता/चाहती हूँ। मेरा शहर: ",
+    btn="💬 WhatsApp करें", call="📞 कॉल करें +91 99106 71188",
+    fee_line="15 सेशन ₹12,500 से · पहली ऑनलाइन कंसल्टेशन ₹399 (जॉइन करने पर फ़ीस में एडजस्ट)",
+    trust=["★ Google पर 4.9 · 130 रिव्यू", "डॉ. तनु गर्ग · BASLP · RCI रजिस्टर्ड", "10+ साल · पहले Fortis Noida और BL Kapoor Hospital", "हिंदी और English"],
+    s1="आपके काम के हिसाब से",
+    cards=[("🌙 शाम और वीकेंड", "ऑफिस के बाद या वीकेंड पर स्लॉट बुक करें।"),
+           ("⏱ 30 मिनट के सेशन", "छोटे, फ़ोकस्ड सेशन, और बीच में करने के लिए प्रैक्टिस।"),
+           ("💻 Zoom या Google Meet", "घर से या ऑफिस के किसी शांत कमरे से जुड़ें। लिंक हम भेजते हैं।"),
+           ("🗣 हिंदी या English", "जिस भाषा में आप आराम से बोलते हैं।")],
+    s2="ज़रूरी मौक़ों के लिए प्रैक्टिस",
+    s2sub="पहले शांत बातचीत में तकनीकें सीखते हैं, फिर धीरे-धीरे उन हालात में इस्तेमाल करते हैं जो आपको सबसे मुश्किल लगते हैं।",
+    work=("काम पर", ["मीटिंग में अपना परिचय देना और बोलना", "फ़ोन और वीडियो कॉल, क्लाइंट के साथ भी", "प्रेज़ेंटेशन और डेमो"]),
+    intv=("इंटरव्यू के लिए", ["आपका self-introduction (\"Tell me about yourself\")", "HR और टेक्निकल राउंड के आम सवाल, बोलकर प्रैक्टिस", "फ़ोन और वीडियो इंटरव्यू राउंड"]),
+    note="यह सामान्य जानकारी है, कोई डायग्नोसिस या गारंटी नहीं। हर व्यक्ति अलग होता है।",
+    fees="फ़ीस", inc_t="प्रोग्राम में क्या मिलेगा",
+    inc=["15 वन-टू-वन ऑनलाइन सेशन, हर सेशन 30 मिनट, 3 महीने के अंदर", "प्रैक्टिस हैंडबुक (PDF): हिंदी, English या Hinglish में", "सेशन के बाद 6 महीनों में 4 तक फ़ॉलो-अप कॉल, सवाल पूछने के लिए"],
+    offer_tag="🎉 नए साल का ऑफ़र · 5 जनवरी 2027 तक पूरा पेमेंट करें", offer_t="15 सेशन, पूरा पेमेंट", offer_per="रेगुलर फ़ीस पर ₹3,500 की बचत",
+    up_tag="पूरा पेमेंट पहले करें, ₹2,500 बचाएँ", up_t="15 सेशन, पूरा पेमेंट", up_per="लगभग ₹833 प्रति सेशन",
+    reg_t="15 सेशन, किश्तों में पेमेंट", reg_per="₹1,000 प्रति सेशन",
+    fee_note="पहली ऑनलाइन कंसल्टेशन ₹399, जॉइन करने पर फ़ीस में एडजस्ट। स्लॉट के लिए मैसेज करें।",
+    ask="💬 WhatsApp पर प्रोग्राम के बारे में पूछें",
+    doc="डॉ. तनु और Vocalzz के स्पीच थेरेपिस्ट हकलाने वाले टीनएजर्स और वयस्कों के साथ प्रैक्टिकल तकनीकों और असली बातचीत की प्रैक्टिस से काम करते हैं। वे इलाज की गारंटी नहीं देते; उनका फ़ोकस इस पर है कि काम पर और रोज़मर्रा में बोलना आसान कैसे हो।",
+    how="कैसे शुरू करें",
+    steps=[("हमें मैसेज करें", "अपना शहर बताएँ और बोलते समय सबसे मुश्किल क्या लगता है: इंटरव्यू, कॉल, मीटिंग या कुछ और।"),
+           ("ऑनलाइन कंसल्टेशन (₹399)", "एक आरामदायक वीडियो कॉल, ताकि हम आपके हकलाने, ज़रूरी हालात और आपके लक्ष्य समझ सकें।"),
+           ("आपका 15 सेशन का प्लान", "तकनीकें, सेशन के बीच प्रैक्टिस और असली हालात की प्रैक्टिस, साथ-साथ रिव्यू के साथ।")],
+    faq="लोग अक्सर पूछते हैं",
+    end_t="आज ही पहला कदम उठाएँ", end_l="अपना शहर और मुख्य परेशानी भेजें। हम हफ़्ते के सातों दिन WhatsApp पर जवाब देते हैं।",
+    end_btn="💬 WhatsApp करें, हफ़्ते के 7 दिन",
+    addr="Vocalzz Speech &amp; Audio · Tower E-004, Logix Blossom County, Sector 137, Noida · पूरे भारत में ऑनलाइन सेशन",
+ ),
+}
+
+
+def _os_lang(lang):
+    t = OS_TXT[lang]
+    wa = bp.esc(bp.wa(t["wa"]))
+    wa_join = bp.esc(bp.wa(t["wa_join"]))
+    li = lambda xs: "".join(f"<li>{x}</li>" for x in xs)
+    return f"""<div class="os-l" data-l="{lang}" lang="{'hi' if lang == 'hi' else 'en-IN'}"{'' if lang == 'en' else ' hidden'}>
+<section class="lp-hero"><div>
+<span class="lp-tag">{t['tag']}</span><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p>
+<div class="cta-row"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{t['btn']}</a><a class="btn btn-ghost" href="{bp.TEL}">{t['call']}</a></div>
+<p class="fee-line">💰 {t['fee_line']}</p>
+<ul class="lp-trust">{li(t['trust'])}</ul></div>
+<figure>{img("waiting-room", "The calm consultation area at Vocalzz", lazy=False)}</figure></section>
+
+<section class="lp-sec"><h2>{t['s1']}</h2><div class="lp-real">
+{"".join(f"<div><b>{a}</b>{b}</div>" for a, b in t['cards'])}
+</div></section>
+
+<section class="lp-sec"><h2>{t['s2']}</h2><p class="lp-sub">{t['s2sub']}</p>
+<div class="lp-vs">
+<div><h3>{t['work'][0]}</h3><ul>{li(t['work'][1])}</ul></div>
+<div class="hl"><h3>{t['intv'][0]}</h3><ul>{li(t['intv'][1])}</ul></div>
+</div><p class="lp-note">{t['note']}</p></section>
+
+<section class="lp-sec" id="fees-{lang}"><h2>{t['fees']}</h2>
+<div class="os-inc"><b>{t['inc_t']}</b><ul>{li(t['inc'])}</ul></div>
+<div class="lp-fee">
+<div class="hl os-offer"><span class="tag">{t['offer_tag']}</span><b style="display:block;margin-top:8px">{t['offer_t']}</b><p class="amt">₹11,500</p><p class="per">{t['offer_per']}</p></div>
+<div class="os-up"><span class="tag">{t['up_tag']}</span><b style="display:block;margin-top:8px">{t['up_t']}</b><p class="amt">₹12,500</p><p class="per">{t['up_per']}</p></div>
+<div><b>{t['reg_t']}</b><p class="amt">₹15,000</p><p class="per">{t['reg_per']}</p></div>
+</div><p class="lp-note">{t['fee_note']}</p>
+<p style="margin-top:14px"><a class="btn btn-wa" href="{wa_join}" target="_blank" rel="noopener">{t['ask']}</a></p></section>
+
+{doc_card(t['doc']) if lang == 'en' else f'<section class="lp-sec"><p class="lp-sub" style="font-size:1.05rem">{t["doc"]}</p></section>'}
+
+<section class="lp-sec"><h2>{t['how']}</h2><div class="lp-steps">
+{"".join(f"<div><i>{i}</i><b>{a}</b>{b}</div>" for i, (a, b) in enumerate(t['steps'], 1))}
+</div></section>
+
+<section class="lp-sec"><h2>{t['faq']}</h2>{bp.faq_html(OS_FAQS[lang])}</section>
+<section class="lp-end"><h2 style="margin-top:0">{t['end_t']}</h2><p>{t['end_l']}</p>
+<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{t['end_btn']}</a>
+<p class="lp-note" style="margin:12px 0 0">{t['addr']}</p></section>
+</div>"""
 
 
 def online_stammering():
-    # Every WhatsApp button on this page starts with "[Online Stammering Programme]" so these chats stand out in the
-    # inbox (owner, 3 Dec: these are working professionals on the ₹900/session online programme, not the ₹600 clinic rate).
-    wa_text = "[Online Stammering Programme] Hi Vocalzz, I'm a working professional and would like to know about online stammering therapy. My city: "
-    wa_upfront = "[Online Stammering Programme] Hi Vocalzz, I'd like to join the 15-session online programme. My city: "
+    # Every WhatsApp button on this page starts with "[Online Stammering Programme]" so these chats stand out in the inbox.
     return f"""<style>{BASE}{THEMES["calm"]}
-.lp-fee{{display:grid;gap:14px}}@media (min-width:800px){{.lp-fee{{grid-template-columns:1fr 1fr}}}}
+.lp-fee{{display:grid;gap:14px}}@media (min-width:900px){{.lp-fee{{grid-template-columns:repeat(3,1fr)}}}}
 .lp-fee div{{border-radius:20px;padding:20px 22px;border:1px solid var(--line);background:#fff}}
 .lp-fee div.hl{{border:2px solid #2f6fb3;background:#eef4fb}}
 .lp-fee .amt{{font-family:var(--font-head);font-size:2.2rem;font-weight:700;color:var(--ink2);line-height:1.1;margin:.2em 0}}
 .lp-fee .per{{color:var(--muted);font-weight:700}}
 .lp-fee .tag{{display:inline-block;background:#2f6fb3;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:800}}
+.os-inc{{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 20px;margin-bottom:14px}}
+.os-inc ul{{margin:.4em 0 0;padding-left:1.2em}}
+.os-sw{{display:flex;gap:8px;justify-content:flex-end;margin:0 0 6px}}
+.os-sw button{{font:inherit;font-weight:800;border:2px solid #2f6fb3;background:#fff;color:#2f6fb3;border-radius:999px;padding:6px 16px;cursor:pointer;min-height:40px}}
+.os-sw button[aria-pressed="true"]{{background:#2f6fb3;color:#fff}}
 </style><div class="lp">
 {FLAG.format("Online stammering for adults (calm style)") if PREVIEW else ""}
-{hero("Online · For working adults · Hindi &amp; English", "Speak with more ease in interviews, meetings and calls",
-      "Online stammering (हकलाना) therapy from anywhere in India. One-to-one 30-minute sessions on Zoom or Google Meet with an RCI-registered speech therapist, with evening and weekend slots that fit around your job.",
-      wa_text, "waiting-room", "The calm consultation area at Vocalzz", fee="Online programme: 15 sessions ₹13,500 · ₹12,000 if paid upfront")}
-
-<section class="lp-sec"><h2>Built around your working day</h2><div class="lp-real">
-<div><b>🌙 Evenings &amp; weekends</b>Book slots after office hours or on weekends.</div>
-<div><b>⏱ 30-minute sessions</b>Short, focused sessions with practice to do between them.</div>
-<div><b>💻 Zoom or Google Meet</b>Join from home or a quiet room at work. We send the link.</div>
-<div><b>🗣 Hindi or English</b>Whichever you're more comfortable speaking in.</div>
-</div></section>
-
-<section class="lp-sec"><h2>Practice for the moments that matter</h2><p class="lp-sub">We start with techniques in calm conversation, then use them step by step in the situations you find hardest.</p>
-<div class="lp-vs">
-<div><h3>At work</h3><ul><li>Introducing yourself and speaking up in meetings and stand-ups</li><li>Phone and video calls, including with clients</li><li>Presentations and demos</li></ul></div>
-<div class="hl"><h3>For interviews</h3><ul><li>Your self-introduction ("Tell me about yourself")</li><li>Common HR and technical-round questions, practised aloud</li><li>Phone and video interview rounds</li></ul></div>
-</div><p class="lp-note">General information, not a diagnosis or a guarantee. Every person is different.</p></section>
-
-<section class="lp-sec" id="fees"><h2>Fees</h2><div class="lp-fee">
-<div><b>15-session programme</b><p class="amt">₹13,500</p><p class="per">₹900 per session · pay as you go</p></div>
-<div class="hl"><span class="tag">Pay upfront and save ₹1,500</span><b style="display:block;margin-top:8px">15 sessions, paid in full</b><p class="amt">₹12,000</p><p class="per">₹800 per session</p></div>
-</div><p class="lp-note">Sessions are 30 minutes, one-to-one, online. The 15 sessions can be spread to suit your schedule. Message us for the first consultation fee and available slots.</p>
-<p style="margin-top:14px"><a class="btn btn-wa" href="{bp.esc(bp.wa(wa_upfront))}" target="_blank" rel="noopener">💬 Ask about the programme on WhatsApp</a></p></section>
-
-{doc_card("Dr. Tanu and the Vocalzz speech therapists work with teens and adults who stammer, using practical techniques and real-life practice. They don't promise a cure; they focus on what helps you speak more easily at work and in daily life.")}
-
-<section class="lp-sec"><h2>How it works</h2><div class="lp-steps">
-<div><i>1</i><b>Message us</b>Tell us your city and what feels hardest when speaking: interviews, calls, meetings or something else.</div>
-<div><i>2</i><b>Online consultation</b>A relaxed video call to understand your stammer, the situations that matter most and your goals.</div>
-<div><i>3</i><b>Your 15-session plan</b>Techniques, practice between sessions and real-situation practice, reviewed with you as you go.</div>
-</div></section>
-
-<section class="lp-sec"><h2>Questions people ask</h2>{bp.faq_html(OS_FAQS)}</section>
-{end("Take the first step today", "Send us your city and your main concern. We reply on WhatsApp 7 days a week.", wa_text)}
-</div>"""
+<div class="os-sw" role="group" aria-label="Language / भाषा"><button type="button" data-set="en" aria-pressed="true">English</button><button type="button" data-set="hi" aria-pressed="false">हिंदी</button></div>
+{_os_lang("en")}
+{_os_lang("hi")}
+</div>
+<script>(function(){{
+var end=new Date("{OS_OFFER_END}");
+if(new Date()>end){{document.querySelectorAll('.os-offer').forEach(function(e){{e.remove();}});document.querySelectorAll('.os-up').forEach(function(e){{e.classList.add('hl');}});}}
+function set(l){{document.querySelectorAll('.os-l').forEach(function(d){{d.hidden=d.getAttribute('data-l')!==l;}});
+document.querySelectorAll('.os-sw button').forEach(function(b){{b.setAttribute('aria-pressed',b.getAttribute('data-set')===l?'true':'false');}});}}
+document.querySelectorAll('.os-sw button').forEach(function(b){{b.addEventListener('click',function(){{set(b.getAttribute('data-set'));}});}});
+var q=new URLSearchParams(location.search).get('lang');if(q==='hi')set('hi');
+}})();</script>"""
 
 
 def build_online_stammering():
     schema = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": "Online stammering therapy for adults",
                "url": f"{bp.SITE}/{OS_SLUG}/", "about": {"@type": "MedicalTherapy", "name": "Stammering therapy"},
-               "provider": bp.CLINIC, "inLanguage": "en-IN"}, bp.faq_schema(OS_FAQS)]
+               "provider": bp.CLINIC, "inLanguage": "en-IN"}, bp.faq_schema(OS_FAQS["en"])]
     bp.page(f"/{OS_SLUG}/", OS_TITLE, OS_DESC,
             [("Home", "/"), ("Stammering Therapy", "/stammering-therapy/"), ("Online for adults", f"/{OS_SLUG}/")],
             online_stammering(), schema)
