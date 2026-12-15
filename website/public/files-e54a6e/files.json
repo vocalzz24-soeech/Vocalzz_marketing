@@ -6,7 +6,9 @@
   "type": "Handbook",
   "lang": "English",
   "size": 1828680,
-  "added": "2026-12-15"
+  "added": "2026-12-15",
+  "map": "stam-handbook",
+  "set": "stam-en"
  },
  {
   "name": "Stammering Practice Book v2 (English)",
@@ -15,7 +17,9 @@
   "type": "Practice Book",
   "lang": "English",
   "size": 743570,
-  "added": "2026-12-15"
+  "added": "2026-12-15",
+  "map": "stam-practice",
+  "set": "stam-en"
  },
  {
   "name": "Stammering Handbook v2 (Hindi)",
@@ -24,7 +28,9 @@
   "type": "Handbook",
   "lang": "Hindi",
   "size": 2198986,
-  "added": "2026-12-15"
+  "added": "2026-12-15",
+  "map": "stam-handbook",
+  "set": "stam-hi"
  },
  {
   "name": "Stammering Practice Book v2 (Hindi)",
@@ -33,7 +39,9 @@
   "type": "Practice Book",
   "lang": "Hindi",
   "size": 868204,
-  "added": "2026-12-15"
+  "added": "2026-12-15",
+  "map": "stam-practice",
+  "set": "stam-hi"
  },
  {
   "name": "Stammering Handbook v2 (Hinglish)",
@@ -42,7 +50,9 @@
   "type": "Handbook",
   "lang": "Hinglish",
   "size": 1850244,
-  "added": "2026-12-15"
+  "added": "2026-12-15",
+  "map": "stam-handbook",
+  "set": "stam-hl"
  },
  {
   "name": "Stammering Practice Book v2 (Hinglish)",
@@ -51,7 +61,9 @@
   "type": "Practice Book",
   "lang": "Hinglish",
   "size": 744733,
-  "added": "2026-12-15"
+  "added": "2026-12-15",
+  "map": "stam-practice",
+  "set": "stam-hl"
  },
  {
   "name": "Free sample: Stammering (English)",

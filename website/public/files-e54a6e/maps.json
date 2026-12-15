@@ -1,0 +1,749 @@
+{
+ "stam-handbook": [
+  {
+   "id": "start",
+   "label": "Start pages",
+   "items": [
+    {
+     "id": "cover",
+     "label": "Cover",
+     "pages": [
+      1
+     ]
+    },
+    {
+     "id": "welcome",
+     "label": "Welcome / how to use",
+     "pages": [
+      2
+     ]
+    },
+    {
+     "id": "contents",
+     "label": "Contents",
+     "pages": [
+      3
+     ]
+    },
+    {
+     "id": "journey",
+     "label": "Your 3-month plan",
+     "pages": [
+      4
+     ]
+    },
+    {
+     "id": "approach",
+     "label": "How the programme works + rating scales",
+     "pages": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week1",
+   "week": 1,
+   "label": "Week 1: Understanding your stammer",
+   "items": [
+    {
+     "id": "w1i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      6
+     ]
+    },
+    {
+     "id": "w1u",
+     "label": "What is stammering, iceberg, myths",
+     "pages": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "id": "a1A",
+     "label": "1A Be a speech detective",
+     "pages": [
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week2",
+   "week": 2,
+   "label": "Week 2: Smooth speech: the basics",
+   "items": [
+    {
+     "id": "w2i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "id": "a2A",
+     "label": "2A Smooth speech at practice speed",
+     "pages": [
+      13,
+      14
+     ]
+    },
+    {
+     "id": "a2B",
+     "label": "2B Easy start for vowel words",
+     "pages": [
+      15,
+      16
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week3",
+   "week": 3,
+   "label": "Week 3: Light touch: tongue and lips",
+   "items": [
+    {
+     "id": "w3i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      17
+     ]
+    },
+    {
+     "id": "a3A",
+     "label": "3A Light touch on T and D",
+     "pages": [
+      18,
+      19
+     ]
+    },
+    {
+     "id": "a3B",
+     "label": "3B Light lips on P, B and M",
+     "pages": [
+      20,
+      21
+     ]
+    },
+    {
+     "id": "a3C",
+     "label": "3C Light touch on K and G",
+     "pages": [
+      22,
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week4",
+   "week": 4,
+   "label": "Week 4: Natural-sounding smooth speech and pauses",
+   "items": [
+    {
+     "id": "w4i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      24
+     ]
+    },
+    {
+     "id": "a4A",
+     "label": "4A From practice speed to natural speech",
+     "pages": [
+      25,
+      26
+     ]
+    },
+    {
+     "id": "a4B",
+     "label": "4B Pauses and phrasing",
+     "pages": [
+      27,
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week5",
+   "week": 5,
+   "label": "Week 5: Your feared sounds and words",
+   "items": [
+    {
+     "id": "w5i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      29
+     ]
+    },
+    {
+     "id": "a5A",
+     "label": "5A Make your sound map",
+     "pages": [
+      30,
+      31
+     ]
+    },
+    {
+     "id": "a5B",
+     "label": "5B Your name and must-say words",
+     "pages": [
+      32,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week6",
+   "week": 6,
+   "label": "Week 6: Getting out of a block",
+   "items": [
+    {
+     "id": "w6i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      34
+     ]
+    },
+    {
+     "id": "a6A",
+     "label": "6A Ease out of a block",
+     "pages": [
+      35,
+      36
+     ]
+    },
+    {
+     "id": "a6B",
+     "label": "6B Pause, redo, and plan ahead",
+     "pages": [
+      37,
+      38
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week7",
+   "week": 7,
+   "label": "Week 7: Facing the fear",
+   "items": [
+    {
+     "id": "w7i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      39
+     ]
+    },
+    {
+     "id": "a7A",
+     "label": "7A Stammer on purpose (easy and calm)",
+     "pages": [
+      40,
+      41
+     ]
+    },
+    {
+     "id": "a7B",
+     "label": "7B Stop avoiding: your fear ladder",
+     "pages": [
+      42,
+      43
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week8",
+   "week": 8,
+   "label": "Week 8: Thoughts and feelings",
+   "items": [
+    {
+     "id": "w8i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      44
+     ]
+    },
+    {
+     "id": "a8A",
+     "label": "8A Thought check",
+     "pages": [
+      45,
+      46
+     ]
+    },
+    {
+     "id": "a8B",
+     "label": "8B Body scan and calm-down",
+     "pages": [
+      47,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week9",
+   "week": 9,
+   "label": "Week 9: Phone calls",
+   "items": [
+    {
+     "id": "w9i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      49
+     ]
+    },
+    {
+     "id": "a9A",
+     "label": "9A Making a phone call",
+     "pages": [
+      50,
+      51
+     ]
+    },
+    {
+     "id": "a9B",
+     "label": "9B Answering calls and voice notes",
+     "pages": [
+      52,
+      53
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week10",
+   "week": 10,
+   "label": "Week 10: Interviews",
+   "items": [
+    {
+     "id": "w10i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      54
+     ]
+    },
+    {
+     "id": "a10A",
+     "label": "10A \u201cTell me about yourself\u201d in 60 seconds",
+     "pages": [
+      55,
+      56
+     ]
+    },
+    {
+     "id": "a10B",
+     "label": "10B Common questions, and talking about your stammer",
+     "pages": [
+      57,
+      58
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week11",
+   "week": 11,
+   "label": "Week 11: Group talks, meetings and presentations",
+   "items": [
+    {
+     "id": "w11i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      59
+     ]
+    },
+    {
+     "id": "a11A",
+     "label": "11A Joining a group discussion",
+     "pages": [
+      60,
+      61
+     ]
+    },
+    {
+     "id": "a11B",
+     "label": "11B Giving a short presentation",
+     "pages": [
+      62,
+      63
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week12",
+   "week": 12,
+   "label": "Week 12: Keeping your progress",
+   "items": [
+    {
+     "id": "w12i",
+     "label": "Week intro and 7-day plan",
+     "pages": [
+      64
+     ]
+    },
+    {
+     "id": "a12A",
+     "label": "12A Your 10-minute daily routine",
+     "pages": [
+      65,
+      66
+     ]
+    },
+    {
+     "id": "a12B",
+     "label": "12B Your setback plan",
+     "pages": [
+      67,
+      68
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "label": "End pages",
+   "items": [
+    {
+     "id": "refs",
+     "label": "Research sources",
+     "pages": [
+      69
+     ]
+    },
+    {
+     "id": "back",
+     "label": "Well done / help",
+     "pages": [
+      70
+     ]
+    }
+   ]
+  }
+ ],
+ "stam-practice": [
+  {
+   "id": "start",
+   "label": "Start pages",
+   "items": [
+    {
+     "id": "cover",
+     "label": "Cover",
+     "pages": [
+      1
+     ]
+    },
+    {
+     "id": "how",
+     "label": "How to use",
+     "pages": [
+      2
+     ]
+    },
+    {
+     "id": "startpt",
+     "label": "My starting point",
+     "pages": [
+      3
+     ]
+    },
+    {
+     "id": "lists",
+     "label": "My lists (sound map, must-say, hiding habits)",
+     "pages": [
+      4
+     ]
+    },
+    {
+     "id": "ladder",
+     "label": "My fear ladder",
+     "pages": [
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week1",
+   "week": 1,
+   "label": "Week 1: Understanding your stammer",
+   "items": [
+    {
+     "id": "log1",
+     "label": "Daily log",
+     "pages": [
+      6
+     ]
+    },
+    {
+     "id": "chk1",
+     "label": "Weekly check",
+     "pages": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week2",
+   "week": 2,
+   "label": "Week 2: Smooth speech: the basics",
+   "items": [
+    {
+     "id": "log2",
+     "label": "Daily log",
+     "pages": [
+      8
+     ]
+    },
+    {
+     "id": "chk2",
+     "label": "Weekly check",
+     "pages": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week3",
+   "week": 3,
+   "label": "Week 3: Light touch: tongue and lips",
+   "items": [
+    {
+     "id": "log3",
+     "label": "Daily log",
+     "pages": [
+      10
+     ]
+    },
+    {
+     "id": "chk3",
+     "label": "Weekly check",
+     "pages": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week4",
+   "week": 4,
+   "label": "Week 4: Natural-sounding smooth speech and pauses",
+   "items": [
+    {
+     "id": "log4",
+     "label": "Daily log",
+     "pages": [
+      12
+     ]
+    },
+    {
+     "id": "chk4",
+     "label": "Weekly check",
+     "pages": [
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week5",
+   "week": 5,
+   "label": "Week 5: Your feared sounds and words",
+   "items": [
+    {
+     "id": "log5",
+     "label": "Daily log",
+     "pages": [
+      14
+     ]
+    },
+    {
+     "id": "chk5",
+     "label": "Weekly check",
+     "pages": [
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week6",
+   "week": 6,
+   "label": "Week 6: Getting out of a block",
+   "items": [
+    {
+     "id": "log6",
+     "label": "Daily log",
+     "pages": [
+      16
+     ]
+    },
+    {
+     "id": "chk6",
+     "label": "Weekly check",
+     "pages": [
+      17
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week7",
+   "week": 7,
+   "label": "Week 7: Facing the fear",
+   "items": [
+    {
+     "id": "log7",
+     "label": "Daily log",
+     "pages": [
+      18
+     ]
+    },
+    {
+     "id": "chk7",
+     "label": "Weekly check",
+     "pages": [
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week8",
+   "week": 8,
+   "label": "Week 8: Thoughts and feelings",
+   "items": [
+    {
+     "id": "log8",
+     "label": "Daily log",
+     "pages": [
+      20
+     ]
+    },
+    {
+     "id": "chk8",
+     "label": "Weekly check",
+     "pages": [
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week9",
+   "week": 9,
+   "label": "Week 9: Phone calls",
+   "items": [
+    {
+     "id": "log9",
+     "label": "Daily log",
+     "pages": [
+      22
+     ]
+    },
+    {
+     "id": "chk9",
+     "label": "Weekly check",
+     "pages": [
+      23
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week10",
+   "week": 10,
+   "label": "Week 10: Interviews",
+   "items": [
+    {
+     "id": "log10",
+     "label": "Daily log",
+     "pages": [
+      24
+     ]
+    },
+    {
+     "id": "chk10",
+     "label": "Weekly check",
+     "pages": [
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week11",
+   "week": 11,
+   "label": "Week 11: Group talks, meetings and presentations",
+   "items": [
+    {
+     "id": "log11",
+     "label": "Daily log",
+     "pages": [
+      26
+     ]
+    },
+    {
+     "id": "chk11",
+     "label": "Weekly check",
+     "pages": [
+      27
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week12",
+   "week": 12,
+   "label": "Week 12: Keeping your progress",
+   "items": [
+    {
+     "id": "log12",
+     "label": "Daily log",
+     "pages": [
+      28
+     ]
+    },
+    {
+     "id": "chk12",
+     "label": "Weekly check",
+     "pages": [
+      29
+     ]
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "label": "End pages",
+   "items": [
+    {
+     "id": "after",
+     "label": "Before vs after",
+     "pages": [
+      30
+     ]
+    },
+    {
+     "id": "plan6",
+     "label": "My 6-month plan + follow-up calls",
+     "pages": [
+      31
+     ]
+    }
+   ]
+  }
+ ]
+}
