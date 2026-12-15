@@ -90,10 +90,24 @@ def journey():
 <div><b>1</b><span>Practice Book to log your daily practice and progress</span></div>
 <div><b>3–4</b><span>follow-up calls for doubts, up to one a month, for 6 months</span></div></div>
 <h2>Your daily practice (15–20 minutes)</h2><div class="daily">
-<div><span class="dm">5 min</span><b>Warm-up</b><p>Belly breathing and easy start on a few words (from Week 2 onwards)</p></div>
+<div><span class="dm">5 min</span><b>Warm-up</b><p>Smooth speech at practice speed on a few sentences (from Week 2 onwards)</p></div>
 <div><span class="dm">10 min</span><b>This week's skill</b><p>Follow the steps on this week's activity pages</p></div>
 <div><span class="dm">5 min</span><b>Real life</b><p>Do the real-life challenge, then write it in your Practice Book</p></div></div>
 <div class="note">💡 <b>Missed a day?</b> No problem. Just continue the next day. Steady practice matters more than perfect practice.</div>'''
+
+
+def approach():
+    return f'''<div class="kicker">Our approach</div><h1>How this programme works, and why</h1>
+<p class="lead">This handbook is based on published research and guidance from speech therapy bodies. It combines three parts:</p>
+<table class="info"><tr><th>Part</th><th>What it is</th><th>What the research says</th></tr>
+<tr><td><b>1. Smooth speech</b><br><span class="sm">Weeks 2–5, then used in every week</span></td><td>A slower, smoother way of speaking (gentle starts, light touches, linked words), made natural step by step</td><td><b>Strongest evidence</b> for adults. Reviews report about half as much stammering on average, and it works online too. Results differ from person to person.</td></tr>
+<tr><td><b>2. Tools for blocks</b><br><span class="sm">Week 6</span></td><td>What to do during and after a block (ease out, pause and redo)</td><td>Helps some people feel more in control. <b>Weaker evidence</b>, so your therapist decides if it suits you.</td></tr>
+<tr><td><b>3. Less fear, less avoiding</b><br><span class="sm">Weeks 7–11</span></td><td>Facing feared words and situations step by step, stammering on purpose, thought work</td><td><b>Smaller studies</b> show less fear and distress. Thought work (CBT) helps worry, and works best alongside smooth speech.</td></tr></table>
+<h2>Your two rating scales (use them every day)</h2>
+<div class="scales"><div><b>Stammering: 1 to 9</b><div class="sc">{''.join(f'<i style="background:{c}">{n}</i>' for n, c in zip(range(1, 10), ("#21a366","#4fb27a","#8cc56a","#c9d14f","#f5c33b","#f59e0b","#ef7a3b","#e65a3f","#e0464a")))}</div><p>1 = no stammering · 9 = extremely severe stammering</p></div>
+<div><b>Naturalness: 1 to 9</b><div class="sc">{''.join(f'<i style="background:{c}">{n}</i>' for n, c in zip(range(1, 10), ("#21a366","#4fb27a","#8cc56a","#c9d14f","#f5c33b","#f59e0b","#ef7a3b","#e65a3f","#e0464a")))}</div><p>1 = sounds completely natural · 9 = very unnatural</p></div></div>
+<p class="sm2">These scales are similar to the ones used in the <b>Camperdown Program</b>, a well-studied adult programme. Rate yourself after practice and after real-life situations. Your therapist will help you match your ratings to theirs.</p>
+<h2>Your goals are yours</h2><div class="note">Some people want to speak more smoothly. Some want to feel less fear. Some want to say everything they want to say, even if they stammer. <b>All of these are good goals.</b> Stammering is not a weakness, and you don't have to “sound perfect” to be a good speaker.</div>'''
 
 
 def info_pages():
@@ -102,7 +116,7 @@ def info_pages():
 {stam_types()}
 <h2>Other things you may notice</h2><div class="ticks">{"".join(f"<span>• {x}</span>" for x in ("Eye blinking or closing", "Head or jaw jerks", "Tapping a foot or hand", "Fillers: “umm”, “actually”", "Switching to another word", "Looking away", "Running out of breath", "Going red or feeling hot"))}</div>
 <h2>Good to know</h2><ul class="facts2">
-<li>About <b>1 in 100 adults</b> stammer. You are far from alone.</li>
+<li>About <b>1 in 100 adults</b> stammer. You are far from alone. Some hide it so well that others never notice (this is called <b>covert</b> or interiorised stammering).</li>
 <li>It often <b>changes day to day</b>: worse when stressed, tired or rushed; easier when relaxed.</li>
 <li>Many people who stammer are fluent when <b>singing</b>, reading together with someone, or talking to a pet.</li>
 <li>It is <b>nobody's fault</b>: not yours, and not your parents'.</li></ul>'''
@@ -110,17 +124,17 @@ def info_pages():
 <p class="lead">Stammering is like an iceberg. People see only a small part. The bigger part is <b>under the water</b>: what you feel, think and do to hide it. This programme works on <b>both parts</b>.</p>
 <div class="ice">{iceberg()}</div>
 <h2>Why does it happen?</h2><table class="info">
-<tr><td><b>The brain's timing</b></td><td>Research shows small differences in how the brain plans and times speech movements. It is <b>not</b> about intelligence.</td></tr>
-<tr><td><b>It often runs in families</b></td><td>Many people who stammer have a relative who stammers or stammered.</td></tr>
-<tr><td><b>It usually starts in childhood</b></td><td>Most often between ages 2 and 5. Some children grow out of it; for others it continues.</td></tr>
+<tr><td><b>The brain's wiring</b></td><td>Brain scans show small differences in the connections between speech areas, mostly on the left side of the brain. This affects the timing of speech movements. It is <b>not</b> about intelligence.</td></tr>
+<tr><td><b>Genes play a big part</b></td><td>It often runs in families. Twin studies suggest genes explain roughly half or more of the risk, and scientists have found some of the genes involved.</td></tr>
+<tr><td><b>It usually starts in childhood</b></td><td>Most often between ages 2 and 5 (on average, before age 3). Most children grow out of it; for some it continues into adult life.</td></tr>
 <tr><td><b>Stress makes it worse, but doesn't cause it</b></td><td>Nerves, hurry and pressure can make it worse on the day. They are not the root cause.</td></tr>
 <tr><td><b>Habits build up over time</b></td><td>Pushing, hiding and avoiding are learned over years. These can be changed with practice.</td></tr></table>'''
     myths = [("People stammer because they are nervous.", "Nerves can make it worse, but they are not the cause."),
              ("Stammering means you are not smart.", "Stammering has nothing to do with intelligence."),
              ("It's caused by bad parenting or a shock.", "It is not caused by parents. It is linked to how the brain times speech."),
-             ("Just slow down / take a deep breath.", "Well-meant, but not enough on its own. Specific tools and practice help more."),
+             ("You need to learn to breathe properly / take a deep breath.", "Breathing is not the cause. Calm breathing may help some people relax, but it does not remove a stammer."),
              ("You can't do jobs that need talking.", "People who stammer work as doctors, teachers, engineers, managers and more."),
-             ("There's a medicine or quick cure.", "There is no proven medicine or quick cure. Speech therapy helps many people.")]
+             ("There's a medicine or quick cure.", "No medicine or quick fix is proven. Speech therapy, including online therapy, helps many adults.")]
     rows = "".join(f'<tr><td class="myth">✗ {m}</td><td class="fact">✓ {f}</td></tr>' for m, f in myths)
     p3 = f'''<div class="kicker">Week 1 · Understand</div><h1>Myths and facts</h1>
 <table class="mf"><tr><th>Myth</th><th>Fact</th></tr>{rows}</table>
@@ -166,6 +180,29 @@ def act_p2(w, a):
 <div class="chal"><span>🎯 Real-life challenge <em>✏️ Log it in your Practice Book, Week {w["n"]}</em></span>{a["challenge"]}</div>'''
 
 
+REFS = [
+ ("Brignell A, et al. (2020). A systematic review of interventions for adults who stutter. <i>Journal of Fluency Disorders</i>.", "pubmed.ncbi.nlm.nih.gov/32438123"),
+ ("O'Brian S, Onslow M, et al. (2003). The Camperdown Program: outcomes of a new prolonged-speech treatment model. <i>JSLHR</i> 46(4).", "pubs.asha.org/doi/10.1044/1092-4388(2003/073)"),
+ ("Camperdown Program Treatment Guide (2024), University of Technology Sydney.", "uts.edu.au"),
+ ("American Speech-Language-Hearing Association (ASHA). Practice Portal: Fluency Disorders.", "asha.org/practice-portal/clinical-topics/fluency-disorders"),
+ ("Yairi E, Ambrose N (2013). Epidemiology of stuttering: 21st century advances. <i>J Fluency Disord</i>.", "pubmed.ncbi.nlm.nih.gov/23773662"),
+ ("Reviews of stuttering genetics and brain imaging (2017–2025), e.g. Pruett et al. 2025, <i>JSLHR</i>.", "pubs.asha.org/doi/10.1044/2025_JSLHR-25-00093"),
+ ("Blomgren M (2013). Behavioral treatments for children and adults who stutter: a review. <i>Psychol Res Behav Manag</i>.", "pmc.ncbi.nlm.nih.gov/articles/PMC3682852"),
+ ("Byrd CT, et al. (2017). Effects of self-disclosure on perceptions of speakers who stutter. <i>AJSLP</i>.", "pubs.asha.org (AJSLP 2017)"),
+ ("Voluntary stuttering: survey of 206 adults (2016). <i>AJSLP</i>.", "pubs.asha.org/doi/full/10.1044/2016_AJSLP-15-0018"),
+ ("Iverach L, Rapee RM (2014). Social anxiety disorder and stuttering: current status and future directions. <i>J Fluency Disord</i>.", "pubmed.ncbi.nlm.nih.gov/24929468"),
+ ("Iverach L, et al. (2018/2021). Social anxiety in adults starting stuttering treatment; maintenance after treatment.", "pmc.ncbi.nlm.nih.gov/articles/PMC8608149"),
+ ("STAMMA (British Stammering Association). Editorial guidelines and Stammering in adults leaflet.", "stamma.org"),
+ ("Royal College of Speech & Language Therapists (2025). Stammering guidance and position statement.", "rcslt.org"),
+]
+
+
+def references():
+    rows = "".join(f'<li>{t}<br><span class="sm">{u}</span></li>' for t, u in REFS)
+    return f'''<div class="kicker">Sources</div><h1>Research behind this handbook</h1>
+<p class="lead sm2">This handbook is general guidance based on the sources below. It does not replace your therapist's advice for you.</p><ol class="refs">{rows}</ol>'''
+
+
 def back_page():
     return f'''<div class="kicker">Well done</div><h1>You've completed 12 weeks</h1>
 <p class="lead">Whatever your progress looks like, you have learned real tools and faced real situations. That takes courage.</p>
@@ -178,7 +215,7 @@ def back_page():
 
 def build_handbook():
     # page plan: cover(1) welcome(2) contents(3) journey(4), then weeks
-    n = 5
+    n = 6
     index, apage, seq = {}, {}, []
     for w in WEEKS:
         index[w["n"]] = n
@@ -190,10 +227,10 @@ def build_handbook():
             apage[a["code"]] = n
             seq.append(("a1", w, a)); seq.append(("a2", w, a)); n += 2
     pages = [cover("Stammering Handbook", "12-week step-by-step practice guide for teens and adults",
-                   "Diagrams only · Shared week by week by your therapist"),
-             shell(welcome(), 2, TAG), shell(contents(index), 3, TAG), shell(journey(), 4, TAG)]
+                   "Version 2 · research-updated · Shared week by week by your therapist"),
+             shell(welcome(), 2, TAG), shell(contents(index), 3, TAG), shell(journey(), 4, TAG), shell(approach(), 5, TAG)]
     infos = info_pages()
-    p = 5
+    p = 6
     for kind, w, a in seq:
         if kind == "intro":
             inner = week_intro(w, apage); cls = "intro"
@@ -204,6 +241,7 @@ def build_handbook():
         else:
             inner = act_p2(w, a); cls = ""
         pages.append(shell(inner, p, TAG, w["n"], cls)); p += 1
+    pages.append(shell(references(), p, TAG)); p += 1
     pages.append(shell(back_page(), p, TAG))
     return pages
 
@@ -241,6 +279,7 @@ def pb_start(title="My starting point", kicker="Before Week 1", after=False):
 <p class="lead">Date: ____________ &nbsp; Fill this in honestly. {"Then compare it with your starting point." if after else "You'll fill in the same page again in Week 12 and compare."}</p>
 <h2>How much do I fear these situations? (circle 0–10)</h2>
 <table class="pt"><tr><th>Situation</th><th>Fear 0–10</th><th>Do I avoid it?</th></tr>{rows}</table>
+<h2>My ratings now (1–9, see Handbook page 5)</h2><p class="sm2">Stammering: ____ &nbsp;&nbsp; Naturalness: ____ &nbsp;&nbsp; How satisfied am I with my speech? (1 = very, 9 = not at all): ____</p>
 <h2>1-minute recording (reading + talking)</h2>
 <table class="pt cnt"><tr><th></th><th>Repeats</th><th>Stretches</th><th>Blocks</th><th>Total</th></tr>
 <tr><td>Reading 1 min</td><td></td><td></td><td></td><td></td></tr><tr><td>Talking 1 min</td><td></td><td></td><td></td><td></td></tr></table>
@@ -270,11 +309,11 @@ def pb_ladder():
 def pb_week(w):
     codes = [a["code"] for a in w["acts"]]
     head_acts = "".join(f"<th>{c}</th>" for c in codes)
-    rows = "".join(f'<tr><td class="d">Day {d}</td><td></td><td></td>{"".join("<td class=box>☐</td>" for _ in codes)}<td class="e">1 2 3 4 5</td><td class="rl"></td></tr>' for d in range(1, 8))
+    rows = "".join(f'<tr><td class="d">Day {d}</td><td></td><td></td>{"".join("<td class=box>☐</td>" for _ in codes)}<td class="e">1 2 3 4 5</td><td class="r9"></td><td class="r9"></td><td class="rl"></td></tr>' for d in range(1, 8))
     names = " · ".join(f'<b>{a["code"]}</b> {a["title"]}' for a in w["acts"])
     log = f'''<div class="kicker">Week {w["n"]} · {w["title"]}</div><h1>Daily log</h1>
 <p class="lead sm2">Activities: {names}</p>
-<table class="pt log"><tr><th>Day</th><th>Date</th><th>Minutes</th>{head_acts}<th>How easy? (circle)</th><th>Real-life try today</th></tr>{rows}</table>
+<table class="pt log"><tr><th>Day</th><th>Date</th><th>Minutes</th>{head_acts}<th>How easy? (circle)</th><th>Stammer 1–9</th><th>Natural 1–9</th><th>Real-life try today</th></tr>{rows}</table>
 <div class="routine"><b>Warm-up done?</b> {"".join(f"<span>Day {d} ☐</span>" for d in range(1, 8))}</div>
 <h2>Questions for my therapist</h2><div class="lines"><div></div><div></div><div></div></div>'''
     special = SPECIAL.get(w["n"], "")
@@ -379,7 +418,7 @@ ul.ready {{ list-style:none; padding:0; margin:1mm 0; font-size:12pt; }} ul.read
 td.yn, td.rag, td.e {{ font-size:9.5pt; color:{GREY}; white-space:nowrap; }}
 table.pt td {{ height:7mm; }} table.cnt td {{ height:8mm; }} table.lad td {{ height:12mm; }}
 table.log td {{ height:15mm; }} table.log td.box {{ text-align:center; font-size:14pt; color:{BLUE}; }} table.log td.e {{ text-align:center; font-size:11pt; letter-spacing:1.2mm; }}
-table.log td.rl {{ width:55mm; }} table.log td.d {{ font-weight:800; color:{DARK}; }}
+table.log td.rl {{ width:55mm; }} table.log td.d {{ font-weight:800; color:{DARK}; white-space:nowrap; }}
 table.wk td:first-child {{ font-weight:700; width:72mm; }} table.sit td:first-child {{ font-weight:700; width:52mm; color:{DARK}; }} table.sit td {{ height:11mm; }}
 .lines div {{ border-bottom:1.5px solid #9fc6ea; height:9mm; }}
 .tbox {{ border:2px dashed {BLUE}; border-radius:12px; height:30mm; }}
@@ -393,6 +432,10 @@ table.wk td:first-child {{ font-weight:700; width:72mm; }} table.sit td:first-ch
 .chal em {{ float:right; font-style:normal; color:{DARK}; font-weight:700; font-size:9.5pt; }}
 table.pt.sm td {{ height:6.5mm; }}
 .page.cover > .cfoot {{ position:absolute !important; bottom:12mm; left:0; right:0; }}
+.scales {{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; }} .scales > div {{ border:2px solid {BLUE}; border-radius:12px; padding:2.5mm 3mm; font-size:11pt; }}
+.scales p {{ margin:1mm 0 0; font-size:9.5pt; color:{GREY}; }} .sc i {{ display:inline-block; width:8.4mm; height:8.4mm; border-radius:6px; color:#fff; font-weight:800; text-align:center; line-height:8.4mm; font-style:normal; margin:1mm .5mm 0 0; }}
+ol.refs {{ font-size:10.3pt; padding-left:6mm; }} ol.refs li {{ margin:2.2mm 0; }}
+table.log td.r9 {{ width:15mm; }}
 .ease b {{ display:block; font-size:20pt; color:{BLUE}; }}
 """
 
@@ -404,8 +447,8 @@ def render(pages, name, title):
 
 
 if __name__ == "__main__":
-    jobs = [render(build_handbook(), "stammering-en-handbook", "Vocalzz Stammering Handbook (English)"),
-            render(build_practice(), "stammering-en-practice-book", "Vocalzz Stammering Practice Book (English)")]
+    jobs = [render(build_handbook(), "stammering-en-handbook-v2", "Vocalzz Stammering Handbook (English)"),
+            render(build_practice(), "stammering-en-practice-book-v2", "Vocalzz Stammering Practice Book (English)")]
     js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();"
           "for(const [h,o] of %s){await p.goto('file://'+h);await p.evaluate(()=>document.fonts.ready);"
           "const over=await p.evaluate(()=>[...document.querySelectorAll('.page')].map((e,i)=>{const f=e.querySelector('footer');if(!f)return [i+1,-99];"

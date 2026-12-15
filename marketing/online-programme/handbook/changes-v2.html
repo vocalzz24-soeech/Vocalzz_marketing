@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stammering handbook v2 changes</title>
+<meta name="claude:search" content="A change log comparing version 1 and version 2 of an English stammering self-practice handbook and practice book. It shows which methods have strong or weak research support, a table of every change with the reason and source, and what still needs a therapist's review. Blue and white report page with evidence bars and a before-and-after table.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a2a);--ink:light-dark(#10202f,#e7f0f9);--mut:light-dark(#5b6b7b,#9fb3c6);--blue:#2f8fdc;--deep:light-dark(#16609f,#7cc0f5);--band:light-dark(#2f8fdc,#123a5e);--soft:light-dark(#eaf4fd,#13283f);--line:light-dark(#cfe3f6,#24405e);--green:#21a366;--amber:#e39a0b;--red:#e0464a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+header{background:var(--band);color:#fff;padding:40px 20px 34px}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header .w{padding:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:300;margin:6px 0 14px}
+header p{max-width:760px;font-size:18px;margin:0 0 6px;opacity:.95}
+.tag{font-weight:600;opacity:.85}
+.ev{background:var(--soft);padding:28px 0}
+.ev h2,section h2{font-size:26px;font-weight:600;color:var(--deep);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 16px}
+.bar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
+.bar b{font-weight:600}.bar small{display:block;color:var(--mut);font-size:14px}
+.track{background:var(--bg);border-radius:8px;height:34px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+section{padding:30px 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0 4px}
+.nums div{border-top:4px solid var(--blue);padding-top:8px}.nums b{font-size:38px;font-weight:800;color:var(--deep);display:block;line-height:1}
+.nums span{color:var(--mut);font-size:15px}
+.scrollnav{display:flex;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);white-space:nowrap}
+.scrollnav a{color:var(--deep);font-weight:600;text-decoration:none}
+@media(min-width:900px){.scrollnav{position:sticky;top:0;background:var(--bg);z-index:2}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;background:var(--blue);color:#fff;padding:9px 10px;font-weight:600}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td.a{font-weight:600;color:var(--deep);white-space:nowrap}
+.old{color:var(--mut)}
+.pill{display:inline-block;border-radius:20px;padding:1px 9px;font-size:13px;font-weight:600;color:#fff}
+.s{background:var(--green)}.m{background:var(--amber)}.f{background:var(--blue)}
+ul.k{padding-left:20px;margin:6px 0}ul.k li{margin:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.box{border:2px solid var(--line);border-radius:14px;padding:16px 18px}
+.box.warn{border-color:var(--amber)}
+ol.src{padding-left:22px}ol.src li{margin:6px 0}ol.src a{color:var(--deep)}
+footer{background:var(--band);color:#fff;padding:20px;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}.bar{grid-template-columns:1fr}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="w">
+<div class="tag">Vocalzz · Stammering Handbook & Practice Book · English</div>
+<h1>Version 2 puts smooth speech at the centre</h1>
+<p>After a research check, the method with the strongest evidence for adults (smooth speech, also called speech restructuring) now leads the programme. Breathing was reduced to a calming aid, weaker methods are labelled honestly, and the facts were corrected and sourced.</p>
+<p><b>Still a draft:</b> Dr. Tanu must review before any client gets it.</p>
+</div></header>
+<nav class="scrollnav scroll"><a href="#evidence">Evidence</a><a href="#changes">All changes</a><a href="#same">Kept the same</a><a href="#review">For Dr. Tanu</a><a href="#sources">Sources</a></nav>
+
+<div class="ev" id="evidence"><div class="w">
+<h2>How strong is the research behind each part?</h2>
+<p class="lead">My summary of what the sources say for adults who stammer. Longer bar = stronger support. Not a score from any study.</p>
+<div id="bars"></div>
+<div class="nums">
+<div><b>50–57%</b><span>average drop in stammering with smooth speech methods (review of adult trials, 2020)</span></div>
+<div><b>≈ 3 in 10</b><span>adults starting stammering therapy also had social anxiety (clinical sample)</span></div>
+<div><b>20–70%</b><span>reported range of adults with some return of stammering after therapy</span></div>
+<div><b>≈ 1%</b><span>of adults stammer (ASHA: 0.81%, including hidden stammering)</span></div>
+</div></div></div>
+
+<section id="changes"><div class="w">
+<h2>Every change, version 1 → version 2</h2>
+<p class="lead">Handbook went from 68 to 70 pages; Practice Book stays at 31 pages.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Where</th><th>Version 1</th><th>Version 2</th><th>Why</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></section>
+
+<section id="same" style="background:var(--soft)"><div class="w two">
+<div><h2>Kept the same</h2><ul class="k">
+<li>12 weeks, 2-page activity format (understand it / do it), diagrams only, no faces</li>
+<li>Light touch on T/D, P/B/M, K/G (Week 3): part of smooth speech, so now better supported</li>
+<li>Pauses and phrasing, feared-word map, your name, phone calls, interviews, groups, presentations</li>
+<li>Fear ladder and avoidance work (Week 7), thought check (Week 8)</li>
+<li>Blue and white style, logo, watermark, "Licensed to" line on every page</li>
+</ul></div>
+<div><h2>Research gaps I found</h2><ul class="k">
+<li>No Hindi-language adult stammering therapy research found (AIISH work found is in Kannada)</li>
+<li>Block tools (ease-out, redo): little outcome research in adults; one study found they did not change how listeners saw the speaker</li>
+<li>Stammering on purpose and avoidance reduction: small studies and theses, no large trials</li>
+<li>I read summaries and abstracts, not every full paper</li>
+</ul></div>
+</div></section>
+
+<section id="review"><div class="w">
+<h2>What Dr. Tanu should check first</h2>
+<div class="two">
+<div class="box warn"><b>Method fit</b><ul class="k">
+<li>Is smooth speech how she teaches adults? Week 2A asks clients to copy <b>her</b> model recording from a session</li>
+<li>Should Week 6 (block tools) stay, be optional, or go?</li>
+<li>Does she want the 1–9 stammering and naturalness self-ratings used daily?</li></ul></div>
+<div class="box warn"><b>Safety and wording</b><ul class="k">
+<li>Stammering on purpose (7A) and telling interviewers (10B): approve wording</li>
+<li>Week 1 facts and the myths table</li>
+<li>"Stop if" advice on each activity, since clients practise alone</li></ul></div>
+</div></div></section>
+
+<section id="sources" style="background:var(--soft)"><div class="w">
+<h2>Sources used</h2>
+<ol class="src" id="src"></ol>
+</div></section>
+<footer><div class="w">Vocalzz Speech &amp; Audio · Draft for internal review · 15 Dec 2026</div></footer>
+
+<script>
+{
+const bars=[["Smooth speech (speech restructuring)","Weeks 2–5, used in all weeks",90,"var(--green)","Strong: reviews of trials"],
+["Thought work (CBT) for worry","Week 8",60,"var(--blue)","Helps worry, not the stammer itself"],
+["Stammering on purpose, less avoiding","Week 7",45,"var(--amber)","Promising: small studies"],
+["Telling listeners (self-disclosure)","Week 10B",45,"var(--amber)","Listener studies, small"],
+["Block tools (ease-out, redo)","Week 6",25,"var(--red)","Weak: little outcome data"],
+["Breathing exercises","Now a calming aid only",15,"var(--red)","Not a fix for stammering"]];
+document.getElementById('bars').innerHTML=bars.map(b=>`<div class="bar"><div><b>${b[0]}</b><small>${b[1]}</small></div><div class="track"><div class="fill" style="width:${b[2]}%;background:${b[3]}">${b[4]}</div></div></div>`).join('');
+const P={s:'<span class="pill s">Stronger method</span>',m:'<span class="pill m">Honesty / caution</span>',f:'<span class="pill f">Fact fix</span>'};
+const rows=[
+["New page 5","Approach","No page explaining the method","\"How this programme works, and why\": 3 parts with the evidence for each, two 1–9 rating scales, and \"your goals are yours\"","Adult reviews: smooth speech has the strongest support; RCSLT/STAMMA: goals beyond fluency","s"],
+["Week 2","Title & goal","Breathing and easy start","Smooth speech: the basics (learn the pattern at practice speed)","Speech restructuring has the strongest evidence for adults (Brignell 2020; Camperdown)","s"],
+["Week 2A","Activity","Calm belly breathing, taught as a speaking skill","Replaced by \"Smooth speech at practice speed\": copy the therapist's model, record, rate 1–9, practise daily with a partner","STAMMA lists \"learn to breathe properly\" as a myth; Camperdown uses a model, self-rating and a practice partner","s"],
+["Week 2B","Step 1","Take a calm belly breath","Breathe in normally; no big breath needed","Deep-breath advice has no long-term benefit (STAMMA)","m"],
+["Week 4","Title & 4A","Slow, smooth speech: \"slow down\" and link words","\"From practice speed to natural speech\": 3 speed steps, move up only when stammering stays 1–3, then work on naturalness 1–3","Camperdown programme shapes speech to sound natural, using severity and naturalness scales","s"],
+["Week 6","6A & 6B","Block tools taught as core skills","Same tools, with a note: helps some people; weaker evidence; therapist decides","Little adult outcome data; 2023 study: no change in listener view (Blomgren; J Fluency Disord)","m"],
+["Week 7A","Stammering on purpose","Easy repeats on any word","Copy your own type of stammer, but easy; practise in real life; may take several tries to feel the benefit; therapist introduces it first","Survey of 206 adults (AJSLP 2016); MSU study on desensitisation","s"],
+["Week 8A","Note","General note to seek help if very low","Adds: about 3 in 10 adults starting therapy have strong social anxiety; CBT helps worry, not the stammer, so use it with smooth speech","Iverach & Rapee 2014; clinical sample of 275 adults; CBT trials","m"],
+["Week 8B","Breathing step","3 slow belly breaths","3 calm breaths, labelled as calming the body, not a fix for stammering","STAMMA: breathing may help some relax, does not remove a stammer","m"],
+["Week 10B","Telling the interviewer","Your choice, try it in a mock","Adds what studies found: listeners often rated speakers who disclosed as friendlier and more confident; most adults who stammer disclose in interviews","Byrd et al. 2017 (AJSLP); McGill et al. survey","s"],
+["Week 12","Why it matters","Ups and downs are normal","Adds: many adults find some stammering returns; worry is a big risk; regular practice and follow-up support help","Relapse reviews (20–70%); 24-month follow-up study","s"],
+["Week 12A","Daily routine","2 min belly breathing + easy start","2 min smooth speech at practice speed + rate it","Keeps the strongest method in daily practice","s"],
+["Week 1","Facts","\"About 1 in 100 adults\"","Same, plus hidden (covert) stammering explained","ASHA: 0.81% of adults, incl. 0.28% covert","f"],
+["Week 1","Why it happens","\"Brain timing\"; \"runs in families\"; \"starts 2–5\"","Brain connection differences (left side); genes explain roughly half or more of the risk; usually starts 2–5, on average before 3; most children grow out of it","Yairi & Ambrose 2013; genetics and imaging reviews 2017–2025","f"],
+["Week 1","Myths","\"Just slow down / take a deep breath\"","\"You need to learn to breathe properly\" is a myth; calm breathing may help relaxing but doesn't remove a stammer","STAMMA editorial guidelines","f"],
+["Week 1","Myths","\"No proven medicine or quick cure\"","No medicine or quick fix is proven; speech therapy, including online, helps many adults","Telehealth smooth speech was non-inferior to in-clinic (review)","f"],
+["Week 1","Wording","\"Fixing starts next week\"","\"Changing starts next week\" (neutral wording)","STAMMA/RCSLT language guidance","m"],
+["New page 69","References","None","13 sources listed in the book","Honesty and checking","f"],
+["Practice Book","Daily log & start page","How easy 1–5 only","Adds daily Stammering 1–9 and Naturalness 1–9 columns, plus a starting rating and \"how satisfied am I\"","Camperdown-style self-rating; current guide uses client satisfaction","s"]];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('rows').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td class="a">${esc(r[0])}<br><small>${esc(r[1])}</small></td><td class="old">${esc(r[2])}</td><td>${esc(r[3])}<br>${P[r[5]]}</td><td>${esc(r[4])}</td></tr>`).join('');
+const src=[["Brignell et al. 2020, systematic review of interventions for adults who stutter","https://pubmed.ncbi.nlm.nih.gov/32438123/"],
+["O'Brian et al. 2003, The Camperdown Program outcomes (JSLHR)","https://pubs.asha.org/doi/10.1044/1092-4388(2003/073)"],
+["Camperdown Program Treatment Guide 2024 (UTS)","https://uts.edu.au/sites/default/files/2024-07/Camperdown%20Program%20Treatment%20Guide%202024-07-02.pdf"],
+["ASHA Practice Portal: Fluency Disorders","https://www.asha.org/practice-portal/clinical-topics/fluency-disorders/"],
+["Yairi & Ambrose 2013, Epidemiology of stuttering","https://pubmed.ncbi.nlm.nih.gov/23773662/"],
+["Genetics and neural basis review (JSLHR 2025)","https://pubs.asha.org/doi/10.1044/2025_JSLHR-25-00093"],
+["Blomgren 2013, behavioural treatments review","https://pmc.ncbi.nlm.nih.gov/articles/PMC3682852"],
+["Listener perceptions of stuttering modification techniques (J Fluency Disord 2023)","https://stuttering.okstate.edu/images/2023_DeNardo_Tetnowski_et_al_Listener_perceptions_of_stuttering_and_stuttering_modification_techniques_JFD.pdf"],
+["Voluntary stuttering: survey of 206 adults (AJSLP 2016)","https://pubs.asha.org/doi/full/10.1044/2016_AJSLP-15-0018"],
+["Voluntary stuttering and desensitisation (MSU study)","https://d.lib.msu.edu/etd/52195"],
+["Byrd et al. 2017, self-disclosure and listener perceptions","https://pdxscholar.library.pdx.edu/sphr_fac/18"],
+["Self-disclosure in job interviews, self-report study","https://pmc.ncbi.nlm.nih.gov/articles/PMC7641011"],
+["Iverach & Rapee 2014, social anxiety and stuttering","https://pubmed.ncbi.nlm.nih.gov/24929468/"],
+["Social anxiety and maintenance after treatment","https://pmc.ncbi.nlm.nih.gov/articles/PMC8608149/"],
+["STAMMA editorial guidelines","https://stamma.org/about-stammering/editorial-guidelines"],
+["STAMMA: Stammering in adults leaflet 2024","https://stamma.org/sites/default/files/2024-10/Stammering%20in%20adults%20leaflet%202024.pdf"],
+["RCSLT stammering guidance (Oct 2025)","https://www.rcslt.org/members/clinical-guidance/stammering-and-cluttering/stammering-guidance/"],
+["AIISH Mysuru: stammering public information","https://aiishmysore.in/public-education/communication-disorder/stuttering"]];
+document.getElementById('src').innerHTML=src.map(s=>`<li><a href="${s[1]}">${esc(s[0])}</a></li>`).join('');
+}
+</script>
+</body></html>
