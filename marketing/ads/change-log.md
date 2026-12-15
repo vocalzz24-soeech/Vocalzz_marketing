@@ -63,3 +63,6 @@
 - 14 Dec owner: ~3 real enquiries 13–14 Dec (Google counted 2, both new-pages arm). First recovery after the 13 Dec funds top-up.
 - 15 Dec daily check: 14 Dec ₹1,075 / 307 impr / 44 clicks / CPC ₹24 / 1 click-to-call (new arm) + 3 directions; vs 13 Dec ₹392 / 62 / 11 / ₹36 / 1 WhatsApp. Budget-lost 39–48% (both arms spend ~₹600 each). Greater Noida 28 clicks ₹580 0 leads ('best speech therapist in greater noida' 11 clicks ₹225). Funds likely nearly out. Block suggestions: 'learning hub', 'agra'.
 - 15 Dec experiment snapshot (12–15 Dec, cache): NEW 246 impr / 35 clicks / ₹946 / website 19 / map 14 / dir 2 / leads 2; OLD 194 / 35 / ₹928 / website 15 / map 15 / dir 5 / leads 0. Greater Noida both arms 37 clicks ₹835 (45% of spend), 0 WhatsApp/call leads.
+
+## 15 Dec 2026: negatives added to BOTH arms (owner approved, exception to test-first: irrelevant searches)
+- "learning hub" (PHRASE, competitor name, ₹35 on 14 Dec), agra (BROAD, other city, ₹38 on 12 Dec). Main 24534307196 + trial 24622515794: "Added 2" each.
