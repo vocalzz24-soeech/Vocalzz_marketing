@@ -29,8 +29,10 @@ member team across Application Support, DBA and Infrastructure that supports 15+
   within a 15–30 minute SLA.
 - **Team building & performance management:** hiring, shift rosters, capacity planning, goal setting, coaching and
   performance reviews, building a team that delivers consistently and improves every quarter.
+- **Delivery quality, SOPs & SOWs:** design and continuously improve the quality of delivery; write and refine SOPs
+  and SOWs, take them through review, and get them approved by the client.
 - **Performance delivery & governance:** SLA and KPI governance through Power BI dashboards, release governance with
-  go/no-go decisions, budgets, SOWs, SOPs and risk registers.
+  go/no-go decisions, budgets and risk registers.
 
 Recognised with Coforge's **Best Performer Award (2025)** and as **Highest-Rated Employee (2025)** for delivery and client
 feedback. An earlier career in client account management (Morgan Stanley, BNY Mellon, Société Générale) and marketing
