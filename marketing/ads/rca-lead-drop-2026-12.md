@@ -115,3 +115,10 @@ Website clicks 89 (Nov) -> 141 (Dec). Google WhatsApp/call taps ~11 each period 
 - Zero-action keywords ₹1,149 (29%): speech therapist noida ₹434/13, late-talker research (child not talking, 2 yr old not talking, speech delay treatment) ₹428/15, speech therapy noida ₹151/5, speech therapist near me ₹136/5.
 - Best value: speech therapy near me ₹341/11/14.5 actions; OT near me ₹123/6/7; speech therapy for child ₹158/5/4.5.
 - Impression share 36–43% (1–7 Dec) → 45–57% (8–13 Dec); abs-top 10–12% → 13–31%.
+
+## 15 Dec: Greater Noida click bursts (hour + search term + location by day)
+- Bursts (≥4 GN clicks in one hour): 7 Dec 16h 7, 9 Dec 11h 4 & 19h 4, 11 Dec 18h 5 (₹206), 12 Dec 11h 4, 14 Dec 14h 7 & 17h 12, 15 Dec 11h 8 → ~51 clicks, ~₹1,005 (~39% of GN Dec spend), 0 WhatsApp/call leads. Before 30 Nov max 3/hour.
+- Burst days line up with "best speech therapist in greater noida" (7 Dec 6, 11 Dec 4 ₹169, 14 Dec 11 ₹225) and "speech therapy in greater noida" (14 Dec 7).
+- Burst clicks mostly carry NO location: 14 Dec 28 GN clicks, only 5 with a PIN; 15 Dec 11h 8 clicks, none located. Dec overall 30 of 126 GN clicks located (24%).
+- Clarity 13–15 Dec: 16 visits to GN pages vs ~41 GN ad clicks in the same days → many clicks never show as a page visit.
+- Reading (likely, not proven): repeat/automated or low-quality clicks concentrated in bursts on GN; Google's invalid filter caught only some (Dec 5.8%).
