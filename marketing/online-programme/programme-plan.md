@@ -92,3 +92,9 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - Built v1 Handbook (70 pages) + Practice Book (31 pages) for Voice and Clear Sounds, each in English, Hindi and Hinglish (12 PDFs).
 - Published on the hidden files page vocalzz.com/files-e54a6e/ with weekly-pack and page-picking support.
 - Before any client gets them: Dr. Tanu checks content; a native Hindi reader proofreads the Hindi books.
+
+## Owner decisions on the judge's verdict (15 Dec 2026)
+- ACCEPTED: judge plan (marketing/online-programme/debate-verdict-2026-12-15.md): ₹200/day, month-1 cap ₹6,000, expect ~2–3 clients in month 1 (estimate), stop/scale rules as written.
+- Offer ₹11,500 runs 20 Dec – 5 Jan; owner may extend.
+- Next experiment after launch = Hindi-belt states. Night 12–5 am window: NOT to be tested (owner: "not the timing for sure").
+- Launch gates still to meet: page prices fixed + Hindi switch, privacy/terms, tracking, Noida campaign untouched; no payments before Dr. Tanu's handbook review.

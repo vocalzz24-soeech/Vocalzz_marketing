@@ -76,3 +76,6 @@ Risk of A: ₹100/day + tiny city set starves the test, looks like failure, cede
 10. Tracking: booking-app log + source tag + stages (enquiry→assessment→paid); same-evening reply with EN/HI/Hinglish templates; search terms every 2 days.
 11. Launch ~20 Dec only if gates met; no payments before Dr. Tanu's handbook review.
 Owner decisions: (a) 5–6 clients/month vs ₹6,000 cap conflict; (b) run ₹11,500 offer or not; (c) order of next experiments (Hindi-belt states, night window, mini-site).
+
+## Owner decisions (15 Dec)
+(a) Accepts ₹6,000 month-1 cap (~2–3 clients). (b) ₹11,500 offer 20 Dec–5 Jan, may extend. (c) Next experiment: Hindi-belt states; night window dropped.
