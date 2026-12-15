@@ -83,3 +83,6 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - Pre-loaded: 6 stammering v2 books (EN/HI/HL) + 9 free samples.
 - 15 Dec: hidden file page on the website: vocalzz.com/files-e54a6e/ (noindex, not linked). Files in website/public/files-e54a6e/docs,
   list in files.json. To add a file: copy it into docs/ and add one entry to files.json, then deploy.
+- 15 Dec: file page now has "Weekly pack for a client" (pick language + weeks → one PDF of Handbook + Practice Book pages)
+  and "Choose pages" per book (tick weeks/activities or type page numbers). Trimming runs in the browser (pdf-lib, loaded only on click).
+  Page map: files-e54a6e/maps.json (same layout for EN/HI/HL). Rebuild maps.json if the books' page order changes.
