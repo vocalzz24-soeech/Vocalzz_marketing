@@ -61,3 +61,25 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - Build: `python3 website/drafts/build_online_pages.py` (text in website/drafts/online_pages_content.py; tools come from the feature lab)
 - Owner rule: when the owner says "commit", rebuild with base "online" (`python3 website/drafts/build_online_pages.py online`), giving vocalzz.com/online/stammering/ etc., then merge to the live branch.
 - Before real ads: add conversion tracking, own Privacy/Terms page in the new style, translate the text inside the tools.
+
+## Stammering books, English edition (15 Dec 2026) — DRAFT, Dr. Tanu to check
+- Handbook: handbook/books/stammering-en-handbook.pdf (68 pages, A4). 12 weeks, 24 activities, each 2 pages (understand it + do it).
+- Practice Book: handbook/books/stammering-en-practice-book.pdf (31 pages, printable). Starting point, lists, fear ladder, daily log + weekly check per week, before vs after, 6-month plan.
+- Build: `NODE_PATH=$(npm root -g) python3 marketing/online-programme/handbook/build_stam_en.py` (text in stam_en_content.py, drawings in book_art.py).
+- Still to do: Dr. Tanu review; Hindi and Hinglish editions; Voice and Clear Sounds books; personalised name per client; split into weekly PDFs for sharing.
+- v2 (15 Dec, research-updated): stammering-en-handbook-v2.pdf (70 pages) and stammering-en-practice-book-v2.pdf. Smooth speech (speech restructuring) is now the core method; breathing only a calming aid; block tools and voluntary stammering labelled with their evidence; facts sourced; References page. Change log: handbook/changes-v2.html (artifact "Stammering handbook v2 changes"). v1 PDFs kept for comparison.
+
+## Stammering books v2: Hindi and Hinglish (15 Dec 2026)
+- Built: books/stammering-hi-handbook-v2.pdf (70 pages), stammering-hi-practice-book-v2.pdf (31),
+  stammering-hl-handbook-v2.pdf (70), stammering-hl-practice-book-v2.pdf (31). Same method and pages as English v2.
+- Hindi uses Hindi practice words (दस, टीम, पानी, बस, काम, गंगा…); English interview lines kept where Indian interviews use English.
+  Hinglish mixes Roman Hindi with English interview lines.
+- Builder: build_stam.py [en hi hl]; text in stam_ui.py (front pages, Practice Book) and stam_{en,hi,hl}_content.py (weeks).
+- Before any client gets them: a fluent Hindi reader proofreads Hindi; Dr. Tanu checks all three.
+
+## File library (15 Dec 2026)
+- Private page: https://claude.ai/artifact/2k91XB77n39xe1688jGaeY (source: marketing/online-programme/file-library/index.html).
+- Upload, tag (topic, type, language), filter, download, delete. Holds PDFs, images, video, CSV/text up to 32 MB; not Word/Excel.
+- Pre-loaded: 6 stammering v2 books (EN/HI/HL) + 9 free samples.
+- 15 Dec: hidden file page on the website: vocalzz.com/files-e54a6e/ (noindex, not linked). Files in website/public/files-e54a6e/docs,
+  list in files.json. To add a file: copy it into docs/ and add one entry to files.json, then deploy.
