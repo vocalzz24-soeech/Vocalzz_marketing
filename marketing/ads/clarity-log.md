@@ -22,3 +22,5 @@ Review: 13–14 Dec (call-back requests in booking app, outbound-click % vs 16% 
 - Smart events: outbound click 9 sessions (~18%; 9 Dec 16%), contact us 1.
 - Entry pages: / 15, GN-a 9, GN 7, speech-language-therapy 5, -a 4, adults 4. Exit: / 13, GN-a 8, GN 7, SLT 6, SLT-a 4, adults 4 → Greater Noida pages: 16 entries, 15 exits there.
 - Performance 85/100 (8 views): LCP 2.9 s; homepage LCP 4.4 s and INP 740 ms (poor: slow tap response); services 80; child-not-talking 88; SLT 88.
+- 15 Dec heatmap /speech-therapy-greater-noida/ (new design, last 3 days, 17 views): only 2 taps in total: 1 on the H1 heading (non-link, dead tap at ~0:02), 1 on a footer link (Privacy notice). ZERO taps on WhatsApp / Call / floating WhatsApp. Rating-chip dead-tap theory NOT confirmed. GN visitors read and leave without tapping anything.
+- Note: /lab-1d1a72/ "Page not found" = 39 visits in 3 days (hidden preview page from another session; not patients; inflates totals).
