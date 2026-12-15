@@ -76,3 +76,8 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
   Hinglish mixes Roman Hindi with English interview lines.
 - Builder: build_stam.py [en hi hl]; text in stam_ui.py (front pages, Practice Book) and stam_{en,hi,hl}_content.py (weeks).
 - Before any client gets them: a fluent Hindi reader proofreads Hindi; Dr. Tanu checks all three.
+
+## File library (15 Dec 2026)
+- Private page: https://claude.ai/artifact/2k91XB77n39xe1688jGaeY (source: marketing/online-programme/file-library/index.html).
+- Upload, tag (topic, type, language), filter, download, delete. Holds PDFs, images, video, CSV/text up to 32 MB; not Word/Excel.
+- Pre-loaded: 6 stammering v2 books (EN/HI/HL) + 9 free samples.
