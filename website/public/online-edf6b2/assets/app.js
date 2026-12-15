@@ -19,9 +19,14 @@ async function mic(){if(MIC)return MIC;if(!navigator.mediaDevices||!navigator.me
  ac.createMediaStreamSource(st).connect(an);MIC={st,ac,an,buf:new Float32Array(2048),fb:new Uint8Array(an.frequencyBinCount)};return MIC}
 function micOff(){if(MIC){MIC.st.getTracks().forEach(t=>t.stop());try{MIC.ac.close()}catch(e){}MIC=null}}
 function rms(){const m=MIC;if(!m)return 0;m.an.getFloatTimeDomainData(m.buf);let r=0;for(const v of m.buf)r+=v*v;return Math.sqrt(r/m.buf.length)}
-function pitch(){const m=MIC;if(!m)return 0;const b=m.buf;m.an.getFloatTimeDomainData(b);let r=0;for(const v of b)r+=v*v;if(Math.sqrt(r/b.length)<.01)return 0;
- const sr=m.ac.sampleRate,lo=Math.floor(sr/400),hi=Math.min(Math.floor(sr/60),b.length-200);let best=0,bo=-1,e0=0;for(let i=0;i<b.length;i++)e0+=b[i]*b[i];
- for(let o=lo;o<hi;o++){let c=0;for(let i=0;i<b.length-o;i+=2)c+=b[i]*b[i+o];if(c>best){best=c;bo=o}}return bo>0&&best/(e0/2)>.3?sr/bo:0}
+/* pitch by the YIN method (de Cheveigné & Kawahara 2002): fewer octave mistakes than plain autocorrelation */
+function pitch(){const m=MIC;if(!m)return 0;const b=m.buf;m.an.getFloatTimeDomainData(b);let r=0;for(const v of b)r+=v*v;if(Math.sqrt(r/b.length)<.008)return 0;
+ const sr=m.ac.sampleRate,tMin=Math.floor(sr/400),tMax=Math.min(Math.floor(sr/60),b.length>>1),Wn=b.length-tMax;const d=new Float32Array(tMax+1);
+ for(let t=1;t<=tMax;t++){let s=0;for(let j=0;j<Wn;j+=2){const q=b[j]-b[j+t];s+=q*q}d[t]=s}
+ let run=0,tau=-1,bestV=1,bestT=-1;const c=new Float32Array(tMax+1);c[0]=1;for(let t=1;t<=tMax;t++){run+=d[t];c[t]=run?d[t]*t/run:1}
+ for(let t=tMin;t<=tMax;t++){if(c[t]<bestV){bestV=c[t];bestT=t}if(c[t]<.15){while(t+1<=tMax&&c[t+1]<c[t])t++;tau=t;break}}
+ if(tau<0){if(bestV<.3)tau=bestT;else return 0}
+ const x0=c[tau-1]??c[tau],x2=c[tau+1]??c[tau],den=x0+x2-2*c[tau],sh=den?(x0-x2)/(2*den):0;return sr/(tau+(Math.abs(sh)<1?sh:0))}
 const micMsg=e=>e&&e.name==="NotAllowedError"?"Microphone permission was blocked. Allow it in the browser's site settings and tap again.":"Microphone isn't available here. Open the page on vocalzz.com in Chrome or Safari.";
 
 
@@ -109,27 +114,80 @@ D.ladder=el=>{const items=["Ordering food","Saying my name","Answering in class"
   el.querySelector("#sl").href=WA+encodeURIComponent("[Online Programme · Fear ladder] My ladder (easy → hard): "+order.join(" → ")+". My city: ");draw()};
  el.querySelector("#rs").onclick=()=>{order=[];stk.innerHTML="";draw()};draw()};
 
-D.meters=el=>{el.innerHTML=`<div class="row" id="mm"><button class="chip on" data-m="line">Pitch line</button><button class="chip" data-m="game">Target game</button><button class="chip" data-m="loud">Loudness</button></div>
- <div class="row" style="margin-top:10px"><button class="btn pri" id="mic">🎙 Start microphone</button><span id="rd" style="color:var(--mut)"></span></div>
- <label id="zl" style="display:none;margin-top:8px;color:var(--mut);font-size:14px">Target pitch <input type="range" id="zt" min="80" max="300" value="120" style="accent-color:var(--cyan);vertical-align:middle"> <b id="ztv">120 Hz</b> (± 10%)</label>
- <canvas id="cv" width="720" height="340" style="margin-top:10px;background:#071c36"></canvas>`;
- const c=el.querySelector("#cv"),x=c.getContext("2d"),W=720,H=340,rd=el.querySelector("#rd"),zt=el.querySelector("#zt");let mode="line",hist=[],val=0,lvl=0,inz=0,tot=0,last=0;
- zt.oninput=()=>{el.querySelector("#ztv").textContent=zt.value+" Hz";inz=0;tot=0};
- el.querySelector("#mm").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;mode=b.dataset.m;hist=[];inz=0;tot=0;el.querySelector("#zl").style.display=mode==="game"?"block":"none";el.querySelectorAll("#mm .chip").forEach(q=>q.classList.toggle("on",q===b))};
- el.querySelector("#mic").onclick=async function(){try{await mic();this.textContent="● Listening";this.disabled=true}catch(e){rd.textContent=micMsg(e)}};
- const y=hz=>H-24-(Math.log2(hz/60)/Math.log2(400/60))*(H-48);
- loop(()=>{const a2=acc();x.clearRect(0,0,W,H);x.font="12px Inter,sans-serif";
-  if(!MIC){x.fillStyle="#9fc6ee";x.font="600 18px Inter,sans-serif";x.textAlign="center";x.fillText("Tap “Start microphone”, then hum or speak",W/2,H/2);x.textAlign="left";return}
-  if(mode==="line"||mode==="game"){const hz=pitch();if(hz)last=hz;
-   x.strokeStyle="rgba(127,211,255,.12)";x.fillStyle="rgba(127,211,255,.6)";[80,120,160,220,300].forEach(h=>{x.beginPath();x.moveTo(50,y(h));x.lineTo(W,y(h));x.stroke();x.fillText(h+" Hz",4,y(h)+4)});
-   if(mode==="line"){hist.push(hz);if(hist.length>220)hist.shift();x.strokeStyle=a2;x.lineWidth=4;x.shadowColor=a2;x.shadowBlur=14;x.beginPath();let pen=false;
-    hist.forEach((h,i)=>{const px=50+i*((W-60)/220);if(h){pen?x.lineTo(px,y(h)):x.moveTo(px,y(h));pen=true}else pen=false});x.stroke();x.shadowBlur=0;rd.textContent=hz?"Your pitch: "+Math.round(hz)+" Hz":"Listening… hum or speak"}
-   else{const t=+zt.value,lo=t*.9,hi=t*1.1;x.fillStyle="rgba(47,227,154,.15)";x.fillRect(50,y(hi),W-50,y(lo)-y(hi));x.fillStyle="#2fe39a";x.fillText("Target zone",56,y(hi)-6);
-    if(hz){val=val?val+(hz-val)*.3:hz;tot++;const ok=val>=lo&&val<=hi;if(ok)inz++;x.fillStyle=ok?"#2fe39a":a2;x.shadowColor=x.fillStyle;x.shadowBlur=24;x.beginPath();x.arc(W/2,y(Math.max(62,Math.min(390,val))),18,0,7);x.fill();x.shadowBlur=0}
-    rd.textContent=tot?"In the zone: "+Math.round(inz/tot*100)+"% of the time":"Hum steadily to move the dot"}}
-  else{const r=rms(),db=20*Math.log10(r+1e-6);lvl+=((Math.max(0,Math.min(1,(db+55)/45)))-lvl)*.2;const bw=W-80,g=x.createLinearGradient(40,0,40+bw,0);g.addColorStop(0,"#2fe39a");g.addColorStop(.6,a2);g.addColorStop(1,"#ff5c63");
-   x.fillStyle="rgba(255,255,255,.06)";x.fillRect(40,H/2-30,bw,60);x.fillStyle=g;x.fillRect(40,H/2-30,bw*lvl,60);x.fillStyle="#cfeaff";x.font="700 16px Inter,sans-serif";x.fillText("Too soft",40,H/2+60);x.fillText("Good",40+bw*.45,H/2+60);x.fillText("Loud",40+bw*.88,H/2+60);
-   rd.textContent=lvl<.25?"Too soft":lvl<.8?"Good speaking level":"Loud"}})};
+D.meters=el=>{
+ const RANGES={m:{l:"Usual men's range",lo:85,hi:180,avg:115},f:{l:"Usual women's range",lo:165,hi:255,avg:199}};
+ const HOW={pitch:{t:"Pitch: how high or low your voice is",s:["Tap <b>Start microphone</b> and allow it.","Say a long <b>“aaaa”</b> for 3 seconds in your normal voice. Then count <b>1 to 10</b>.","Watch the line: <b>higher on the screen = higher voice</b>.","The green band is the usual speaking range. Pick men's or women's range below."],c:[["#2fe39a","Inside the usual range"],["#ffb547","Higher than usual"],["#5cc8ff","Lower than usual"]]},
+  game:{t:"Steady hum game: hold your voice on target",s:["Tap <b>Start microphone</b>.","Hum <b>“mmm”</b> gently on one note. The ball shows your voice.","Keep the ball <b>inside the green band</b>. It glows when you are on target.","Use <b>−</b> / <b>+</b> to move the target, or <b>Use my voice</b> to set it to your last hum."],c:[["#2fe39a","On target"],["#ffb547","Too high"],["#5cc8ff","Too low"]]},
+  loud:{t:"Loudness: how strong your voice is",s:["Tap <b>Start microphone</b>, then stay <b>quiet for 2 seconds</b> while it measures your room.","Count <b>1 to 10</b> in your normal voice, about an arm's length from the phone.","Aim for the <b>green zone</b>. Grey = too soft, red = very loud.","For a soft voice: breathe in, sit tall, and push to green <b>without straining</b>."],c:[["#64748b","Too soft"],["#2fe39a","Good speaking level"],["#ff5c63","Very loud"]]}};
+ el.innerHTML=`<div class="vm-modes" id="mm">${[["pitch","1","Pitch","How high or low"],["game","2","Hum game","Hold a steady note"],["loud","3","Loudness","How strong"]].map(([k,n,a,b],i)=>`<button class="vm-mode${i?"":" on"}" data-m="${k}"><i>${n}</i><b>${a}</b><small>${b}</small></button>`).join("")}</div>
+ <div class="vm-grid"><div class="vm-how" id="vh"></div><div>
+ <div class="row"><button class="btn pri" id="mic">🎙 Start microphone</button><button class="chip" id="rst">↺ Reset</button></div>
+ <div class="row vm-opt" id="vo"></div>
+ <div class="vm-big"><span class="vm-num" id="vn">–</span><span class="vm-say" id="vs">Tap “Start microphone”</span></div>
+ <canvas id="cv" width="720" height="360" style="background:#061a33;margin-top:8px"></canvas>
+ <div class="vm-stats" id="vst"></div>
+ <p class="vm-note">For practice only, not a test or diagnosis. Background noise and phone mics change the numbers a little.</p></div></div>`;
+ const c=el.querySelector("#cv"),x=c.getContext("2d"),W=720,H=c.clientWidth&&c.clientWidth<600?520:360;c.height=H;
+ const $=s=>el.querySelector(s),vn=$("#vn"),vs=$("#vs");
+ let mode="pitch",rk="m",tr=[],med=[],sm=0,stats=[],tgt=115,held=0,best=0,heldStart=0,lastHum=0,noise=null,calib=[],calStart=0,lv=0,ltr=[];
+ const y=hz=>{const a=Math.log(60),b=Math.log(400);return H-30-(Math.log(Math.max(60,Math.min(400,hz)))-a)/(b-a)*(H-60)};
+ function how(){const h=HOW[mode];$("#vh").innerHTML=`<h4>${h.t}</h4><ol>${h.s.map(s=>`<li>${s}</li>`).join("")}</ol><div class="vm-key">${h.c.map(([col,l])=>`<span><i style="background:${col}"></i>${l}</span>`).join("")}</div>`;
+  $("#vo").innerHTML=mode==="loud"?"":`<span class="vm-lab">Compare with:</span>${Object.entries(RANGES).map(([k,r])=>`<button class="chip${k===rk?" on":""}" data-r="${k}">${r.l} <small>${r.lo}–${r.hi} Hz</small></button>`).join("")}`+(mode==="game"?`<span class="vm-lab">Target:</span><button class="chip" data-t="-10">−</button><b id="tv">${Math.round(tgt)} Hz</b><button class="chip" data-t="10">+</button><button class="chip" data-t="me">Use my voice</button>`:"")}
+ function reset(){tr=[];med=[];sm=0;stats=[];held=0;best=0;heldStart=0;ltr=[];noise=null;calib=[];calStart=0;$("#vst").innerHTML=""}
+ $("#mm").onclick=e=>{const b=e.target.closest(".vm-mode");if(!b)return;mode=b.dataset.m;el.querySelectorAll(".vm-mode").forEach(q=>q.classList.toggle("on",q===b));reset();how()};
+ $("#vo").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.r){rk=b.dataset.r;tgt=RANGES[rk].avg;reset();how()}
+  else if(b.dataset.t==="me"){if(lastHum)tgt=lastHum;best=0;how()}else if(b.dataset.t){tgt=Math.max(70,Math.min(380,tgt+ +b.dataset.t));best=0;how()}};
+ $("#rst").onclick=reset;
+ $("#mic").onclick=async function(){try{await mic();this.textContent="● Listening";this.disabled=true;reset()}catch(e){vs.textContent=micMsg(e)}};
+ how();
+ let fr=0;
+ loop(now=>{x.clearRect(0,0,W,H);
+  if(!MIC){x.fillStyle="#9fc6ee";x.font="600 20px Inter,sans-serif";x.textAlign="center";x.fillText("Tap “Start microphone” to begin",W/2,H/2);x.textAlign="left";return}
+  if(mode==="loud")return loud(now);
+  // ---- pitch (smoothed: median of the last 5 readings, ignore single jumps) ----
+  let hz=0;if(fr++%2===0){hz=pitch();if(hz){med.push(hz);if(med.length>5)med.shift()}else med=[]}else hz=sm?1:0;
+  if(med.length>=3){const s=[...med].sort((a,b)=>a-b),m=s[s.length>>1];sm=sm?sm+(m-sm)*.35:m}else if(!hz)sm=0;
+  const R=RANGES[rk],cz=v=>v>R.hi?"#ffb547":v<R.lo?"#5cc8ff":"#2fe39a";
+  // grid + band
+  x.font="16px Inter,sans-serif";x.fillStyle="#9fc6ee";[80,100,150,200,250,300].forEach(h=>{x.strokeStyle="rgba(127,211,255,.10)";x.beginPath();x.moveTo(58,y(h));x.lineTo(W,y(h));x.stroke();x.fillText(h+"",14,y(h)+5)});
+  x.fillStyle="#cfe6ff";x.font="700 17px Inter,sans-serif";x.fillText("▲ higher voice",8,22);x.fillText("▼ lower voice",8,H-8);x.font="13px Inter,sans-serif";x.fillText("Hz",20,44);
+  if(mode==="pitch"){
+   x.fillStyle="rgba(47,227,154,.13)";x.fillRect(58,y(R.hi),W-58,y(R.lo)-y(R.hi));x.strokeStyle="rgba(47,227,154,.6)";x.setLineDash([6,5]);x.strokeRect(59,y(R.hi),W-60,y(R.lo)-y(R.hi));x.setLineDash([]);
+   x.fillStyle="#2fe39a";x.font="800 21px Inter,sans-serif";x.textAlign="right";x.fillText(R.l,W-12,y(R.hi)+26);x.textAlign="left";
+   tr.push(sm||0);if(tr.length>300)tr.shift();const dx=(W-70)/300;x.lineWidth=5;x.lineCap="round";
+   for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i];if(!a||!b)continue;x.strokeStyle=cz(b);x.shadowColor=x.strokeStyle;x.shadowBlur=10;x.beginPath();x.moveTo(60+(i-1)*dx,y(a));x.lineTo(60+i*dx,y(b));x.stroke()}
+   x.shadowBlur=0;
+   if(sm){stats.push(sm);if(stats.length>3000)stats.shift();x.fillStyle=cz(sm);x.beginPath();x.arc(60+(tr.length-1)*dx,y(sm),9,0,7);x.fill();
+    vn.textContent=Math.round(sm)+" Hz";vn.style.color=cz(sm);vs.textContent=sm>R.hi?"Higher than the "+R.l.toLowerCase():sm<R.lo?"Lower than the "+R.l.toLowerCase():"Inside the "+R.l.toLowerCase()+" ✓"}
+   else{vn.textContent="–";vn.style.color="";vs.textContent="Listening… say “aaaa” or count 1 to 10"}
+   if(stats.length>20){const s=[...stats].sort((a,b)=>a-b),q=p=>Math.round(s[Math.floor(p*(s.length-1))]),avg=Math.round(s.reduce((a,b)=>a+b,0)/s.length),inb=Math.round(s.filter(v=>v>=R.lo&&v<=R.hi).length/s.length*100);
+    $("#vst").innerHTML=`<span>Average <b style="color:${cz(avg)}">${avg} Hz</b></span><span>Lowest <b>${q(.05)} Hz</b></span><span>Highest <b>${q(.95)} Hz</b></span><span>In the green band <b>${inb}%</b></span>`}}
+  else{ // ---- hum game ----
+   const lo=tgt*.93,hi=tgt*1.07,cx=W/2;x.fillStyle="rgba(47,227,154,.16)";x.fillRect(58,y(hi),W-58,y(lo)-y(hi));x.strokeStyle="#2fe39a";x.lineWidth=2;x.strokeRect(59,y(hi),W-60,y(lo)-y(hi));
+   x.fillStyle="#2fe39a";x.font="800 21px Inter,sans-serif";x.fillText("Target "+Math.round(tgt)+" Hz",70,y(hi)-8);
+   if(sm){lastHum=Math.round(sm);const on=sm>=lo&&sm<=hi,col=on?"#2fe39a":sm>hi?"#ffb547":"#5cc8ff";
+    if(on){if(!heldStart)heldStart=now;held=(now-heldStart)/1000;best=Math.max(best,held)}else{heldStart=0;held=0}
+    const r=on?26+4*Math.sin(now/120):22;x.fillStyle=col;x.shadowColor=col;x.shadowBlur=on?40:18;x.beginPath();x.arc(cx,y(sm),r,0,7);x.fill();x.shadowBlur=0;
+    x.fillStyle=col;x.font="800 24px Inter,sans-serif";x.textAlign="center";x.fillText(on?"On target!":sm>hi?"▼ go a little lower":"▲ go a little higher",cx,y(sm)+(y(sm)>H/2?-40:52));x.textAlign="left";
+    vn.textContent=Math.round(sm)+" Hz";vn.style.color=col;vs.textContent=on?"Hold it… steady breath":sm>hi?"A little lower":"A little higher"}
+   else{heldStart=0;held=0;vn.textContent="–";vn.style.color="";vs.textContent="Hum “mmm” on one steady note"}
+   $("#vst").innerHTML=`<span>Held on target <b style="color:#2fe39a">${held.toFixed(1)} s</b></span><span>Best <b>${best.toFixed(1)} s</b></span><span>Goal <b>5 s</b> ${best>=5?"✓":""}</span>`}});
+ function loud(now){const r=rms(),db=20*Math.log10(r+1e-7);
+  if(noise===null){if(!calStart)calStart=now;calib.push(db);const left=Math.max(0,2-(now-calStart)/1000);
+   x.fillStyle="#cfe6ff";x.font="700 22px Inter,sans-serif";x.textAlign="center";x.fillText("Stay quiet… measuring your room ("+left.toFixed(1)+" s)",W/2,H/2);x.textAlign="left";vn.textContent="🤫";vn.style.color="";vs.textContent="Stay quiet for 2 seconds";
+   if(left<=0){const s=calib.sort((a,b)=>a-b);noise=s[Math.floor(s.length*.5)]}return}
+  const above=Math.max(0,db-noise);lv+=(above-lv)*.25;const SOFT=12,LOUD=32,MAX=45,col=lv<SOFT?"#64748b":lv>LOUD?"#ff5c63":"#2fe39a";
+  // big horizontal meter with zones
+  const X0=40,BW=W-80,Y0=40,BH=70,px=v=>X0+Math.min(1,v/MAX)*BW;
+  [[0,SOFT,"rgba(100,116,139,.35)","Too soft"],[SOFT,LOUD,"rgba(47,227,154,.25)","Good"],[LOUD,MAX,"rgba(255,92,99,.25)","Very loud"]].forEach(([a,b,f,l])=>{x.fillStyle=f;x.fillRect(px(a),Y0,px(b)-px(a),BH);x.fillStyle="#cfe6ff";x.font="800 21px Inter,sans-serif";x.textAlign="center";x.fillText(l,(px(a)+px(b))/2,Y0+BH+28)});
+  x.fillStyle=col;x.shadowColor=col;x.shadowBlur=20;x.fillRect(X0,Y0+14,px(lv)-X0,BH-28);x.shadowBlur=0;x.fillStyle="#fff";x.fillRect(px(lv)-2,Y0-6,4,BH+12);x.textAlign="left";
+  // trace of the last ~10 s
+  ltr.push(lv);if(ltr.length>300)ltr.shift();const T0=Y0+BH+52,TH=H-T0-14,ty=v=>T0+TH-Math.min(1,v/MAX)*TH,dx=(W-80)/300;
+  x.fillStyle="rgba(47,227,154,.10)";x.fillRect(X0,ty(LOUD),BW,ty(SOFT)-ty(LOUD));x.fillStyle="#9fc6ee";x.font="16px Inter,sans-serif";x.fillText("Your last 10 seconds",X0,T0+2);
+  x.lineWidth=3;for(let i=1;i<ltr.length;i++){const v=ltr[i];x.strokeStyle=v<SOFT?"#64748b":v>LOUD?"#ff5c63":"#2fe39a";x.beginPath();x.moveTo(X0+(i-1)*dx,ty(ltr[i-1]));x.lineTo(X0+i*dx,ty(v));x.stroke()}
+  vn.textContent=Math.round(lv)+" dB";vn.style.color=col;vs.textContent=lv<4?"Silence… count 1 to 10":lv<SOFT?"Too soft: breathe in and speak up":lv>LOUD?"Very loud: ease off a little":"Good speaking level ✓";
+  const sp=ltr.filter(v=>v>=4);if(sp.length>20){const g=Math.round(sp.filter(v=>v>=SOFT&&v<=LOUD).length/sp.length*100);$("#vst").innerHTML=`<span>Room noise measured ✓</span><span>Time in green <b style="color:#2fe39a">${g}%</b></span><span><small>dB = how much louder than your room</small></span>`}}
+};
 
 D.xray=el=>{
  const SND={
