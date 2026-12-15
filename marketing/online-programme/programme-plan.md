@@ -68,3 +68,11 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - Build: `NODE_PATH=$(npm root -g) python3 marketing/online-programme/handbook/build_stam_en.py` (text in stam_en_content.py, drawings in book_art.py).
 - Still to do: Dr. Tanu review; Hindi and Hinglish editions; Voice and Clear Sounds books; personalised name per client; split into weekly PDFs for sharing.
 - v2 (15 Dec, research-updated): stammering-en-handbook-v2.pdf (70 pages) and stammering-en-practice-book-v2.pdf. Smooth speech (speech restructuring) is now the core method; breathing only a calming aid; block tools and voluntary stammering labelled with their evidence; facts sourced; References page. Change log: handbook/changes-v2.html (artifact "Stammering handbook v2 changes"). v1 PDFs kept for comparison.
+
+## Stammering books v2: Hindi and Hinglish (15 Dec 2026)
+- Built: books/stammering-hi-handbook-v2.pdf (70 pages), stammering-hi-practice-book-v2.pdf (31),
+  stammering-hl-handbook-v2.pdf (70), stammering-hl-practice-book-v2.pdf (31). Same method and pages as English v2.
+- Hindi uses Hindi practice words (दस, टीम, पानी, बस, काम, गंगा…); English interview lines kept where Indian interviews use English.
+  Hinglish mixes Roman Hindi with English interview lines.
+- Builder: build_stam.py [en hi hl]; text in stam_ui.py (front pages, Practice Book) and stam_{en,hi,hl}_content.py (weeks).
+- Before any client gets them: a fluent Hindi reader proofreads Hindi; Dr. Tanu checks all three.

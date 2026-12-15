@@ -34,6 +34,32 @@ def zig(x, y, col=RED, n=3):
 
 ZOOM = "0 60 170 110"
 
+LBLS = {
+ "en": dict(types=[("Repetition", "b-b-b-ball", "The sound or word comes again and again"), ("Prolongation", "sssssun", "The sound gets stretched"),
+                   ("Block", "— — ball", "No sound comes. Air feels stuck")],
+            ice=["What people SEE", "repeats · stretches · blocks", "What you FEEL and DO inside:", "fear of certain words · shame · worry",
+                 "switching words · avoiding calls", "staying quiet in meetings", "“What will they think of me?”"],
+            smooth="My-name-is-Ra-hul", rush="MynameisRahul!", pause="pause", slow="slow", fast="fast", stuck="stuck", ease="ease out",
+            stop="PAUSE", ladder=("Name", "Shop", "Phone", "Interview")),
+ "hi": dict(types=[("दोहराना", "ब-ब-बस", "आवाज़ या शब्द बार-बार आता है"), ("खिंचना", "सssssब", "आवाज़ लंबी खिंच जाती है"),
+                   ("अटकना (ब्लॉक)", "— — बस", "आवाज़ नहीं निकलती। हवा रुकी लगती है")],
+            ice=["लोग जो देखते हैं", "दोहराना · खिंचना · अटकना", "अंदर आप जो महसूस करते और करते हैं:", "कुछ शब्दों का डर · शर्म · चिंता",
+                 "शब्द बदलना · कॉल से बचना", "मीटिंग में चुप रहना", "“लोग मेरे बारे में क्या सोचेंगे?”"],
+            smooth="मेरा-नाम-है-रा-हुल", rush="मेरानामहैराहुल!", pause="रुकें", slow="धीमा", fast="तेज़", stuck="अटके", ease="धीरे निकलें",
+            stop="रुकें", ladder=("नाम", "दुकान", "फ़ोन", "इंटरव्यू")),
+ "hl": dict(types=[("Repetition (dohrana)", "b-b-b-bus", "Sound ya word baar-baar aata hai"), ("Stretch (khinchna)", "sssssab", "Sound lamba khinch jaata hai"),
+                   ("Block (atakna)", "— — bus", "Awaaz nahi nikalti. Hawa ruki lagti hai")],
+            ice=["Log jo DEKHTE hain", "repeat · stretch · block", "Andar aap jo FEEL aur KARTE ho:", "kuch words ka darr · sharam · tension",
+                 "word badalna · call avoid karna", "meeting mein chup rehna", "“Log mere baare mein kya sochenge?”"],
+            smooth="Mera-naam-hai-Ra-hul", rush="MeranaamhaiRahul!", pause="pause", slow="slow", fast="fast", stuck="atke", ease="dheere niklo",
+            stop="PAUSE", ladder=("Naam", "Dukaan", "Phone", "Interview")),
+}
+LBL = dict(LBLS["en"])
+
+
+def set_lang(L):
+    LBL.clear(); LBL.update(LBLS[L])
+
 
 # ---------------------------------------------------------------- mouth
 def tongue_hard(lbl=None, zoom=False):
@@ -145,9 +171,7 @@ def thermo(level, label=None):
 # ---------------------------------------------------------------- speech pictures
 def stam_types():
     """Three kinds of stammering."""
-    cards = [("Repetition", "b-b-b-ball", "The sound or word comes again and again", "bounce"),
-             ("Prolongation", "sssssun", "The sound gets stretched", "stretch"),
-             ("Block", "— — ball", "No sound comes. Air feels stuck", "block")]
+    cards = [t + (k,) for t, k in zip(LBL["types"], ("bounce", "stretch", "block"))]
     out = []
     for name, ex, d, kind in cards:
         b = ""
@@ -171,10 +195,9 @@ def iceberg():
          f'<path d="M0,70 Q70,62 140,70 T280,70 T420,70 T560,70" fill="none" stroke="{BLUE}" stroke-width="3"/>'
          f'<path d="M200,8 L360,8 L390,70 L170,70 Z" fill="#fff" stroke="{DARK}" stroke-width="3"/>'
          f'<path d="M210,70 L350,70 L470,290 L90,290 Z" fill="#eef6fd" stroke="{DARK}" stroke-width="3"/>')
-    b += txt(280, 46, "What people SEE", 15, DARK, w=800)
-    b += txt(450, 34, "repeats · stretches · blocks", 13, INK)
-    lines = ["What you FEEL and DO inside:", "fear of certain words · shame · worry",
-             "switching words · avoiding calls", "staying quiet in meetings", "“What will they think of me?”"]
+    b += txt(280, 46, LBL["ice"][0], 15, DARK, w=800)
+    b += txt(470, 34, LBL["ice"][1], 13, INK)
+    lines = LBL["ice"][2:]
     for i, l in enumerate(lines):
         b += txt(280, 110 + i * 32, l, 16 if i == 0 else 14, DARK if i == 0 else INK, w=800 if i == 0 else 600)
     return svg("0 0 560 300", b)
@@ -183,12 +206,12 @@ def iceberg():
 def stretch_line(smooth=True):
     if smooth:
         b = f'<path d="M10,70 C60,40 110,40 160,60 S260,80 310,56 S400,40 440,60" fill="none" stroke="{GREEN}" stroke-width="6" stroke-linecap="round"/>'
-        b += txt(225, 108, "My-name-is-Ra-hul", 22, DARK, w=800)
+        b += txt(225, 108, LBL["smooth"], 22, DARK, w=800)
     else:
         b = ""
         for i, x in enumerate(range(10, 430, 36)):
             b += f'<path d="M{x},{70 - (i % 2) * 34} L{x+18},{36 + (i % 2) * 34}" stroke="{RED}" stroke-width="5" stroke-linecap="round"/>'
-        b += txt(225, 108, "MynameisRahul!", 22, RED, w=800)
+        b += txt(225, 108, LBL["rush"], 22, RED, w=800)
     return svg("0 0 450 120", b)
 
 
@@ -201,7 +224,7 @@ def phrase_blocks(words, col=BLUE):
         x += wd
         if i < len(words) - 1:
             b += f'<text x="{x+14}" y="50" font-size="22" font-weight="800" fill="{AMBER}" text-anchor="middle">/</text>'
-            b += txt(x + 14, 84, "pause", 11, GREY, w=600)
+            b += txt(x + 14, 84, LBL["pause"], 11, GREY, w=600)
             x += 28
     return svg(f"0 0 {x+6} 92", b)
 
@@ -215,7 +238,7 @@ def speed_gauge(level, label=""):
         b += f'<path d="M{x0:.1f},{y0:.1f} A80,80 0 0 1 {x1:.1f},{y1:.1f}" fill="none" stroke="{col}" stroke-width="18"/>'
     a = math.pi * (1 - level / 10)
     b += f'<line x1="100" y1="100" x2="{100+64*math.cos(a):.1f}" y2="{100-64*math.sin(a):.1f}" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="8" fill="{INK}"/>'
-    b += txt(30, 120, "slow", 12, GREY, w=600) + txt(170, 120, "fast", 12, GREY, w=600)
+    b += txt(30, 120, LBL["slow"], 12, GREY, w=600) + txt(170, 120, LBL["fast"], 12, GREY, w=600)
     if label:
         b += txt(100, 140, label, 14, DARK)
     return svg("0 0 200 146", b)
@@ -284,7 +307,8 @@ def record_icon():
     return svg("0 0 170 110", b)
 
 
-def ladder_icon(steps=("Name", "Shop", "Phone", "Interview")):
+def ladder_icon(steps=None):
+    steps = steps or LBL["ladder"]
     b = f'<path d="M20,104 V6 M70,104 V6" stroke="{DARK}" stroke-width="5"/>'
     for i, s in enumerate(steps):
         y = 94 - i * 26
@@ -293,7 +317,7 @@ def ladder_icon(steps=("Name", "Shop", "Phone", "Interview")):
 
 
 def stop_icon():
-    b = f'<polygon points="60,10 110,10 140,40 140,80 110,108 60,108 30,80 30,40" fill="{RED}"/>' + txt(85, 66, "PAUSE", 20, "#fff", w=800)
+    b = f'<polygon points="60,10 110,10 140,40 140,80 110,108 60,108 30,80 30,40" fill="{RED}"/>' + txt(85, 66, LBL["stop"], 20, "#fff", w=800)
     return svg("0 0 170 118", b)
 
 
@@ -304,7 +328,7 @@ def check_icon(t="✓"):
 def slide_icon():
     b = f'<path d="M12,26 H50" stroke="{RED}" stroke-width="10" stroke-linecap="round"/>'
     b += f'<path d="M50,26 C80,26 90,84 160,84" fill="none" stroke="{GREEN}" stroke-width="6" stroke-dasharray="8 6" marker-end="url(#ar)"/>'
-    b += txt(40, 60, "stuck", 13, RED) + txt(120, 70, "ease out", 13, GREEN)
+    b += txt(40, 60, LBL["stuck"], 13, RED) + txt(120, 70, LBL["ease"], 13, GREEN)
     return svg("0 0 170 110", b)
 
 
