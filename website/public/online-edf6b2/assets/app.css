@@ -250,3 +250,6 @@ footer b{color:var(--ink)}footer a{color:var(--cyan)}
 @media(max-width:420px){.tile{transform:scale(.88)}}
 
 .tx-cap{margin:0 0 8px;font-size:14.5px;color:#cfe3f7}.tx-key{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13.5px;color:#cfe3f7}.tx-key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}.tx-key i.ring{background:none;border:3px solid;border-radius:50%;width:10px;height:10px}.tx-key i.dash{height:0;border-top:3px dashed #7fd3ff;border-radius:0;width:20px;vertical-align:3px}
+
+@media(max-width:600px){#stage{padding:10px}#stage #mo{width:calc(100% + 8px)!important;margin:0 -4px}.tx-cap{font-size:13.5px}}
+.tx-rot{display:none;font-size:13px;color:#9fc6ee;align-self:center}.tx-full{position:fixed!important;inset:0;z-index:9999;background:#05152b;padding:12px!important;overflow:auto;min-height:0!important}.tx-full .two{grid-template-columns:1fr!important}.tx-full #mo{width:100%!important;max-height:calc(100vh - 150px);margin:0!important}.tx-full .tx-rot{display:inline}.tx-full .tx-cap{display:none}

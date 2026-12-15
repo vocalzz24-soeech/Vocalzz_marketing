@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tongue explorer: realistic preview</title>
+<style>
+:root{--bg:#06162b;--card:#0b2443;--txt:#e8f3ff;--mut:#9fc6ee;--pri:#2f8fe8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 14px 40px}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 16px;font-size:14.5px}
+.card{background:var(--card);border:1px solid #1d4470;border-radius:18px;padding:14px;margin-bottom:18px}.card h2{font-size:17px;margin:0 0 10px}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#12335a;color:var(--txt);border:1px solid #2a5688;border-radius:999px;padding:8px 15px;font:700 15px inherit;font-family:inherit;cursor:pointer}.chip.on{background:var(--pri);border-color:var(--pri)}
+.explain{font-size:16px;margin:12px 0 0}.explain b{color:#7fd3ff}
+.pic{background:linear-gradient(#f4f8fc,#e6eef7);border-radius:14px;width:100%;display:block}
+.cap{margin:0 0 8px;font-size:14.5px;color:#cfe3f7}.names{margin-top:8px}
+.tl{font:700 15px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px}
+</style></head><body><div class="wrap">
+<h1>Tongue explorer: realistic preview</h1>
+<p class="sub">Preview only, not on the website. Compare it with the labelled version on the website now (Stammering page → Speech Lab → Tongue). Tap a sound, then switch between Light contact and Hard press.</p>
+<div class="card"><h2>New: realistic, no labels</h2><div class="two"><div><p class="cap">👄 Side view of the mouth, as if the head is cut in half.</p><div id="newpic"></div>
+<div class="row names"><button class="chip" id="nm">👁 Show names</button></div></div>
+<div><div class="row" id="snd"></div><div class="row" style="margin-top:8px" id="md"><button class="chip" data-m="bad">✗ Hard press</button><button class="chip on" data-m="ok">✓ Light contact</button></div><p class="explain" id="ex"></p></div></div></div>
+</div>
+<script>
+const P={rest:{tip:[66,142],m:[132,132],b:[132,152,196]},
+ T:{l:"T / D",tip:[80,99],m:[128,128],b:[128,148,190],c:[80,99],ok:"Tongue tip <b>taps lightly</b> behind the top teeth, then lets go. Air keeps flowing.",bad:"Tongue <b>presses hard</b>. Air gets stuck: a block."},
+ P:{l:"त / द",tip:[63,110],m:[126,126],b:[126,146,188],c:[62,110],ok:"Hindi त, द: tip <b>touches lightly</b> on the back of the top teeth.",bad:"Tip <b>pushes hard</b> on the teeth. Jaw tightens."},
+ R:{l:"ट / ड",tip:[100,90],m:[124,124],b:[124,144,186],c:[100,89],ok:"Hindi ट, ड: tip lifts <b>further back</b> with a soft touch.",bad:"Tip <b>jams</b> into the roof."},
+ K:{l:"K / G",tip:[66,140],m:[130,112],b:[88,104,170],c:[205,90],ok:"The <b>back</b> of the tongue touches the soft roof gently.",bad:"Back of the tongue <b>locks</b>: a stuck throat feeling."},
+ S:{l:"S",tip:[74,110],m:[120,120],b:[120,140,184],c:[79,103],air:2,ok:"Tip <b>close to</b> the ridge, not touching. Thin air flows.",bad:"Tongue <b>squeezes</b> the ridge. No air, the S gets stuck."}};
+const tp=(p,h)=>{const[tx,ty]=p.tip;let m=p.m.slice(),b=p.b.slice();if(h){m=m.map(v=>v-16);b=b.map((v,i)=>i<2?v-10:v)}return[64,214,64,184,tx-8,ty+18,tx,ty,tx+14,ty-6,110,m[0],160,m[1],205,b[0],232,b[1],236,b[2]]};
+const pd=a=>`M${a[0]},${a[1]} C${a[2]},${a[3]} ${a[4]},${a[5]} ${a[6]},${a[7]} C${a[8]},${a[9]} ${a[10]},${a[11]} ${a[12]},${a[13]} C${a[14]},${a[15]} ${a[16]},${a[17]} ${a[18]},${a[19]} L236,262 L64,262 Z`;
+const L=(tx,ty,x,y,t,anc)=>`<line x1="${tx}" y1="${ty}" x2="${x}" y2="${y}" stroke="#244a73" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="3" fill="#244a73"/><text x="${tx+(anc==="start"?4:-4)}" y="${ty+5}" text-anchor="${anc||"end"}" class="tl" fill="#123a63">${t}</text>`;
+document.getElementById("newpic").innerHTML=`<svg class="pic" id="mo" viewBox="-60 -20 400 282">
+<defs>
+ <linearGradient id="skin" x1="0" x2="1"><stop offset="0" stop-color="#f6cfb3"/><stop offset="1" stop-color="#eab896"/></linearGradient>
+ <linearGradient id="flesh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b3a6"/><stop offset="1" stop-color="#e79c8f"/></linearGradient>
+ <radialGradient id="tong" cx=".45" cy=".25" r=".9"><stop offset="0" stop-color="#ff9aa6"/><stop offset=".55" stop-color="#ec5f73"/><stop offset="1" stop-color="#c8394f"/></radialGradient>
+ <linearGradient id="lip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9575d"/><stop offset="1" stop-color="#e58a88"/></linearGradient>
+ <linearGradient id="tooth" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e8ee"/></linearGradient>
+ <linearGradient id="cav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a2a33"/><stop offset="1" stop-color="#4d1820"/></linearGradient>
+ <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1e88e5"/></marker>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#5a2a2a" flood-opacity=".35"/></filter>
+</defs>
+<!-- head, cut in half (skin outside, flesh inside) -->
+<path d="M66,-20 L340,-20 L340,262 L92,262 C86,246 70,232 50,224 C32,217 20,206 18,192 C16,180 20,170 26,162 C18,160 10,152 11,143 C12,138 15,136 19,135 L18,116 C12,112 8,105 9,99 C10,93 13,89 15,87 C6,84 -8,76 -9,66 C-10,58 -3,53 5,47 C22,34 44,8 52,-20 Z" fill="url(#skin)" stroke="#c98d6a" stroke-width="2.5"/>
+<path d="M58,-20 L340,-20 L340,262 L84,262 C80,240 66,226 52,222 L36,200 L40,160 L56,150 L56,98 L52,60 C56,30 58,0 58,-20 Z" fill="url(#flesh)"/>
+<!-- nose air passage -->
+<path d="M4,70 C14,74 30,66 56,58 C100,44 190,40 238,58 L250,72 L236,74 C232,80 228,84 222,86 C210,78 170,70 120,76 C96,79 76,84 62,88 C44,84 22,82 8,80 Z" fill="#b8636c" opacity=".55"/>
+<!-- hard palate bone -->
+<path d="M60,93 C70,88 78,87 84,90 C108,78 166,70 206,80 L206,88 C166,79 106,86 82,98 C76,94 70,95 62,100 Z" fill="#f1e4cb" stroke="#d8c49f"/>
+<!-- inside of mouth and throat (air) -->
+<path d="M17,116 L50,116 L50,99 L62,99 C70,94 76,93 82,97 C105,84 165,76 205,86 C222,92 228,108 224,124 L228,126 C234,120 238,100 238,74 L252,72 L252,262 L64,262 L64,150 L50,138 L18,138 Z" fill="url(#cav)"/>
+<!-- soft palate (hangs at the back) -->
+<path d="M204,80 C224,86 232,104 228,126 C222,130 216,124 216,116 C216,104 212,94 204,88 Z" fill="#e98f86" stroke="#c96a62"/>
+<!-- back wall of throat -->
+<path d="M252,60 C258,120 256,200 252,262 L340,262 L340,60 Z" fill="url(#flesh)"/>
+<path d="M252,60 C258,120 256,200 252,262" fill="none" stroke="#c97a70" stroke-width="2"/>
+<!-- tongue -->
+<path id="tg" fill="url(#tong)" stroke="#a52a40" stroke-width="2" filter="url(#sh)"/>
+<path id="tgh" fill="none" stroke="#ffd0d7" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<!-- gums -->
+<path d="M48,86 C54,82 64,84 68,92 L64,100 L52,100 Z" fill="#e7787d"/><path d="M50,150 L64,150 C66,158 62,166 54,166 C48,164 46,158 50,150 Z" fill="#e7787d"/>
+<!-- teeth -->
+<path d="M51,94 C50,104 52,116 55,125 C57,127 60,127 61,125 C63,116 65,105 66,95 C62,90 55,90 51,94 Z" fill="url(#tooth)" stroke="#aab4c0" stroke-width="1.5"/>
+<path d="M53,156 C53,147 55,139 57,132 C58,130 61,130 62,132 C63,140 64,148 65,156 C61,160 56,160 53,156 Z" fill="url(#tooth)" stroke="#aab4c0" stroke-width="1.5"/>
+<!-- lips -->
+<path d="M12,99 C12,92 22,88 32,90 C42,91 50,93 54,96 L54,114 C44,118 30,119 20,116 C14,113 11,106 12,99 Z" fill="url(#lip)" stroke="#a9444b" stroke-width="1.5"/>
+<path d="M16,145 C14,138 20,135 30,135 C40,135 48,136 54,138 L54,154 C46,160 32,161 23,157 C18,154 16,150 16,145 Z" fill="url(#lip)" stroke="#a9444b" stroke-width="1.5"/>
+<path d="M18,99 C24,95 32,95 40,97" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M22,142 C28,139 36,139 44,141" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<!-- touch point, air, stuck -->
+<circle id="ct" r="12" fill="none" stroke-width="4"/>
+<path id="air" fill="none" stroke="#1e88e5" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#ar)"><animate attributeName="stroke-dashoffset" from="28" to="0" dur=".7s" repeatCount="indefinite"/></path>
+<g id="x" opacity="0"><circle cx="118" cy="172" r="15" fill="#fff" stroke="#e53935" stroke-width="3"/><path d="M111,165 l14,14 M125,165 l-14,14" stroke="#e53935" stroke-width="4" stroke-linecap="round"/></g>
+<g id="lab" style="display:none">${L(-24,40,4,64,"Nose")+L(-24,100,20,101,"Upper lip")+L(-24,124,57,112,"Top teeth")+L(-24,170,58,146,"Bottom teeth")+L(-24,196,26,152,"Lower lip")+L(96,12,82,94,"Gum ridge","start")+L(150,30,150,80,"Roof of mouth","start")+L(262,30,224,104,"Soft roof","start")+L(262,210,244,210,"Throat","start")}<text x="150" y="236" text-anchor="middle" class="tl" fill="#7a1022">Tongue</text></g>
+</svg>`;
+document.getElementById("snd").innerHTML=["T","P","R","K","S"].map(k=>`<button class="chip${k==="T"?" on":""}" data-k="${k}">${P[k].l}</button>`).join("");
+let k="T",mode="ok",now=tp(P.rest,false);
+const hl=a=>`M${a[4]+4},${a[5]-6} C${a[6]-2},${a[7]+6} ${a[8]},${a[9]+10} ${a[10]},${a[11]+8}`;
+function run(){const p=P[k],h=mode==="bad",to=tp(p,h),from=now.slice(),t0=performance.now(),tg=document.getElementById("tg"),th=document.getElementById("tgh");
+ const f=t=>{const q=Math.min(1,(t-t0)/600),e=q<.5?2*q*q:1-((-2*q+2)**2)/2;now=from.map((v,i)=>v+(to[i]-v)*e);tg.setAttribute("d",pd(now));th.setAttribute("d",hl(now));if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+ const ct=document.getElementById("ct");ct.setAttribute("cx",p.c[0]);ct.setAttribute("cy",p.c[1]);ct.setAttribute("stroke",h?"#e53935":"#16a34a");
+ document.getElementById("air").setAttribute("d",h?"":(p.air===2?"M244,250 L244,160 C244,118 205,106 150,106 C108,106 88,104 79,104 C67,108 60,122 -40,126":"M244,250 L244,165 C244,126 205,116 150,116 C112,116 96,114 86,115 C74,118 62,124 -40,126"));
+ document.getElementById("x").setAttribute("opacity",h?1:0);document.getElementById("ex").innerHTML=h?p.bad:p.ok}
+document.getElementById("snd").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;k=b.dataset.k;document.querySelectorAll("#snd .chip").forEach(c=>c.classList.toggle("on",c===b));run()};
+document.getElementById("md").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;mode=b.dataset.m;document.querySelectorAll("#md .chip").forEach(c=>c.classList.toggle("on",c===b));run()};
+document.getElementById("nm").onclick=function(){const g=document.getElementById("lab"),on=g.style.display==="none";g.style.display=on?"":"none";this.classList.toggle("on",on);document.getElementById("mo").setAttribute("viewBox",on?"-140 -20 480 282":"-60 -20 400 282");this.textContent=on?"🙈 Hide names":"👁 Show names"};
+setTimeout(run,200);
+</script>
+</body></html>
