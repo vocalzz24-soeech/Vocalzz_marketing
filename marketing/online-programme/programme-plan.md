@@ -61,3 +61,9 @@ Scope rule for this discussion: online therapy only; anything else is flagged fi
 - Build: `python3 website/drafts/build_online_pages.py` (text in website/drafts/online_pages_content.py; tools come from the feature lab)
 - Owner rule: when the owner says "commit", rebuild with base "online" (`python3 website/drafts/build_online_pages.py online`), giving vocalzz.com/online/stammering/ etc., then merge to the live branch.
 - Before real ads: add conversion tracking, own Privacy/Terms page in the new style, translate the text inside the tools.
+
+## Stammering books, English edition (15 Dec 2026) — DRAFT, Dr. Tanu to check
+- Handbook: handbook/books/stammering-en-handbook.pdf (68 pages, A4). 12 weeks, 24 activities, each 2 pages (understand it + do it).
+- Practice Book: handbook/books/stammering-en-practice-book.pdf (31 pages, printable). Starting point, lists, fear ladder, daily log + weekly check per week, before vs after, 6-month plan.
+- Build: `NODE_PATH=$(npm root -g) python3 marketing/online-programme/handbook/build_stam_en.py` (text in stam_en_content.py, drawings in book_art.py).
+- Still to do: Dr. Tanu review; Hindi and Hinglish editions; Voice and Clear Sounds books; personalised name per client; split into weekly PDFs for sharing.
