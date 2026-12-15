@@ -202,13 +202,61 @@ D.xray=el=>{
   z:{s:"Add your voice: hum while you hiss.",j:"Make it long and steady: zzzzz.",burst:"Don't stop: make it long, zzzzz.",soft:"Stronger: tongue behind the teeth, voice on.",voice:"Add the hiss: tongue behind the teeth, then zzzz."},
   j:{z:"Too long: J is a quick touch-and-release.",sh:"Switch your voice on.",s:"Tongue further back, and keep it short."},
   f:{burst:"That's a pop (Ph): keep the lips open, teeth resting on the lip.",s:"Too sharp: relax the tongue; F comes from teeth on lip.",sh:"Relax the lips: top teeth lightly on the lower lip."}};
- el.innerHTML=`<ol class="xr-steps"><li>Pick a sound</li><li>Read how to say it</li><li>Tap <b>Start microphone</b> and hold the sound for 3 seconds</li><li>See its colour and your match. The <b>white line</b> is the centre of your hiss: for S it sits <b>above</b> the dashed line, for SH <b>below</b>.</li></ol>
+ const HEAR={none:["Nothing yet","Hold the sound for 3 seconds, phone about a hand away from your mouth."],
+  voice:["Your voice (a vowel, like aaa)","There is buzz from your voice, but no hiss of air."],
+  s:["S: a sharp, high hiss","Air is hissing through a small gap near the front teeth."],
+  sh:["SH: a softer, lower hiss","Air is hissing with rounded lips and the tongue a little back."],
+  z:["Z: hiss + voice buzz","A high hiss with your voice switched on at the same time."],
+  j:["J / ZH: lower hiss + voice buzz","A lower hiss (like SH) with your voice switched on."],
+  soft:["A weak, spread-out hiss","Sounds like F or TH. For S this usually means the tongue is too far forward (a lisp)."],
+  burst:["A pop","The air was stopped and then released, like P or Ph."]};
+ const DO={
+  s:{sh:["Smile a little: pull the corners of your lips back (no kiss shape).","Slide the tongue tip forward, just behind the top teeth.","Keep the teeth almost closed and blow a thin sssss."],
+   soft:["Keep the tongue tip <b>behind</b> the top teeth, not between them.","Close the teeth until there's only a tiny gap.","Blow a thin, sharp sssss through the gap. Check in a mirror: tongue hidden."],
+   z:["Your voice is on. S is <b>air only</b>.","Put a hand on your throat: there should be no buzz.","Whisper it: sssss."],
+   j:["Your voice is on and the hiss is too low.","Whisper (no throat buzz), smile, tongue tip forward, then sssss."],
+   voice:["You're using your voice. Stop the voice.","Just let air hiss through the teeth: sssss, like a tyre leaking."],
+   burst:["Don't stop the air. Keep it flowing for 3 seconds: sssss."],
+   none:["Teeth almost closed, tongue tip behind the top teeth.","Blow a long sssss, close to the phone."]},
+  sh:{s:["Round and push your lips forward, like a kiss.","Pull the tongue a little back from the teeth.","Blow a wider, softer shhhh, like telling someone to be quiet."],
+   soft:["Make it stronger: lips forward and rounded.","Blow a steady, firm shhhh."],
+   z:["Your voice is on. SH is <b>air only</b>. Whisper it.","Round the lips forward, tongue back: shhhh."],
+   j:["Your voice is on. SH is <b>air only</b>.","Hand on throat: no buzz. Whisper shhhh."],
+   voice:["You're using your voice. Stop the voice.","Round the lips and just blow air: shhhh."],
+   burst:["Keep the air flowing for 3 seconds: shhhh."],
+   none:["Round the lips forward, tongue a little back.","Blow a long shhhh, close to the phone."]},
+  z:{s:["Good hiss! Now <b>switch your voice on</b> as well.","Hum while you hiss. Hand on throat: you should feel a buzz.","Hold it: zzzzz, like a bee."],
+   sh:["Voice off and hiss too low.","Smile, tongue tip forward behind the top teeth, then hum while you hiss: zzzzz."],
+   j:["The hiss is too low: smile and bring the tongue tip forward.","Keep the voice on and hold it long: zzzzz."],
+   soft:["Tongue tip behind the teeth, teeth almost closed.","Voice on: zzzzz."],
+   voice:["Voice is on. Now add the hiss.","Bring the teeth almost together, tongue tip behind them, and keep humming: zzzzz."],
+   burst:["Don't stop: make it long, zzzzz."],
+   none:["Make the S position, switch your voice on, and hold zzzzz close to the phone."]},
+  j:{z:["J is <b>short</b>: touch and release, not a long buzz.","Tongue on the roof behind the top teeth, then release quickly with voice: “j-ob”."],
+   sh:["Switch your voice on.","Make it short: j-ob, j-ob."],
+   s:["Pull the tongue further back and switch the voice on.","Short: j-ob."],
+   voice:["Start with the tongue pressed on the roof behind the top teeth.","Release it quickly with your voice: j-ob."],
+   soft:["Press the tongue firmly on the roof, then release with voice: j-ob."],
+   none:["Say “job” clearly, close to the phone. J is a quick touch-and-release."]},
+  f:{s:["Too sharp. Relax the tongue: it does nothing for F.","Rest the top teeth lightly on the lower lip and blow gently: fffff."],
+   sh:["Don't round the lips.","Top teeth lightly on the lower lip, then blow gently: fffff."],
+   burst:["That's a pop (Ph): your lips closed.","Keep the lips apart. Top teeth rest on the lower lip, air flows all the time: fffff."],
+   voice:["Your voice is on: that makes a V. F is <b>air only</b>. Whisper it."],
+   z:["Your voice is on: that makes a V. F is <b>air only</b>. Whisper it."],
+   j:["Your voice is on: that makes a V. F is <b>air only</b>. Whisper it."],
+   none:["F is quiet. Hold the phone closer.","Top teeth on the lower lip, blow gently: fffff."]}};
+ el.innerHTML=`<ol class="xr-steps"><li>Pick a sound</li><li>Read how to say it</li><li>Tap <b>Start microphone</b> and hold the sound for 3 seconds</li><li>Read the box under the picture: <b>what we hear</b> and <b>what to change</b>. Fix one thing at a time.</li></ol>
  <div class="xr-pick" id="xp">${Object.entries(SND).map(([k,v])=>`<button class="xr-card" data-k="${k}" style="--c:${v.c}"><b>${v.l}</b><small>${v.w}</small></button>`).join("")}</div>
  <div class="xr-grid"><div class="xr-how" id="xh"></div>
  <div><div class="row"><button class="btn pri" id="mic">🎙 Start microphone</button><button class="chip" id="xtune">🎯 Tune to my voice</button><button class="chip" id="exg">▶ Example: correct</button><button class="chip" id="exb">▶ Example: mistake</button></div>
  <div class="xr-cv"><canvas id="xc" width="720" height="320"></canvas><canvas id="xo" width="720" height="320"></canvas></div>
  <div class="xr-now"><span id="xd"></span><span id="xl">Tap “Start microphone”</span><span class="xr-m" id="xm"></span></div>
- <div class="meter"><i id="xbar"></i></div><p class="xr-tip" id="xt">&nbsp;</p><p class="xr-tn" id="xtn"></p>
+ <div class="meter"><i id="xbar"></i></div>
+ <div class="xr-coach"><div class="xr-cr"><span>🎯 Target</span><div id="cT"></div></div>
+ <div class="xr-cr"><span>👂 We hear</span><div id="cH"></div></div>
+ <div class="xr-cr"><span>🔧 Do this</span><div id="cD"></div></div>
+ <div class="xr-g" id="cG"><div class="xr-gl"><span>◀ SH side (lower)</span><span>S side (higher) ▶</span></div><div class="xr-gt"><i class="xr-gb" id="cGb"></i><i class="xr-gd" id="cGd"></i></div><div class="xr-gn" id="cGn"></div></div></div>
+ <p class="xr-tip" id="xt"></p><p class="xr-tn" id="xtn"></p>
  <div class="xr-leg">${Object.entries(CL).filter(([k])=>k!=="none").map(([k,v])=>`<span><i style="background:${v[1]}"></i>${v[0]}</span>`).join("")}</div></div></div>`;
  const c=el.querySelector("#xc"),x=c.getContext("2d"),o=el.querySelector("#xo"),ox=o.getContext("2d"),W=720,H=c.clientWidth&&c.clientWidth<600?560:320,F0=80,F1=11000,LX=52;c.height=o.height=H;
  const yOf=f=>H*(1-Math.log(f/F0)/Math.log(F1/F0)),fOf=y=>F0*Math.pow(F1/F0,1-y/H);
@@ -297,18 +345,35 @@ D.xray=el=>{
   if(mode==="live"&&!MIC){status("none","Tap “Start microphone”, then hold the sound","");return}
   if(k==="burst"&&mode==="live"&&tgt!=="f"&&tgt!=="j")k="none";
   hist.push(k);if(hist.length>14)hist.shift();const cnt={};hist.forEach(h=>cnt[h]=(cnt[h]||0)+1);const show=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];
-  let tip="";
-  if(mode!=="live"){tip=mode==="good"?"This is what a clear "+SND[tgt].l+" looks like.":"This is the common mistake. Compare it with the correct example."}
-  else if(show==="none")tip="Hold the sound for 3 seconds.";
-  else if(show==="voice")tip="That's your voice (a vowel). Now try just the "+SND[tgt].l+" sound and hold it.";
-  else if(tgt==="j"&&show==="j"&&now-jHeld>600)tip="Too long: J is a quick touch-and-release. Say “j-ob”, short.";
-  else if(matches(show))tip="✓ Good! That looks like a clear "+SND[tgt].l+". Keep it steady.";
-  else tip=(TIP[tgt]||{})[show]||"Read the steps on the left and try again.";
+  coach(now,show);
   if(show!=="j")jHeld=now;
   // match meter
   if(mode==="live"){if(tgt==="j"){if(k==="burst")jStart=now;if((k==="j"||k==="voice")&&now-jStart<450)jEnd=now;if(jEnd&&k==="none"&&now-jStart<700&&now-jEnd<80){succ=Math.min(100,succ+40);jEnd=0}succ=Math.max(0,succ-.3)}
    else if(show!=="none")succ+=((matches(show)?100:near(show)?50:0)-succ)*.06}
-  status(show,CL[show][0],mode==="live"?"Match: "+Math.round(succ)+"%":"Example");el.querySelector("#xbar").style.width=(mode==="live"?succ:0)+"%";if(!tuning)el.querySelector("#xt").textContent=tip});
+  status(show,CL[show][0],mode==="live"?"Match: "+Math.round(succ)+"%":"Example");el.querySelector("#xbar").style.width=(mode==="live"?succ:0)+"%";if(!tuning&&mode==="live"&&MIC)el.querySelector("#xt").textContent=""});
+ let cLast="",cAt=0,cAvg=0;
+ function coach(now,show){const v=SND[tgt],hiss=["s","sh","z","j"].includes(tgt);
+  if(lastC&&mode==="live")cAvg=cAvg?cAvg*.85+lastC*.15:lastC;
+  // gauge (S/SH/Z/J only): where the centre of your hiss sits against the dividing line
+  const g=el.querySelector("#cG");g.style.display=hiss?"":"none";
+  if(hiss){const lo=2000,hi=9000,pos=f=>Math.max(0,Math.min(100,100*Math.log(f/lo)/Math.log(hi/lo)));
+   el.querySelector("#cGb").style.left=pos(B)+"%";const d=el.querySelector("#cGd"),on=mode==="live"&&MIC&&lastC&&show!=="none"&&show!=="voice";
+   d.style.opacity=on?1:.15;if(on)d.style.left=pos(cAvg)+"%";d.style.background=CL[show]?CL[show][1]:"#fff";
+   const want=tgt==="s"||tgt==="z"?"right of":"left of";
+   el.querySelector("#cGn").innerHTML=on?`Your hiss: <b>${(cAvg/1000).toFixed(1)} kHz</b> · the dot should be <b>${want}</b> the white line`:`The dot shows your hiss. For ${v.l} it should sit <b>${want}</b> the white line.`}
+  const key=mode+show+tgt+(MIC?1:0);if(key===cLast&&now-cAt<400)return;cLast=key;cAt=now;
+  el.querySelector("#cT").innerHTML=`<b style="color:${v.c}">${v.l}</b> as in “${v.w}”`;
+  let H,D,ok=false;
+  if(mode!=="live"){H=HEAR[show]||HEAR.none;D=[mode==="good"?"This is an example of a clear "+v.l+". Tap “Start microphone” and copy it.":"This is the common mistake. Compare it with the correct example."]}
+  else if(!MIC){H=["Nothing yet","Tap “Start microphone” and allow the mic."];D=v.how}
+  else{H=tgt==="f"&&show==="soft"?["F: a soft, spread-out hiss","Air is passing gently between the top teeth and the lower lip."]:HEAR[show]||HEAR.none;
+   if(tgt==="j"&&show==="j"&&now-jHeld>600)D=DO.j.z;
+   else if(matches(show)){ok=true;const edge=hiss&&lastC&&Math.abs(Math.log(cAvg/B))<.12;
+    D=edge?[tgt==="s"||tgt==="z"?"It's an "+v.l+", but close to the SH line. Smile more and bring the tongue tip a little forward.":"It's an "+v.l+", but close to the S line. Push the lips further forward."]:["Correct! Hold it steady for 3 seconds.","Then say it in a word: “"+v.w+"”."]}
+   else D=(DO[tgt]||{})[show]||DO[tgt].none}
+  el.querySelector("#cH").innerHTML=`<b style="color:${(CL[show]||CL.none)[1]}">${(ok?"✓ ":"")+H[0]}</b><small>${H[1]}</small>`;
+  el.querySelector("#cD").innerHTML=ok&&D.length>1?`<p class="xr-ok">${D.join(" ")}</p>`:D.length>1?`<ol>${D.map(d=>`<li>${d}</li>`).join("")}</ol>`:`<p>${D[0]}</p>`;
+  el.querySelector("#cD").parentNode.classList.toggle("good",ok)}
  function matches(k){return tgt==="j"?k==="j":tgt==="f"?k==="soft":k===tgt}
  function near(k){if(!lastC)return false;const pair={s:"sh",sh:"s",z:"j",j:"z"}[tgt];return k===pair&&Math.abs(Math.log(lastC/B))<.12}
  function status(k,label,m){el.querySelector("#xd").style.background=CL[k][1];el.querySelector("#xl").innerHTML=(k==="none"?"":"You're saying: ")+"<b>"+label+"</b>";el.querySelector("#xm").textContent=m}
