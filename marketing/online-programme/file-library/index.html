@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocalzz Online Programme: File Library</title>
+<style>
+:root{--blue:#1677d2;--dark:#0b3b6f;--ink:#1b2a3a;--mute:#5d6b7b;--line:#dbe6f2;--bg:#f4f8fc;--card:#fff;--red:#d9363e;--green:#1f9d61}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+header{background:linear-gradient(120deg,var(--dark),var(--blue));color:#fff;padding:22px 20px 26px}
+header .in{max-width:1000px;margin:0 auto}
+header .k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+header h1{margin:6px 0 6px;font-size:26px}
+header p{margin:0;opacity:.9;font-size:15px}
+main{max-width:1000px;margin:-14px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(11,59,111,.05)}
+h2{font-size:18px;margin:0 0 12px;color:var(--dark)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px;min-width:150px;flex:1}
+select,input[type=search]{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.drop{border:2px dashed #9cc4ea;border-radius:12px;padding:22px;text-align:center;color:var(--mute);background:#f8fbff;cursor:pointer;margin-top:12px}
+.drop.on{background:#e6f1fc;border-color:var(--blue)}
+.drop b{color:var(--blue)}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+.btn{background:var(--blue);color:#fff;font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+.ghost{background:#eef4fb;color:var(--dark)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{background:#eef4fb;color:var(--dark);border-radius:20px;padding:7px 12px;font-size:14px}
+.chip.on{background:var(--blue);color:#fff}
+.msg{font-size:14px;margin-top:10px;min-height:1em}
+.msg.err{color:var(--red)} .msg.ok{color:var(--green)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#fff;flex:none}
+.meta{flex:1;min-width:0}
+.name{font-weight:600;word-break:break-word}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tag{font-size:12px;padding:2px 8px;border-radius:10px;background:#eef4fb;color:var(--dark)}
+.sub{font-size:12px;color:var(--mute);margin-top:3px}
+.acts{display:flex;gap:6px;flex:none}
+.acts .get{padding:9px 12px;font-size:14px}
+.del{background:#fdeeee;color:var(--red);font-size:14px;padding:9px 11px}
+.empty{color:var(--mute);text-align:center;padding:26px}
+.grp{font-size:14px;font-weight:700;color:var(--mute);margin:14px 2px 2px;text-transform:uppercase;letter-spacing:.05em}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+@media (max-width:600px){.item{flex-wrap:wrap}.acts{width:100%}.acts .get{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="k">Vocalzz Speech &amp; Audio · Online programme</div>
+  <h1>File Library</h1>
+  <p>Upload handbooks, practice books, samples and other files once. Download them whenever you need them.</p>
+</div></header>
+<main>
+  <section class="card" id="upCard">
+    <h2>Upload files</h2>
+    <div class="row">
+      <label class="f">Topic<select id="uTopic"><option>Stammering</option><option>Voice</option><option>Clear Sounds</option><option>General</option></select></label>
+      <label class="f">Type<select id="uKind"><option>Handbook</option><option>Practice Book</option><option>Free sample</option><option>Ads &amp; marketing</option><option>Other</option></select></label>
+      <label class="f">Language<select id="uLang"><option>English</option><option>Hindi</option><option>Hinglish</option><option>Not language-specific</option></select></label>
+    </div>
+    <div class="drop" id="drop" tabindex="0" role="button"><b>Tap to choose files</b> or drag them here<br><span class="note">PDF, images, videos, CSV or text files, up to 32 MB each. Word and Excel files can't be stored here; save them as PDF first.</span></div>
+    <input type="file" id="pick" multiple hidden>
+    <div class="msg" id="upMsg"></div>
+  </section>
+
+  <section class="card">
+    <h2>Your files</h2>
+    <input type="search" id="q" placeholder="Search by file name" style="width:100%">
+    <div class="chips" id="fTopic"></div>
+    <div class="chips" id="fLang"></div>
+    <div class="list" id="list"><div class="empty" id="status">Loading files…</div></div>
+  </section>
+</main>
+<script>
+const TOPICS=["All topics","Stammering","Voice","Clear Sounds","General"];
+const LANGS=["All languages","English","Hindi","Hinglish","Not language-specific"];
+const KORDER=["Handbook","Practice Book","Free sample","Ads & marketing","Other"];
+let state={topic:"All topics",lang:"All languages",q:""},rows=[],db=null,assets=null,dl=null;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function size(b){if(!b&&b!==0)return"";return b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB"}
+function chips(el,list,key){el.innerHTML="";list.forEach(v=>{const b=document.createElement("button");b.className="chip"+(state[key]===v?" on":"");b.textContent=v;b.onclick=()=>{state[key]=v;chips(el,list,key);render()};el.appendChild(b)})}
+chips($("fTopic"),TOPICS,"topic");chips($("fLang"),LANGS,"lang");
+$("q").oninput=e=>{state.q=e.target.value.toLowerCase();render()};
+function icon(t,n){const e=(n.split(".").pop()||"").toUpperCase().slice(0,4);const c=/pdf/i.test(t)?"#d9363e":/image/.test(t)?"#1f9d61":/video/.test(t)?"#7a4fd1":"#1677d2";return `<div class="ico" style="background:${c}">${esc(e)}</div>`}
+function render(){
+  const L=$("list");
+  let r=rows.filter(x=>(state.topic==="All topics"||x.topic===state.topic)&&(state.lang==="All languages"||x.lang===state.lang)&&(!state.q||(x.name||"").toLowerCase().includes(state.q)));
+  if(!rows.length){L.innerHTML='<div class="empty">No files yet. Upload your first file above.</div>';return}
+  if(!r.length){L.innerHTML='<div class="empty">No files match these filters.</div>';return}
+  r.sort((a,b)=>(a.topic||"").localeCompare(b.topic||"")||KORDER.indexOf(a.kind)-KORDER.indexOf(b.kind)||(a.lang||"").localeCompare(b.lang||"")||(a.name||"").localeCompare(b.name||""));
+  let html="",g="";
+  for(const x of r){
+    if(x.topic!==g){g=x.topic;html+=`<div class="grp">${esc(g)}</div>`}
+    const url=x.assetId?"/_blob/"+encodeURIComponent(x.assetId):"";
+    const d=x.added?new Date(x.added).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+    html+=`<div class="item">${icon(x.type||"",x.name||"")}<div class="meta"><div class="name">${esc(x.name)}</div>
+      <div class="tags"><span class="tag">${esc(x.kind)}</span><span class="tag">${esc(x.lang)}</span></div>
+      <div class="sub">${esc(size(x.size))}${d?" · added "+esc(d):""}</div></div>
+      <div class="acts">${url&&dl?`<button class="btn get" data-id="${esc(x._id)}">Download</button>`:""}${assets?`<button class="del" data-id="${esc(x._id)}">Delete</button>`:""}</div></div>`;
+  }
+  L.innerHTML=html;
+  L.querySelectorAll(".del").forEach(b=>b.onclick=()=>del(b.dataset.id));
+  L.querySelectorAll(".get").forEach(b=>b.onclick=()=>get(b));
+}
+async function get(b){
+  const x=rows.find(r=>r._id===b.dataset.id);if(!x)return;
+  const t=b.textContent;b.disabled=true;b.textContent="Preparing…";
+  try{
+    const r=await fetch("/_blob/"+encodeURIComponent(x.assetId));if(!r.ok)throw new Error("file not found ("+r.status+")");
+    const blob=await r.blob();
+    await dl.save({filename:x.name,data:blob});msg("Downloaded "+x.name,"ok");
+  }catch(e){
+    const c=e&&e.code;
+    if(c==="declined")msg("Download cancelled.");
+    else if(c==="rejected_extension")msg("This file type can't be downloaded here: "+x.name,"err");
+    else if(c==="host_unavailable")msg("This app can't save files. Open the page in a browser or on a computer.","err");
+    else msg("Could not download "+x.name+": "+(e&&e.message||e),"err");
+  }finally{b.disabled=false;b.textContent=t}
+}
+async function del(id){
+  const x=rows.find(r=>r._id===id);if(!x)return;
+  if(!confirm(`Delete "${x.name}" for good?`))return;
+  try{if(x.assetId)await assets.delete(x.assetId);await db.doc("files/"+id).delete();msg("Deleted "+x.name,"ok")}
+  catch(e){msg("Could not delete: "+(e&&e.message||e),"err")}
+}
+function msg(t,c){const m=$("upMsg");m.textContent=t;m.className="msg "+(c||"")}
+async function upload(files){
+  if(!assets||!db){msg("Uploading isn't available here. Open this page in Claude while signed in.","err");return}
+  const topic=$("uTopic").value,kind=$("uKind").value,lang=$("uLang").value;
+  let ok=0;
+  for(const f of files){
+    msg(`Uploading ${f.name}…`);
+    try{
+      const a=await assets.upload(f);
+      const id="f"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+      await db.doc("files/"+id).set({name:f.name,assetId:a.id,size:a.sizeBytes||f.size,type:a.contentType||f.type,topic,kind,lang,added:new Date().toISOString()});
+      ok++;
+    }catch(e){msg(`${f.name}: ${e&&e.message||e}`,"err");return}
+  }
+  msg(`${ok} file${ok===1?"":"s"} uploaded.`,"ok");
+}
+const drop=$("drop"),pick=$("pick");
+drop.onclick=()=>pick.click();drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")pick.click()};
+pick.onchange=()=>{upload([...pick.files]);pick.value=""};
+["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("on")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("on")}));
+drop.addEventListener("drop",e=>upload([...e.dataTransfer.files]));
+(async()=>{
+  const t=setTimeout(()=>{if(!db)$("status").textContent="Files couldn't load. Check you're signed in to Claude, then refresh."},10000);
+  for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
+  const use=window.claude&&window.claude.use&&window.claude.use.bind(window.claude);
+  if(!use){clearTimeout(t);$("status").textContent="Open this page in Claude to see the files.";$("upCard").style.display="none";return}
+  [db,assets,dl]=await Promise.all([use("db"),use("assets"),use("downloads")]);
+  if(!assets)$("upCard").style.display="none";
+  if(!db){clearTimeout(t);$("status").textContent="Files couldn't load. Check you're signed in to Claude, then refresh.";return}
+  db.collection("files").onSnapshot(s=>{clearTimeout(t);rows=s.docs.map(d=>Object.assign({_id:d.id},d.data()));render()},e=>{clearTimeout(t);$("status").textContent="Files couldn't load: "+(e&&e.message||e)});
+})();
+</script>
+</body>
+</html>

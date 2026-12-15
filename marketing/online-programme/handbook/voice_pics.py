@@ -1,0 +1,73 @@
+"""Voice books: pictures (shared by English, Hindi and Hinglish) and research sources.
+No words inside drawings. No photos, no faces.
+"""
+from topic_art import *   # noqa
+
+Z = True
+ACTS = {
+ "1A": dict(wrong=cloud("Ignore it|and push", RED), right=cloud("Listen|and notice", GREEN),
+            steps=[record_icon(), record_icon(), diary_icon(), throat(True, waves=False), map_icon()]),
+ "1B": dict(wrong=throat(True), right=check_icon("ENT"),
+            steps=[clock_icon("4+"), stop_icon(), check_icon("ENT"), diary_icon(), check_icon()]),
+ "2A": dict(wrong=folds("stuck"), right=glass(),
+            steps=[glass(), steam(), clock_icon("10"), glass(), diary_icon()]),
+ "2B": dict(wrong=loud_meter(5), right=loud_meter(3),
+            steps=[glass(), loud_meter(3), clock_icon("5"), mic_icon(), diary_icon()]),
+ "3A": dict(wrong=posture(False), right=posture(True),
+            steps=[posture(True), hand_neck(True), yawn_sigh(), buzz(True), clock_icon("3")]),
+ "3B": dict(wrong=torso_breath(False), right=torso_breath(True),
+            steps=[torso_breath(True), torso_breath(True), buzz(True), counting("1 2 3 4 5"), counting("1…10")]),
+ "4A": dict(wrong=throat(True), right=straw(),
+            steps=[straw(), straw(), pitch_line("melody"), straw(water=True), buzz(True)]),
+ "4B": dict(wrong=throat(True), right=buzz(True),
+            steps=[buzz(True), buzz(True), pitch_line("melody"), bubble("mmm-ma"), clock_icon("5")]),
+ "5A": dict(wrong=buzz(False), right=buzz(True),
+            steps=[buzz(True), bubble("mm-hmm"), buzz(True), bubble("mmm-ah"), record_icon()]),
+ "5B": dict(wrong=throat(True), right=buzz(True),
+            steps=[buzz(True), bubble("mmm-many"), bubble("my mom"), bubble("Morning!"), interview_icon()]),
+ "6A": dict(wrong=pitch_line("high"), right=pitch_line("natural"),
+            steps=[bubble("uh-huh"), bubble("hmm…"), pitch_line("natural"), bubble("hmm-one"), record_icon()]),
+ "6B": dict(wrong=throat(True), right=throat(False),
+            steps=[yawn_sigh(), hand_neck(True), throat(False), bubble("hmm-ah"), check_icon()]),
+ "7A": dict(wrong=pitch_line("high"), right=pitch_line("natural"),
+            steps=[bubble("hmm-one"), counting("1 2 3 4 5"), bubble("Monday"), bubble("My name is…"), record_icon()]),
+ "7B": dict(wrong=pitch_line("high"), right=pitch_line("natural"),
+            steps=[mic_icon(), pitch_line("natural"), bubble("hmm"), counting("1…10"), diary_icon()]),
+ "8A": dict(wrong=folds("slam"), right=folds("gentle"),
+            steps=[lungs(), folds("open"), folds("gentle"), bubble("h-apple"), bubble("apple", GREEN)]),
+ "8B": dict(wrong=loud_meter(5), right=loud_meter(3),
+            steps=[torso_breath(True), buzz(True), distance(1), distance(2), distance(3)]),
+ "9A": dict(wrong=pitch_line("flat"), right=pitch_line("melody"),
+            steps=[pitch_line("melody"), bubble("REALLY?"), bubble("I LED it"), record_icon(), interview_icon()]),
+ "9B": dict(wrong=speed_gauge(3), right=speed_gauge(1),
+            steps=[phrase_blocks(["I am", "Rahul", "from Noida"]), torso_breath(True), speed_gauge(1), record_icon(), interview_icon()]),
+ "10A": dict(wrong=phone_icon(RED), right=phone_icon(GREEN),
+             steps=[buzz(True), bubble("Hello, Rahul here"), phone_icon(), speed_gauge(1), diary_icon()]),
+ "10B": dict(wrong=loud_meter(5), right=mic_icon(),
+             steps=[mic_icon(), loud_meter(3), glass(), buzz(True), record_icon()]),
+ "11A": dict(wrong=throat(True), right=interview_icon(),
+             steps=[buzz(True), pitch_line("natural"), bubble("Tell me…"), record_icon(), interview_icon()]),
+ "11B": dict(wrong=loud_meter(5), right=present_icon(),
+             steps=[glass(), mic_icon(), clock_icon("20"), buzz(True), present_icon()]),
+ "12A": dict(wrong=cloud("Stop|practising", RED), right=clock_icon("10"),
+             steps=[straw(), buzz(True), pitch_line("natural"), loud_meter(3), diary_icon()]),
+ "12B": dict(wrong=loud_meter(5), right=glass(),
+             steps=[stop_icon(), glass(), straw(), clock_icon("14"), check_icon("ENT")]),
+}
+
+INFO_PICS = dict(FOLDS3='<div class="trio"><div>' + folds("open") + '</div><div>' + folds("gentle") + '</div><div>' + folds("slam") + '</div></div>',
+                 BODY=torso_breath(True), THROATS='<div class="pair2"><div>' + throat(True) + '</div><div>' + throat(False) + '</div></div>')
+
+REFS = [
+ ("Ruotsalainen J, et al. Interventions for treating functional dysphonia in adults. <i>Cochrane Database of Systematic Reviews</i>.", "cochrane.org/evidence/CD006373"),
+ ("Stachler RJ, et al. (2018). Clinical Practice Guideline: Hoarseness (Dysphonia), update. <i>Otolaryngology–Head and Neck Surgery</i> (AAO-HNS).", "journals.sagepub.com/doi/10.1177/0194599817751030"),
+ ("American Speech-Language-Hearing Association (ASHA). Practice Portal: Voice Disorders.", "asha.org/practice-portal/clinical-topics/voice-disorders"),
+ ("Dagli M, et al. (2008). Conversion (functional) high-pitched voice in adult men (puberphonia): results of voice therapy. <i>J Laryngol Otol</i>.", "cambridge.org (J Laryngol Otol)"),
+ ("Puberphonia: case reports and series on manual techniques and voice therapy (2012–2025), incl. ASHA Perspectives 2025.", "pubs.asha.org/doi/full/10.1044/2025_PERSP-25-00222"),
+ ("Pozzali I, et al. (2024). Semi-occluded vocal tract exercises in adults with dysphonia: systematic review and meta-analysis.", "apps.asha.org/EvidenceMaps"),
+ ("Apfelbach C, Guzmán M (2024). Acoustic, aerodynamic and other changes during and after semi-occluded vocal tract exercises: integrative review.", "experts.umn.edu"),
+ ("Titze IR (2006). Voice training and therapy with a semi-occluded vocal tract: rationale and scientific underpinnings. <i>JSLHR</i>.", "pubs.asha.org (JSLHR 2006)"),
+ ("Roy N, et al. (2001). Voice amplification versus vocal hygiene instruction for teachers with voice disorders. <i>JSLHR</i> 44.", "pubs.asha.org/doi/10.1044/1092-4388(2001/023)"),
+ ("Vocal hygiene and voice training for teachers: reviews (2016–2023) and controlled studies.", "pubmed.ncbi.nlm.nih.gov/23911008"),
+ ("Johns Hopkins Medicine. Vocal hygiene for teachers (patient guide).", "hopkinsmedicine.org"),
+]

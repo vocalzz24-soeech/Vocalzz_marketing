@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vocalzz · Online programme files</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--blue:#1677d2;--dark:#0b3b6f;--ink:#1b2a3a;--mute:#5d6b7b;--line:#dbe6f2;--bg:#f4f8fc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--bg);font-size:16px}
+header{background:linear-gradient(120deg,var(--dark),var(--blue));color:#fff;padding:22px 18px 28px}
+.in{max-width:980px;margin:0 auto}
+.k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+h1{margin:6px 0;font-size:26px}
+header p{margin:0;opacity:.9;font-size:15px}
+main{max-width:980px;margin:-14px auto 40px;padding:0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(11,59,111,.05)}
+.lab{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;border:0;background:#eef4fb;color:var(--dark);border-radius:20px;padding:8px 13px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--blue);color:#fff}
+input[type=search]{font:inherit;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px}
+.count{font-size:14px;color:var(--mute);margin:4px 2px 10px}
+.grp{font-size:13px;font-weight:700;color:var(--mute);margin:16px 2px 6px;text-transform:uppercase;letter-spacing:.05em}
+.item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin-bottom:8px}
+.ico{width:42px;height:42px;border-radius:10px;background:#d9363e;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.meta{flex:1;min-width:0}.name{font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tag{font-size:12px;padding:2px 8px;border-radius:10px;background:#eef4fb;color:var(--dark)}
+.sub{font-size:12px;color:var(--mute);margin-top:3px}
+.dl{text-decoration:none;background:var(--blue);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;flex:none}
+.empty{text-align:center;color:var(--mute);padding:26px}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin-top:18px}
+.pack h2{font-size:18px;margin:0 0 4px;color:var(--dark)}.pack p.d{margin:0 0 6px;color:var(--mute);font-size:14px}
+select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px;font-size:15px}.opts label{display:flex;gap:6px;align-items:center}
+.go{font:inherit;border:0;background:var(--blue);color:#fff;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer;margin-top:12px}
+.go:disabled{opacity:.5}.st{font-size:14px;margin-top:8px;color:var(--mute);min-height:1em}.st.err{color:#d9363e}.st.ok{color:#1f9d61}
+.pick{font:inherit;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:9px 12px;font-weight:600;font-size:14px;cursor:pointer;flex:none}
+.acts{display:flex;gap:6px;flex:none}
+.ov{position:fixed;inset:0;background:rgba(11,30,55,.45);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;z-index:9}
+.ov.on{display:flex}.box{background:#fff;border-radius:14px;max-width:640px;width:100%;padding:16px}
+.box h3{margin:0 0 4px;font-size:18px;color:var(--dark)}.sec{border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.sec>label{display:flex;gap:8px;align-items:center;padding:9px 10px;font-weight:600;background:#f6f9fd;border-radius:10px}
+.sec .its{padding:4px 10px 8px 34px;display:flex;flex-direction:column;gap:5px;font-size:14px}.sec .its label{display:flex;gap:8px;align-items:center}
+.pg{color:var(--mute);font-size:12px;margin-left:auto;white-space:nowrap;padding-left:6px}.rowb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.close{font:inherit;border:0;background:#eef4fb;color:var(--dark);border-radius:10px;padding:11px 16px;cursor:pointer;margin-top:12px}
+input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;width:100%}
+@media(max-width:560px){.item{flex-wrap:wrap}.acts{width:100%}.acts>*{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="k">Vocalzz Speech &amp; Audio · Online programme</div>
+  <h1>Files</h1>
+  <p>Download a whole file, a week's pack, or only the pages you choose. Files only load when you tap a button.</p>
+</div></header>
+<main>
+  <section class="card pack">
+    <h2>Weekly pack for a client</h2>
+    <p class="d">Makes one PDF with only the weeks you pick, ready to send on WhatsApp.</p>
+    <div class="rowb"><select id="pTopic" aria-label="Topic"><option value="stam">Stammering</option><option value="voice">Voice</option><option value="clear">Clear Sounds</option></select>
+      <select id="pLang" aria-label="Language"><option value="en">English</option><option value="hi">Hindi</option><option value="hl">Hinglish</option></select></div>
+    <div class="lab">Weeks (tap one or more)</div><div class="chips" id="pWeeks"></div>
+    <div class="lab">Include</div>
+    <div class="opts"><label><input type="checkbox" id="iHb" checked> Handbook pages</label><label><input type="checkbox" id="iPb" checked> Practice Book pages</label>
+      <label><input type="checkbox" id="iCover"> Cover page</label><label><input type="checkbox" id="iStart"> Handbook start pages (welcome, plan, rating scales)</label>
+      <label><input type="checkbox" id="iPbStart"> Practice Book start pages (how to use, starting point, lists, fear ladder)</label></div>
+    <button class="go" id="pGo">Download pack</button><div class="st" id="pSt"></div>
+  </section>
+  <section class="card">
+    <input type="search" id="q" placeholder="Search by file name" aria-label="Search">
+    <div class="lab">Topic</div><div class="chips" id="fTopic"></div>
+    <div class="lab">Type</div><div class="chips" id="fType"></div>
+    <div class="lab">Language</div><div class="chips" id="fLang"></div>
+  </section>
+  <div class="count" id="count"></div>
+  <div id="list"><div class="empty">Loading the file list…</div></div>
+  <div class="ov" id="ov"><div class="box" role="dialog" aria-modal="true" aria-labelledby="bT">
+    <h3 id="bT"></h3><p class="d" style="margin:0;color:var(--mute);font-size:14px">Tick whole weeks or single activities. The new PDF keeps the pages in book order.</p>
+    <div id="tree"></div>
+    <div class="lab">Extra page numbers (optional)</div><input type="text" id="extra" placeholder="e.g. 6-11, 24">
+    <div class="st" id="bSt"></div>
+    <div class="rowb"><button class="go" id="bGo">Download selected pages</button><button class="close" id="bX">Close</button></div>
+  </div></div>
+  <p class="foot">Private page for the Vocalzz team. Please don't share this link.</p>
+</main>
+<script>
+const ORDER={topic:["Stammering","Voice","Clear Sounds","General"],type:["Handbook","Practice Book","Free sample","Ads & marketing","Other"],lang:["English","Hindi","Hinglish","Not language-specific"]};
+const st={topic:"All",type:"All",lang:"All",q:""};let files=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const size=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+function chips(id,key){const vals=["All",...ORDER[key].filter(v=>files.some(f=>f[key]===v)),...[...new Set(files.map(f=>f[key]))].filter(v=>!ORDER[key].includes(v))];
+  const el=$(id);el.innerHTML="";vals.forEach(v=>{const b=document.createElement("button");b.className="chip"+(st[key]===v?" on":"");b.textContent=v;b.onclick=()=>{st[key]=v;chips(id,key);render()};el.appendChild(b)})}
+function idx(k,v){const i=ORDER[k].indexOf(v);return i<0?99:i}
+function render(){
+  const r=files.filter(f=>(st.topic==="All"||f.topic===st.topic)&&(st.type==="All"||f.type===st.type)&&(st.lang==="All"||f.lang===st.lang)&&(!st.q||f.name.toLowerCase().includes(st.q)))
+    .sort((a,b)=>idx("topic",a.topic)-idx("topic",b.topic)||idx("type",a.type)-idx("type",b.type)||idx("lang",a.lang)-idx("lang",b.lang));
+  $("count").textContent=r.length+" of "+files.length+" files";
+  if(!r.length){$("list").innerHTML='<div class="empty">No files match these filters.</div>';return}
+  let h="",g="";
+  for(const f of r){
+    if(f.topic!==g){g=f.topic;h+=`<div class="grp">${esc(g)}</div>`}
+    const ext=(f.file.split(".").pop()||"").toUpperCase();
+    h+=`<div class="item"><div class="ico">${esc(ext)}</div><div class="meta"><div class="name">${esc(f.name)}</div>
+      <div class="tags"><span class="tag">${esc(f.type)}</span><span class="tag">${esc(f.lang)}</span></div>
+      <div class="sub">${esc(size(f.size))} · added ${esc(f.added)}</div></div>
+      <div class="acts">${f.map?`<button class="pick" data-f="${esc(f.file)}">Choose pages</button>`:""}<a class="dl" href="docs/${encodeURIComponent(f.file)}" download="${esc(f.file)}">Download</a></div></div>`;
+  }
+  $("list").innerHTML=h;
+  $("list").querySelectorAll(".pick").forEach(b=>b.onclick=()=>openPick(b.dataset.f));
+}
+$("q").oninput=e=>{st.q=e.target.value.toLowerCase();render()};
+let maps=null,cur=null;const cache={};
+function loadScript(u){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>no(new Error("could not load the PDF tool"));document.head.appendChild(s)})}
+async function getMaps(){if(!maps){const r=await fetch("maps.json",{cache:"no-cache"});if(!r.ok)throw new Error("page map missing");maps=await r.json()}return maps}
+async function bytes(file){if(!cache[file]){const r=await fetch("docs/"+encodeURIComponent(file));if(!r.ok)throw new Error(file+" not found");cache[file]=await r.arrayBuffer()}return cache[file]}
+async function makePdf(parts,name,st){
+  st.className="st";st.textContent="Preparing… (the first time loads the PDF tool)";
+  if(!window.PDFLib)await loadScript("lib/pdf-lib.min.js");
+  const out=await PDFLib.PDFDocument.create();let n=0;
+  for(const pt of parts){if(!pt.pages.length)continue;st.textContent="Adding pages from "+pt.file+"…";
+    const src=await PDFLib.PDFDocument.load(await bytes(pt.file));const max=src.getPageCount();
+    const idx=pt.pages.filter(p=>p>=1&&p<=max).map(p=>p-1);const pg=await out.copyPages(src,idx);pg.forEach(x=>out.addPage(x));n+=pg.length}
+  if(!n)throw new Error("no pages selected");
+  out.setTitle(name.replace(/\.pdf$/,""));out.setAuthor("Vocalzz Speech & Audio");
+  const blob=new Blob([await out.save()],{type:"application/pdf"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+  st.className="st ok";st.textContent=`Done: ${name} (${n} pages, ${size(blob.size)})`;
+}
+function pagesOf(sec){return sec.items.flatMap(i=>i.pages)}
+function weekRange(ws){ws=[...ws].sort((a,b)=>a-b);let out=[],s=ws[0],p=ws[0];for(const w of ws.slice(1).concat([null])){if(w===p+1){p=w;continue}out.push(s===p?""+s:s+"-"+p);s=p=w}return out.join("_")}
+const pw=new Set();
+(function(){const el=$("pWeeks");for(let w=1;w<=12;w++){const b=document.createElement("button");b.className="chip";b.textContent="Week "+w;b.onclick=()=>{pw.has(w)?pw.delete(w):pw.add(w);b.classList.toggle("on")};el.appendChild(b)}})();
+$("pGo").onclick=async()=>{const st=$("pSt"),btn=$("pGo");
+  if(!pw.size){st.className="st err";st.textContent="Tap at least one week.";return}
+  const hb=$("iHb").checked,pb=$("iPb").checked;if(!hb&&!pb){st.className="st err";st.textContent="Tick Handbook pages or Practice Book pages.";return}
+  btn.disabled=true;
+  try{const m=await getMaps(),L=$("pLang").value,T=$("pTopic").value,ws=[...pw].sort((a,b)=>a-b);
+    const FN={stam:["stammering","v2"],voice:["voice","v1"],clear:["clear","v1"]}[T],hf=`${FN[0]}-${L}-handbook-${FN[1]}.pdf`,pf=`${FN[0]}-${L}-practice-book-${FN[1]}.pdf`,H=m[T+"-handbook"],P=m[T+"-practice"];
+    const parts=[];const startH=H.find(s=>s.id==="start").items,startP=P.find(s=>s.id==="start").items;
+    const hp=[];if($("iCover").checked)hp.push(1);if($("iStart").checked)startH.filter(i=>i.id!=="cover").forEach(i=>hp.push(...i.pages));
+    if(hp.length)parts.push({file:hf,pages:hp});
+    if($("iPbStart").checked)parts.push({file:pf,pages:startP.filter(i=>i.id!=="cover").flatMap(i=>i.pages)});
+    for(const w of ws){if(hb)parts.push({file:hf,pages:pagesOf(H.find(s=>s.week===w))});if(pb)parts.push({file:pf,pages:pagesOf(P.find(s=>s.week===w))})}
+    if(ws.includes(12)&&pb)parts.push({file:pf,pages:pagesOf(P.find(s=>s.id==="end"))});
+    await makePdf(parts,`vocalzz-${FN[0]}-${L}-week-${weekRange(ws)}.pdf`,st)}
+  catch(e){st.className="st err";st.textContent="Could not make the pack: "+(e.message||e)}finally{btn.disabled=false}};
+async function openPick(file){
+  cur=files.find(f=>f.file===file);const st=$("bSt");st.textContent="";$("extra").value="";$("bT").textContent=cur.name;$("tree").innerHTML='<div class="st">Loading page list…</div>';$("ov").classList.add("on");
+  try{const m=(await getMaps())[cur.map];let h="";
+    m.forEach((s,i)=>{h+=`<div class="sec"><label><input type="checkbox" data-s="${i}"> ${esc(s.label)}<span class="pg">p. ${esc(span(pagesOf(s)))}</span></label><div class="its">`+
+      s.items.map((it,j)=>`<label><input type="checkbox" data-s="${i}" data-i="${j}"> ${esc(it.label)}<span class="pg">p. ${esc(span(it.pages))}</span></label>`).join("")+`</div></div>`});
+    $("tree").innerHTML=h;
+    $("tree").querySelectorAll("input[data-s]:not([data-i])").forEach(c=>c.onchange=()=>$("tree").querySelectorAll(`input[data-s="${c.dataset.s}"][data-i]`).forEach(x=>x.checked=c.checked));
+  }catch(e){$("tree").innerHTML='<div class="st err">'+esc(e.message||e)+'</div>'}}
+function span(p){return p.length>1?p[0]+"–"+p[p.length-1]:""+p[0]}
+function parseExtra(t){const out=[];for(const part of t.split(/[,\s]+/).filter(Boolean)){const m=part.match(/^(\d+)(?:-(\d+))?$/);if(!m)throw new Error("can't read “"+part+"”. Use numbers like 6-11, 24");let a=+m[1],b=m[2]?+m[2]:a;if(b<a)[a,b]=[b,a];for(let i=a;i<=b;i++)out.push(i)}return out}
+$("bX").onclick=()=>$("ov").classList.remove("on");$("ov").onclick=e=>{if(e.target.id==="ov")$("ov").classList.remove("on")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ov").classList.remove("on")});
+$("bGo").onclick=async()=>{const st=$("bSt"),btn=$("bGo");btn.disabled=true;
+  try{const m=(await getMaps())[cur.map];const set=new Set();
+    $("tree").querySelectorAll("input[data-i]:checked").forEach(c=>m[c.dataset.s].items[c.dataset.i].pages.forEach(p=>set.add(p)));
+    parseExtra($("extra").value).forEach(p=>set.add(p));
+    const pages=[...set].sort((a,b)=>a-b);if(!pages.length)throw new Error("tick at least one item or type page numbers");
+    await makePdf([{file:cur.file,pages}],cur.file.replace(/\.pdf$/,"")+"-pages-"+weekRange(pages)+".pdf",st)}
+  catch(e){st.className="st err";st.textContent="Could not make the file: "+(e.message||e)}finally{btn.disabled=false}};
+fetch("files.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{files=d;chips("fTopic","topic");chips("fType","type");chips("fLang","lang");render()})
+  .catch(()=>{$("list").innerHTML='<div class="empty">The file list could not load. Please refresh.</div>'});
+</script>
+</body>
+</html>
