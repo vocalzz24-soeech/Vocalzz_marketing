@@ -127,3 +127,4 @@ Website clicks 89 (Nov) -> 141 (Dec). Google WhatsApp/call taps ~11 each period 
 - 15 Dec 4:42 pm Google Ads support AI (owner screenshot): filtered invalid clicks past 15 days 35, past 30 days 52, past 60 days 52 (all within last 30 days). Trial 24622515794: 17 in past 30 days (trial started 12 Dec → 17 in ~4 days). Main 24534307196: 16 in past 14 days. Search network 33 of last 14 days. Not charged for these. Owner continuing with formal investigation request.
 - 15 Dec 4:58 pm: formal invalid-click investigation submitted by owner (click-quality form). Awaiting case ID.
 - Case ID 1-0545000042473 (Google Ads support, opened 15 Dec 4:58 pm).
+- 15 Dec 5:02 pm Google reply: case forwarded to expert team, review ~2–3 business days (expect ~18–19 Dec). No action needed.
