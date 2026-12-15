@@ -14,3 +14,11 @@
 Insights: (1) technical side OK (load 1.6–2.5 s typical, 0 rage clicks, 0 quick backs); (2) two kinds of visitor: "deciders" tap WhatsApp/call within ~10 s (they convert), "comparers" read 1–2 min, switch tabs, leave (the main loss); (3) child-not-talking page holds attention best; (4) adults page: 3 visitors, 20–28 s, no action; (5) blog readers 1–2 min with no next step; (6) desktop visitors couldn't easily WhatsApp/call; (7) quick 8–11 s exits on OT and home pages.
 Fixes 10 Dec: call-back amber + first + floating; call-back first in desktop side card; OT page for children & adults; blog mid-article call-back box (topic pre-picked) + late-talker articles link to /child-not-talking/; adults page "WhatsApp us (no call needed)" + note for people who'd rather not phone.
 Review: 13–14 Dec (call-back requests in booking app, outbound-click % vs 16% baseline, adults page time).
+
+## 15 Dec 2026 (last 3 days, all traffic, no gclid filter; owner screenshots)
+- Sessions 51 (5 bots excluded), unique users 36; referrer google.com 38, vocalzz.com 7.
+- Pages/session 2.43 (9 Dec 1.36); scroll depth 61.6% (49.7%); active 41 s of 2.5 min (37 s of 1.7 min).
+- Rage 0%; dead clicks 9.8% (5 sessions); quick backs 13.7% (7 sessions; 9 Dec 0); JS errors 0.
+- Smart events: outbound click 9 sessions (~18%; 9 Dec 16%), contact us 1.
+- Entry pages: / 15, GN-a 9, GN 7, speech-language-therapy 5, -a 4, adults 4. Exit: / 13, GN-a 8, GN 7, SLT 6, SLT-a 4, adults 4 → Greater Noida pages: 16 entries, 15 exits there.
+- Performance 85/100 (8 views): LCP 2.9 s; homepage LCP 4.4 s and INP 740 ms (poor: slow tap response); services 80; child-not-talking 88; SLT 88.
