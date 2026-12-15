@@ -153,6 +153,6 @@ AI = fraud detection, KYC automation, chatbots.
 PMP (global), **PRINCE2 (popular in the UK)**, SAFe / CSM (Agile), ITIL 4 (service management). If asked: "I'm planning
 [PMP / PRINCE2]" only if true.
 
-## If time is short before 12:30 today
+## If time is short before the interview (Thu 17 Dec, 12:30 pm)
 Revise in this order: **#1 Transformation → #3 Governance → #4 RAID → #5 Stakeholders → #2 Frameworks → #6 Banking**,
 and prepare **one STAR story** about your monitoring integration / P1 automation, told as a transformation.

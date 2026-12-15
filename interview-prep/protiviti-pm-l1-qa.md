@@ -1,6 +1,6 @@
 # Protiviti: L1 interview prep, UK Generic PM (Transformation, Financial Services)
 
-**Interview:** Tue 15 Dec 2026, 12:30–1:00 pm, Microsoft Teams (L1, 30 min). Formal attire, quiet room, stable internet.
+**Interview:** Thu 17 Dec 2026, 12:30–1:00 pm, Microsoft Teams (L1, 30 min). Formal attire, quiet room, stable internet.
 **How to use:** each answer is 30–40 seconds spoken. Learn the bold first line, then the points. Ask Claude for detail on any
 question separately. Items in [square brackets] = fill in with YOUR real project, numbers and tools.
 
@@ -333,7 +333,7 @@ ownership through RACI."
 
 ---
 
-## Last-minute checklist (morning of 15 Dec)
+## Last-minute checklist (morning of 17 Dec)
 - [ ] Fill every [bracket] with your real projects, numbers, banks and tools
 - [ ] Practise Q1 (intro), Q4 (big project), Q43 (escalations), Q44 (behind schedule) aloud, 30–40 s each
 - [ ] Teams link tested, camera at eye level, formal attire, quiet room, charger plugged in
