@@ -76,3 +76,4 @@
 - Negative "bhashan" (BROAD) added to BOTH Noida campaigns (main 24534307196 + trial 24622515794). Irrelevant public-speaking search; exception to freeze.
 - "best speech therapist in greater noida" stays BLOCKED until 26 Dec (Google confirmed abnormal clicks 16 Dec), then retest on small budget.
 - Online Stammering campaign 24598744798 (PAUSED, ₹0 spend), ad group 202272604683: added 6 keywords as PAUSED — EXACT speech therapist for stammering, stammering treatment, stammering treatment for adults, stammering therapy, doctor for stammering; PHRASE stammering treatment. Enable at launch (with the 2 existing PHRASE keywords).
+- Online Stammering campaign: created ad group "Online Stammering - Hindi" (id 202933956677, PAUSED, max CPC ₹30) with 3 PAUSED keywords: haklane ka ilaj (EXACT + PHRASE), हकलाने का डॉक्टर (EXACT). Owner rule 16 Dec: NOTHING goes live until owner manually reviews every item.
