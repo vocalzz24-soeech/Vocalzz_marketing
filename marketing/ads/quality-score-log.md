@@ -20,3 +20,28 @@ Landing page experience: BELOW AVERAGE on every rated keyword (unchanged). QS: s
 | occupational therapist near me | 1 → 1 | Below avg | Below avg | Below avg | ₹20 |
 | 7-scorers (stammering treatment, speech therapy for adults, voice therapist near me, OT at home) | 7 → 7 | Above avg | Above avg | Below avg | – |
 No change since 10 Dec. Landing page still Below average on every keyword (pages changed 10 Dec; Google re-rates in 1–2 weeks). Next report 16 Dec.
+
+## 16 Dec 2026 (last 7 days, main campaign; no changes made)
+| Keyword | 13 Dec → 16 Dec | Expected CTR | Ad relevance | Landing page | Avg CPC |
+|---|---|---|---|---|---|
+| speech therapy in greater noida | 7 → 7 | Above | Above | Below | ₹24 |
+| stammering treatment | 7 → 7 | Above | Above | Below | ₹25 |
+| speech therapy for adults | 7 → 7 | Above | Above | Below | ₹25 |
+| voice therapist near me | 7 → 7 | Above | Above | Below | ₹23 |
+| occupational therapy at home | 7 → 7 | Above | Above | Below | – |
+| best speech therapist in greater noida (blocked 15 Dec) | 6 → 6 | Above | Avg | Below | ₹24 |
+| speech therapist greater noida | 6 | Above | Avg | Below | ₹26 |
+| speech therapist noida | 5 → 5 | Avg | Above | Below | ₹36 |
+| speech therapy noida | 5 → 5 | Avg | Above | Below | ₹29 |
+| speech therapy greater noida | 5 → 5 | Avg | Above | Below | ₹23 |
+| occupational therapy noida | 5 → 5 | Avg | Above | Below | ₹32 |
+| speech therapy at home | 5 | Avg | Above | Below | ₹20 |
+| speech therapist near me | 4 → 4 | Avg | Avg | Below | ₹26 |
+| voice therapy | 4 → 4 | Avg | Avg | Below | – |
+| **speech therapy near me** | **4 → 3** | Avg | **Below (was Avg)** | Below | ₹30 |
+| sensory integration therapy | 3 → 3 | Below | Above | Below | – |
+| speech therapy centre | 2 → 2 | Below | Avg | Below | ₹23 |
+| occupational therapist near me | 1 → 1 | Below | Below | Below | ₹20 |
+| vocalzz (brand) | 7 | Below | Above | **Above** | – |
+- Landing page still "Below average" on every non-brand keyword; Google has not re-rated the 10 Dec page changes yet (usually 1–2 weeks → expect ~17–24 Dec).
+- Only change: "speech therapy near me" 4 → 3 (ad relevance dropped). Not on track for 8–9 yet; next check 19 Dec.
