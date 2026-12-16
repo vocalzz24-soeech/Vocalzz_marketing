@@ -77,3 +77,10 @@
 - "best speech therapist in greater noida" stays BLOCKED until 26 Dec (Google confirmed abnormal clicks 16 Dec), then retest on small budget.
 - Online Stammering campaign 24598744798 (PAUSED, ₹0 spend), ad group 202272604683: added 6 keywords as PAUSED — EXACT speech therapist for stammering, stammering treatment, stammering treatment for adults, stammering therapy, doctor for stammering; PHRASE stammering treatment. Enable at launch (with the 2 existing PHRASE keywords).
 - Online Stammering campaign: created ad group "Online Stammering - Hindi" (id 202933956677, PAUSED, max CPC ₹30) with 3 PAUSED keywords: haklane ka ilaj (EXACT + PHRASE), हकलाने का डॉक्टर (EXACT). Owner rule 16 Dec: NOTHING goes live until owner manually reviews every item.
+- Online Stammering campaign 24598744798 (still PAUSED, everything paused), 16 Dec:
+  - 25 campaign negatives (medicine, dawa, दवा, homeopathic, homeopathy, ayurvedic, patanjali, "home remedies", desi, gharelu, free, quora, hakla, tutlana, child, children, kids, baby, toddler, bacche, bachche, best, vs, sunshine, lissun).
+  - Ad schedule (account time zone): Mon–Fri 18:00–23:00; Sat–Sun 09:00–23:00.
+  - Languages: en, hi. Budget already ₹200/day (unchanged).
+  - Geo: campaign had NO location targeting (would have served everywhere). Set radius targets (city IDs not available): Noida 20 km, Gurgaon 20, Pune 25, Hyderabad 30, Mumbai 30, Ahmedabad 25, Jaipur 20, Indore 20. Owner to set "Presence: people in or regularly in" in UI.
+  - 2 RSAs created PAUSED: "Online Stammering EN v1" (id 834872818060, /online-stammering-therapy/) and "Online Stammering HI v1" (id 834872979838, ?lang=hi). Page not live yet (ONLINE_LIVE=False).
+  - NOT done (Windsor needs owner approval of the exact change): bidding strategy → manual CPC; English ad group max CPC → ₹30. Hindi ad group already ₹30.
