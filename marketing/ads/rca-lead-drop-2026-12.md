@@ -128,3 +128,8 @@ Website clicks 89 (Nov) -> 141 (Dec). Google WhatsApp/call taps ~11 each period 
 - 15 Dec 4:58 pm: formal invalid-click investigation submitted by owner (click-quality form). Awaiting case ID.
 - Case ID 1-0545000042473 (Google Ads support, opened 15 Dec 4:58 pm).
 - 15 Dec 5:02 pm Google reply: case forwarded to expert team, review ~2–3 business days (expect ~18–19 Dec). No action needed.
+
+## 16 Dec: Google's reply to invalid-click case 1-0545000042473 (owner screenshot, 12:14)
+- Google confirmed "activity that did not fit a profile of normal user behavior". Most was already filtered (not charged).
+- Extra credit of approx. $7.00 (~₹600) for invalid traffic not auto-filtered; arrives in 4–6 weeks in Billing → Transaction history ("Invalid activity"). Amount approximate.
+- Conclusion: the Greater Noida bursts were abnormal (confirmed by Google). Next manual investigation possible ~14 Jan (1 per 30 days).
