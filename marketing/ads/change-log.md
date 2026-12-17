@@ -84,3 +84,4 @@
   - Geo: campaign had NO location targeting (would have served everywhere). Set radius targets (city IDs not available): Noida 20 km, Gurgaon 20, Pune 25, Hyderabad 30, Mumbai 30, Ahmedabad 25, Jaipur 20, Indore 20. Owner to set "Presence: people in or regularly in" in UI.
   - 2 RSAs created PAUSED: "Online Stammering EN v1" (id 834872818060, /online-stammering-therapy/) and "Online Stammering HI v1" (id 834872979838, ?lang=hi). Page not live yet (ONLINE_LIVE=False).
   - NOT done (Windsor needs owner approval of the exact change): bidding strategy → manual CPC; English ad group max CPC → ₹30. Hindi ad group already ₹30.
+- 17 Dec daily check (16 Dec): ₹574, 230 impr, 51 clicks, CPC ₹11; leads 0 WhatsApp/call (1 directions). Lost to budget 73–74% while spending under budget → funds likely ran out mid-day (estimate). Test 16 Dec: new 20 clicks/₹311/0, old 31/₹264/0. Suggest-only: 'what is …' / 'reasons for …' research searches (₹80, 15 Dec).
