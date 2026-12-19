@@ -574,9 +574,7 @@ def build_about():
 <li><strong>Honest guidance:</strong> every person is different, so we set realistic goals and review progress with you, without promising fixed results or timelines.</li>
 <li><strong>Flexible:</strong> one-on-one, group and online sessions, Monday to Saturday, 10 am to 8 pm, by appointment.</li>
 </ul>
-{clinic_gallery(["clinic-reception", "kids-corner", "awards"])}<h2>Our team</h2>
-<div class="team-grid" style="margin-top:12px">{members}</div>
-<h2>Visit us</h2>
+{clinic_gallery(["clinic-reception", "kids-corner", "awards"])}<h2>Visit us</h2>
 <p>{esc(ADDRESS)}. <a href="/contact-us/">Directions, hours and contact details →</a></p>
 <div class="cta-row" style="margin:18px 0 64px">
 <a class="btn btn-wa" href="{esc(wa("Hi Vocalzz, I'd like to book an assessment."))}" target="_blank" rel="noopener">Book an assessment</a>
