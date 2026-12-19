@@ -435,7 +435,7 @@ CB_TOPIC = {"speech-language-therapy": "speech", "child-not-talking": "late_talk
 
 
 # Google review quotes approved by the owner on 10 Dec 2026 (shortened with "…" only; no result/timeline or "best" claims, no child names)
-GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/?q=place_id:ChIJz71slSnpDDkRpzljahBPIU0"
+GOOGLE_REVIEWS_URL = "https://www.google.com/maps/search/?api=1&amp;query=Vocalzz%20Speech%20and%20Audio%20Sector%20137%20Noida&amp;query_place_id=ChIJz71slSnpDDkRpzljahBPIU0"
 REVIEWS = {
     "lalit": ("Lalit S.", "Dr. Tanu explains the therapy process clearly and ensures that we, as parents, understand how to support our child at home… We truly appreciate the team's patience, personal attention, and regular guidance throughout the process."),
     "abuzar": ("Abuzar", "The therapists use different, creative activities according to each child's needs, making every session engaging… We are extremely happy with his progress and highly recommend Vocalzz for Occupational Therapy."),
@@ -606,7 +606,7 @@ def build_contact():
 <div class="cta-row" style="margin-top:18px">
 <button type="button" class="btn btn-cb" data-cb="other">📞 Request a call back</button>
 <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vocalzz%20Sector%20137%20Noida&amp;destination_place_id=ChIJz71slSnpDDkRpzljahBPIU0" target="_blank" rel="noopener">Get directions</a>
-<a class="btn btn-ghost" href="https://www.google.com/maps/place/?q=place_id:ChIJz71slSnpDDkRpzljahBPIU0" target="_blank" rel="noopener">See us on Google Maps</a>
+<a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Vocalzz%20Speech%20and%20Audio%20Sector%20137%20Noida&amp;query_place_id=ChIJz71slSnpDDkRpzljahBPIU0" target="_blank" rel="noopener">See us on Google Maps</a>
 </div>
 <div class="map" style="margin-top:20px"><iframe title="Map showing Vocalzz in Sector 137, Noida" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
 src="https://maps.google.com/maps?q=Vocalzz%2C%20Tower%20E-004%2C%20Logix%20Blossom%20County%2C%20Sector%20137%2C%20Noida%20201304&amp;z=16&amp;output=embed"></iframe></div>
