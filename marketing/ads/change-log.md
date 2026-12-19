@@ -88,3 +88,10 @@
 - 18 Dec daily check (17 Dec): ₹487, 257 impr, 36 clicks, CPC ₹13.5; leads 1 WhatsApp (old pages). 16 Dec revised: 2 call taps (1 each arm). Lost to rank up to 33–52%, budget 14–21%. Greater Noida (new arm) 17 clicks/₹186/0 leads; 'speech therapist in greater noida west' 10 clicks ₹126 — watch for burst. Test 12–17 Dec (Google count): new 78 clicks/₹1,698/4 leads; old 90/₹1,484/2.
 - 19 Dec daily check (18 Dec, cache may be partial): ₹451, 193 impr, 26 clicks, CPC ₹17; 0 leads. New arm only 3 clicks/₹57 vs old 23/₹394. Lost to rank 44–56%. Greater Noida (old arm) 10 clicks ₹178/0. No irrelevant terms. Test 12–18 Dec: new 81 clicks/₹1,755/4 leads; old 113/₹1,878/2.
 - 19 Dec progress report: 8–18 Dec spend ₹5,816; 30-day total ₹12,028 (promo ₹20k: ~₹7,970 left by 21 Jan). Test 12–18 Dec: new 91 clicks/₹1,904/5 WhatsApp+call leads; old 116/₹1,825/2. Since 16 Dec most clicks are map-card taps (16 Dec 42/51). Invalid-click credit (~$7) not due until ~13–27 Jan; billing not visible via Windsor.
+
+## 19 Dec 2026: page test status (12–19 Dec, 19 Dec partial; Windsor)
+- NEW pages: 625 impr, 91 clicks, ₹1,903; website visits 40 (39 + 1 sitelink), map 50, directions 3; conversions 4 (3 WhatsApp, 1 website call) → 10% of website visits; ₹476 per lead.
+- OLD pages: 759 impr, 120 clicks, ₹1,913; website visits 42 (38 + 4 sitelinks), map 78, directions 6; conversions 1 (WhatsApp, 17 Dec) → 2.4%; ₹1,913 per lead.
+- Booking app real Google-ad enquiries 13–19 Dec = 4 (13, 14, 15, 17 Dec) — matches Google's daily pattern.
+- Not yet conclusive (4 vs 1; could be chance). Odd: new arm only 3 clicks on 18 Dec and 0 on 19 Dec vs old 23 / 4 — check Experiments page.
+- Drafts for post-test relevance changes: marketing/drafts/relevance-test-v2-drafts-2026-12.md (not live).
