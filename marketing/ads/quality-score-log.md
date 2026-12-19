@@ -45,3 +45,8 @@ No change since 10 Dec. Landing page still Below average on every keyword (pages
 | vocalzz (brand) | 7 | Below | Above | **Above** | – |
 - Landing page still "Below average" on every non-brand keyword; Google has not re-rated the 10 Dec page changes yet (usually 1–2 weeks → expect ~17–24 Dec).
 - Only change: "speech therapy near me" 4 → 3 (ad relevance dropped). Not on track for 8–9 yet; next check 19 Dec.
+
+## 19 Dec 2026 (last 7 days, main campaign; no changes made)
+- NO CHANGE vs 16 Dec on any keyword. Scores: GN in 7, stammering/adults/voice near me 7, speech therapist greater noida 6, best…GN 6 (blocked), speech therapist noida 5, speech therapy noida 5, OT noida 5, speech therapy at home 5, speech therapist near me 4, voice therapy 4, speech therapy near me 3, sensory 3, centre 2, OT near me 1, brand 7.
+- Landing page still "Below average" on every non-brand keyword, 9 days after the 10 Dec page changes (Google usually re-rates in 1–2 weeks → watch 22 Dec check).
+- 7-day spend on score 1–3 keywords: speech therapy near me ₹174, OT near me ₹83, centre ₹83 (= ₹340).
