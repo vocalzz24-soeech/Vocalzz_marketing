@@ -546,12 +546,15 @@ TEAM = [("TG", "Dr. Tanu Garg", "Founder · Speech-Language Therapist & Audiolog
         ("TK", "Tanishk Kaushik", "Occupational Therapist",
          "Focuses on fine motor skills, handwriting, attention and independence.", False),
         ("MH", "Minhaj Hashmi", "Special Educator & Communication Therapist",
-         "Supports learning differences, academics and communication.", False)]
+         "Supports learning differences, academics and communication.", False),
+        ("R", "Raza", "", "", False),
+        ("MA", "Manu Agarwal", "", "", False),
+        ("P", "Parikshit", "", "", False)]
 
 
 def build_about():
     members = "".join(f"""<article class="member{' lead-member' if lead else ''}"><div class="avatar" aria-hidden="true">{ini}</div>
-<h3>{esc(name)}</h3><div class="role">{esc(role)}</div><p>{esc(bio)}</p></article>""" for ini, name, role, bio, lead in TEAM)
+<h3>{esc(name)}</h3>{f'<div class="role">{esc(role)}</div>' if role else ''}{f'<p>{esc(bio)}</p>' if bio else ''}</article>""" for ini, name, role, bio, lead in TEAM)
     body = f"""<header class="page-hero">
 <span class="eyebrow">About us</span>
 <h1>About Vocalzz Speech &amp; Audio</h1>
@@ -581,7 +584,7 @@ def build_about():
 </div>"""
     schema = [{"@context": "https://schema.org", "@type": "AboutPage", "url": f"{SITE}/about/", "mainEntity": dict(CLINIC, **{
         "@context": "https://schema.org",
-        "employee": [{"@type": "Person", "name": name, "jobTitle": role} for _, name, role, _, _ in TEAM]})}]
+        "employee": [dict({"@type": "Person", "name": name}, **({"jobTitle": role} if role else {})) for _, name, role, _, _ in TEAM]})}]
     page("/about/", "About Vocalzz Speech & Audio | Therapy Team in Sector 137, Noida",
          "Meet the Vocalzz team in Sector 137, Noida: speech therapy, audiology, occupational therapy and special education, planned together around each child.",
          [("Home", "/"), ("About us", "/about/")], body, schema)
