@@ -107,3 +107,8 @@
 - All 3 blog articles: new box right after the opening lines ("Worried your child isn't talking yet?" / "Worried about your child's speech?" / "Want to work on your stammer with a therapist?") with WhatsApp + Request a call back, Consultation ₹399.
 - Greater Noida page, BOTH test arms (new /speech-therapy-greater-noida/ and old -a): Request a call back added (new: hero + end box; old: both button rows + callback.js). Same change in both arms, so the page test stays fair.
 - Checked at phone width: call-back form opens on all 5 pages.
+
+## 19 Dec 2026 (~3:30 pm): Greater Noida ad group PAUSED in BOTH arms (owner approved, exception: stop burst waste)
+- Main campaign ad group 202199467373 and [Old pages] ad group 203693543038 paused.
+- Reason: 16–19 Dec GN = 61 of 126 clicks (48%), ₹745 of ₹1,772, 0 leads; bursts 16 Dec 1–3 pm (21), 17 Dec 5 pm (15), 18 Dec 11 am (6).
+- Plan: keep paused until the page test ends (26 Dec); then bring back as a small separate test with a lower click limit. Reverse with enable_ad_group.
