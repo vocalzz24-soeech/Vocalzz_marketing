@@ -548,11 +548,11 @@ TEAM = [("TG", "Dr. Tanu Garg", "Founder · Speech-Language Therapist & Audiolog
         ("MH", "Minhaj Hashmi", "Special Educator & Communication Therapist",
          "Supports learning differences, academics and communication.", False),
         ("JR", "Javed Raza", "", "", False),
-        ("MA", "Manu Agarwal", "", "", False),
+        ("MA", "Manu Agrawal", "", "", False),
         ("P", "Parikshit", "", "", False)]
 
 
-PHOTOS = {"Javed Raza": "javed-raza", "Parikshit": "parikshit"}
+PHOTOS = {"Javed Raza": "javed-raza", "Manu Agrawal": "manu-agrawal", "Parikshit": "parikshit"}
 
 
 def build_about():
