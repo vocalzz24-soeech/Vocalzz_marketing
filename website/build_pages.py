@@ -435,7 +435,7 @@ CB_TOPIC = {"speech-language-therapy": "speech", "child-not-talking": "late_talk
 
 
 # Google review quotes approved by the owner on 10 Dec 2026 (shortened with "…" only; no result/timeline or "best" claims, no child names)
-GOOGLE_REVIEWS_URL = "https://search.google.com/local/reviews?placeid=ChIJz71slSnpDDkRpzljahBPIU0"
+GOOGLE_REVIEWS_URL = "https://maps.google.com/maps?cid=5557810347074861479"
 REVIEWS = {
     "lalit": ("Lalit S.", "Dr. Tanu explains the therapy process clearly and ensures that we, as parents, understand how to support our child at home… We truly appreciate the team's patience, personal attention, and regular guidance throughout the process."),
     "abuzar": ("Abuzar", "The therapists use different, creative activities according to each child's needs, making every session engaging… We are extremely happy with his progress and highly recommend Vocalzz for Occupational Therapy."),

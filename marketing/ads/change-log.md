@@ -95,3 +95,7 @@
 - Booking app real Google-ad enquiries 13–19 Dec = 4 (13, 14, 15, 17 Dec) — matches Google's daily pattern.
 - Not yet conclusive (4 vs 1; could be chance). Odd: new arm only 3 clicks on 18 Dec and 0 on 19 Dec vs old 23 / 4 — check Experiments page.
 - Drafts for post-test relevance changes: marketing/drafts/relevance-test-v2-drafts-2026-12.md (not live).
+
+## 19 Dec 2026: FIX (owner approved, broken-link exception): "Read all 130 reviews on Google" link
+- Old link search.google.com/local/reviews?placeid=… opened a Google search for the address on phones/tablets (ZaubaCorp results first, profile on the side).
+- Now maps.google.com/maps?cid=5557810347074861479 (same link as the "See us on Google Maps" button) on 11 pages: home, speech-language-therapy, child-not-talking, stammering-therapy, speech-therapy-adults, therapy-at-home, occupational-therapy, behavioral-therapy, special-education, voice-therapy, audiology. Old (-a) test pages have no review link → unchanged. Affects NEW-pages arm only (bug fix).
