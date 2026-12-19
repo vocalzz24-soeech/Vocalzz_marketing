@@ -143,3 +143,4 @@ Website clicks 89 (Nov) -> 141 (Dec). Google WhatsApp/call taps ~11 each period 
   - 18 Dec 11 am: 6 GN clicks (old arm), ₹132; searches hidden.
 - 16 Dec 4 pm: 3 GN clicks for ₹1.02 → likely already filtered/credited by Google.
 - Pattern = same as 7/11/14 Dec: GN only, single hour, many clicks, 0 contacts.
+- 19 Dec 3:36 pm owner screenshot (Invalid clicks 16–19 Dec): 8 invalid vs 126 valid (5.97%); by day 3 / 1 / 3 / 1 (18 Dec 10.3%). So Google filtered only ~8 of ~42 burst clicks; the rest were charged as valid. Include 16–18 Dec in next invalid-click request (~14 Jan, within 60 days).
