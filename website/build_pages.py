@@ -482,7 +482,7 @@ def build_service(s):
 <div class="cta-row">
 <a class="btn btn-wa" href="{esc(wa(s["wa"]))}" target="_blank" rel="noopener">{esc(s.get("wa_label", "Book an assessment"))}</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
-{"" if s["slug"] == "speech-therapy-greater-noida" else f'<button type="button" class="btn btn-cb" data-cb="{CB_TOPIC.get(s["slug"], "other")}">📞 Request a call back</button>'}
+{f'<button type="button" class="btn btn-cb" data-cb="{CB_TOPIC.get(s["slug"], "other")}">📞 Request a call back</button>'}
 </div>
 {f'<p class="hero-note">{esc(s["note"])}</p>' if s.get("note") else ""}
 {"" if s["slug"] == "audiology" else '<p class="fee-line">💰 Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy from ₹600 per session</p>'}
@@ -660,6 +660,29 @@ BLOG_MID = {
 }
 
 
+# 19 Dec 2026 (owner approved): a short contact box right after each article's opening lines.
+# slug: (insert after this many </p>, question, line, call-back topic)
+BLOG_TOP = {
+    "late-talker-signs": (1, "Worried your child isn't talking yet?", "WhatsApp Dr. Tanu's team and tell us your child's age. Consultation ₹399.", "late_talker"),
+    "speech-therapy-mistakes-parents-make": (2, "Worried about your child's speech?", "WhatsApp Dr. Tanu's team and tell us your child's age. Consultation ₹399.", "late_talker"),
+    "stammering-tips-teens-adults": (2, "Want to work on your stammer with a therapist?", "WhatsApp us, at our Sector 137 clinic or online. Consultation ₹399.", "stammering"),
+}
+
+
+def top_box(post):
+    t = BLOG_TOP.get(post["slug"])
+    if not t:
+        return post["body"]
+    n, q, line, topic = t
+    box = (f'<aside class="mid-cta"><p class="mid-q">{esc(q)}</p><p>{esc(line)}</p>'
+           f'<div class="cta-row"><a class="btn btn-wa" href="{esc(wa(post["wa"]))}" target="_blank" rel="noopener">💬 WhatsApp us</a>'
+           f'<button type="button" class="btn btn-cb" data-cb="{topic}">📞 Request a call back</button></div></aside>\n')
+    body, pos = post["body"], 0
+    for _ in range(n):
+        pos = body.index("</p>", pos) + 4
+    return body[:pos] + "\n" + box + body[pos:]
+
+
 def mid_box(q, link, topic):
     return (f'<aside class="mid-cta"><p class="mid-q">{esc(q)}</p>'
             f'<p>Leave your number and we\'ll call you back, or <a href="{link[1]}">{esc(link[0])} →</a></p>'
@@ -669,6 +692,7 @@ def mid_box(q, link, topic):
 def build_post(post):
     svc_name, svc_url = post["service"]
     mid = BLOG_MID.get(post["slug"])
+    post = dict(post, body=top_box(post))
     if mid and f"<h2>{mid[0]}</h2>" in post["body"]:
         post = dict(post, body=post["body"].replace(f"<h2>{mid[0]}</h2>", mid_box(mid[1], mid[2], mid[3]) + f"<h2>{mid[0]}</h2>", 1))
     if mid:
@@ -734,7 +758,11 @@ def build_blog_index():
 <h1>Parent tips from the Vocalzz team</h1>
 <p class="lead">Simple, practical guidance on speech, language, learning and behaviour, reviewed by our therapists.</p>
 </header>
-<div class="related services-index" style="margin:12px 0 64px">{cards}</div>"""
+<div class="related services-index" style="margin:12px 0 24px">{cards}</div>
+<aside class="mid-cta" style="margin:0 0 64px"><p class="mid-q">Have a question about your child, or about stammering?</p><p>WhatsApp us 7 days a week, call, or leave your number and we\'ll call you back.</p>
+<div class="cta-row"><a class="btn btn-wa" href="{esc(wa("Hi Vocalzz, I read your parent tips and I'd like some advice."))}" target="_blank" rel="noopener">💬 WhatsApp us</a>
+<a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
+<button type="button" class="btn btn-cb" data-cb="other">📞 Request a call back</button></div></aside>"""
     page("/blog/", "Parent Tips on Speech, Learning & Behaviour | Vocalzz Speech & Audio",
          "Practical tips for parents on speech delay, stammering, sensory needs, learning and behaviour, from the Vocalzz therapy team in Sector 137, Noida.",
          [("Home", "/"), ("Parent tips", "/blog/")], body, [])

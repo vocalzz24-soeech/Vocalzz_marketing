@@ -142,19 +142,19 @@ FEE = "Consultation ₹399 (fully adjusted if you take a therapy package) · The
 HOME_FEE = "Consultation ₹399 (fully adjusted in your package) · Home visit fees shared on WhatsApp"
 
 
-def hero(tag, h1_html, lead, wa_text, photo, alt, fee=FEE, cb=None):
+def hero(tag, h1_html, lead, wa_text, photo, alt, fee=FEE, cb=None, cb_btn=None):
     wa = bp.esc(bp.wa(wa_text))
     return f"""<section class="lp-hero"><div>
 <span class="lp-tag">{tag}</span><h1>{h1_html}</h1><p class="lead">{bp.esc(lead)}</p>
-<div class="cta-row"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn btn-ghost" href="{bp.TEL}">📞 Call +91 99106 71188</a>{f'<button type="button" class="btn btn-cb" data-cb="{cb}">📞 Request a call back</button>' if cb else ""}</div>
+<div class="cta-row"><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">💬 WhatsApp us</a><a class="btn btn-ghost" href="{bp.TEL}">📞 Call +91 99106 71188</a>{f'<button type="button" class="btn btn-cb" data-cb="{cb}">📞 Request a call back</button>' if cb else ""}{f'<button type="button" class="btn btn-cb" data-cb="{cb_btn}">📞 Request a call back</button>' if cb_btn and not cb else ""}</div>
 {f'<p class="fee-line">💰 {bp.esc(fee)}</p>' if fee else ""}
 <ul class="lp-trust">{"".join(f"<li>{bp.esc(t)}</li>" for t in (TRUST + [CCTV] if cb else TRUST))}</ul>{("\n" + bp.reviews_html(["anjali"] if cb == "stammering" else ["lalit", "anjali"])) if cb else ""}</div>
 <figure>{img(photo, alt, lazy=False)}</figure></section>"""
 
 
-def end(title, line, wa_text):
+def end(title, line, wa_text, cb=None):
     return f"""<section class="lp-end"><h2 style="margin-top:0">{bp.esc(title)}</h2><p>{bp.esc(line)}</p>
-<a class="btn btn-wa" href="{bp.esc(bp.wa(wa_text))}" target="_blank" rel="noopener">💬 WhatsApp us 7 days a week</a>
+<a class="btn btn-wa" href="{bp.esc(bp.wa(wa_text))}" target="_blank" rel="noopener">💬 WhatsApp us 7 days a week</a>{f'\n<button type="button" class="btn btn-cb" data-cb="{cb}">📞 Request a call back</button>' if cb else ""}
 <p class="lp-note" style="margin:12px 0 0">Tower E-004, Logix Blossom County, Sector 137, Noida · Clinic visits Mon–Sat, 10 am–8 pm</p></section>"""
 
 
@@ -318,7 +318,7 @@ def greater_noida():
 {FLAG.format("Greater Noida (playful style)") if PREVIEW else ""}
 {hero("📍 For Greater Noida &amp; Greater Noida West families", '<span class="c1">Speech therapy</span> <span class="c2">that fits</span> <span class="c3">your family</span>',
       "Come to our Sector 137 clinic right next to the Noida–Greater Noida Expressway, have therapy at home in some areas, or join online. Same RCI-registered speech therapist, same home practice plan.",
-      wa_text, "sensory-room", "The Vocalzz sensory room")}
+      wa_text, "sensory-room", "The Vocalzz sensory room", cb_btn="speech")}
 
 <section class="lp-sec"><h2>3 ways to get therapy</h2>{_cards([
     ("🏥 At our clinic", "Sector 137, next to the Noida–Greater Noida Expressway. Play room, sensory room and therapy rooms. Mon–Sat, 10 am–8 pm, by appointment."),
@@ -344,7 +344,7 @@ def greater_noida():
         ("Start with an assessment 🌱", "Then a clear plan and home practice after every session.")])}
 
 <section class="lp-sec"><h2>🤔 Families often ask</h2>{bp.faq_html(s["faqs"])}</section>
-{end("Greater Noida, we're close by 🌈", "Tell us your area, your child's age and your concern. We reply on WhatsApp 7 days a week.", wa_text)}
+{end("Greater Noida, we're close by 🌈", "Tell us your area, your child's age and your concern. We reply on WhatsApp 7 days a week.", wa_text, cb="speech")}
 </div>"""
 
 
