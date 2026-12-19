@@ -133,3 +133,13 @@ Website clicks 89 (Nov) -> 141 (Dec). Google WhatsApp/call taps ~11 each period 
 - Google confirmed "activity that did not fit a profile of normal user behavior". Most was already filtered (not charged).
 - Extra credit of approx. $7.00 (~₹600) for invalid traffic not auto-filtered; arrives in 4–6 weeks in Billing → Transaction history ("Invalid activity"). Amount approximate.
 - Conclusion: the Greater Noida bursts were abnormal (confirmed by Google). Next manual investigation possible ~14 Jan (1 per 30 days).
+
+## 19 Dec: burst check 16–19 Dec (19 Dec to ~2 pm), both test arms
+- Account: 126 clicks, ₹1,772, 1 lead (17 Dec, 11 am, Child Speech + Stammering 0.5 each).
+- Greater Noida ad group: 61 clicks (48%), ₹745 (42%), 0 leads.
+- Bursts (normal hour = 1–4 clicks across whole account):
+  - 16 Dec 1–2 pm: 21 GN clicks in 2 h (9 old arm 1 pm, 12 new arm 2 pm), ₹283. Visible search term only "speech therapy in greater noida" (3).
+  - 17 Dec 5 pm: 15 GN clicks in 1 h (new arm), ₹157. Search terms that day: "speech therapist in greater noida west" 10 clicks ₹126 (new term; earlier block on "best…" didn't cover it).
+  - 18 Dec 11 am: 6 GN clicks (old arm), ₹132; searches hidden.
+- 16 Dec 4 pm: 3 GN clicks for ₹1.02 → likely already filtered/credited by Google.
+- Pattern = same as 7/11/14 Dec: GN only, single hour, many clicks, 0 contacts.
