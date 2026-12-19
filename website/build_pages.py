@@ -547,13 +547,16 @@ TEAM = [("TG", "Dr. Tanu Garg", "Founder · Speech-Language Therapist & Audiolog
          "Focuses on fine motor skills, handwriting, attention and independence.", False),
         ("MH", "Minhaj Hashmi", "Special Educator & Communication Therapist",
          "Supports learning differences, academics and communication.", False),
-        ("R", "Raza", "", "", False),
+        ("JR", "Javed Raza", "", "", False),
         ("MA", "Manu Agarwal", "", "", False),
         ("P", "Parikshit", "", "", False)]
 
 
+PHOTOS = {"Javed Raza": "javed-raza", "Parikshit": "parikshit"}
+
+
 def build_about():
-    members = "".join(f"""<article class="member{' lead-member' if lead else ''}"><div class="avatar" aria-hidden="true">{ini}</div>
+    members = "".join(f"""<article class="member{' lead-member' if lead else ''}"><div class="avatar" aria-hidden="true">{f'<img src="/team/{PHOTOS[name]}.webp" alt="" width="400" height="400" loading="lazy" decoding="async">' if name in PHOTOS else ini}</div>
 <h3>{esc(name)}</h3>{f'<div class="role">{esc(role)}</div>' if role else ''}{f'<p>{esc(bio)}</p>' if bio else ''}</article>""" for ini, name, role, bio, lead in TEAM)
     body = f"""<header class="page-hero">
 <span class="eyebrow">About us</span>
