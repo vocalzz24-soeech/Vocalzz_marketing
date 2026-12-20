@@ -197,6 +197,17 @@ th{color:var(--cyan);font-size:13px}
 .ls-top{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:10px}
 .ls-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}.ls-opts button{min-height:70px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.05);font-size:24px;font-weight:800}.ls-opts button.ok{background:#2fe39a;border-color:#2fe39a;color:#04213f}.ls-opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
 .ls-fb{text-align:center;min-height:48px;font-size:16px;margin:6px 0 0}.ls-fb small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.iv-guide{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;background:rgba(255,255,255,.04)}.iv-guide summary{font-weight:800;cursor:pointer;min-height:32px;display:flex;align-items:center}.iv-guide h5{margin:12px 0 4px;font-size:16px;color:var(--cyan)}.iv-guide ul{margin:0;padding-left:20px}.iv-guide li{margin:3px 0}
+.iv-plan{margin:8px 0;padding-left:22px}.iv-plan li{margin:6px 0}.iv-plan small{color:var(--mut)}.iv-plan span{display:block;color:#cfe6ff;font-style:italic}
+.iv-run [hidden],.iv-rep [hidden]{display:none!important}.iv-q{font-size:22px;font-weight:800}.iv-live{margin:8px 0 10px;font-weight:700;min-height:24px}.iv-live .ec-lvl{margin:6px 0 0}
+.iv-rep{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;background:linear-gradient(160deg,#0c2a4f,#061730)}.iv-rep h5{margin:16px 0 6px;font-size:17px}
+.iv-head{display:flex;gap:16px;align-items:center}.iv-head h4{margin:0;font-size:21px}.iv-head p{margin:4px 0 0;color:var(--mut)}
+.iv-score{flex:none;width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.1) 0);display:grid;place-items:center;position:relative}.iv-score:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#071c36}.iv-score b,.iv-score small{position:relative}.iv-score b{font-size:32px;line-height:1}.iv-score small{position:absolute;bottom:22px;font-size:12px;color:var(--mut)}
+.iv-rows{display:grid;gap:8px;margin-top:14px}.iv-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.05);border-left:5px solid #64748b}
+.iv-row.g{border-left-color:#2fe39a}.iv-row.a{border-left-color:#ffb547}.iv-row.r{border-left-color:#ff6b6f}.iv-row small{display:block;color:var(--mut);font-size:13px;line-height:1.35}.iv-ic{font-size:22px}.iv-val{font-weight:800;text-align:right;font-size:14px;max-width:9.5em}
+.iv-row.g .iv-val{color:#2fe39a}.iv-row.a .iv-val{color:#ffb547}.iv-row.r .iv-val{color:#ff8a8e}
+.iv-ok{margin:0;padding-left:20px}.iv-fix{margin:0;padding-left:22px}.iv-fix li{margin:8px 0}.iv-fix span{display:block;color:#cfe6ff;margin:2px 0 6px}.iv-acts{margin-top:16px}.iv-rep audio{width:100%;margin-top:10px}
+@media(max-width:600px){.iv-row{grid-template-columns:auto minmax(0,1fr)}.iv-val{grid-column:2;text-align:left;max-width:none}}
 .pm-num{font-size:34px;font-weight:800;color:var(--cyan);margin-right:6px}.lp-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pm-say{text-align:center;font-size:18px;font-weight:700;min-height:28px;margin:4px 0 6px}
 @media(max-width:600px){.vf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}.ec-sl input[type=range]{width:96px}}
@@ -236,6 +247,7 @@ header.bar{position:sticky;top:0;z-index:20;background:rgba(4,15,31,.82);backdro
 .qs .q p{font-size:17px}
 .labtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
 .labtabs .chip{flex:none}
+.lab-swipe{display:none;margin:-6px 0 10px;font-size:13px;color:var(--mut)}@media(max-width:860px){.lab-swipe{display:block}}
 #stage{--acc2:var(--acc);background:radial-gradient(circle at 50% 30%,#0f3460,#05152b);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:440px;position:relative;overflow:hidden}
 #stage h3{margin:0 0 2px;font-size:24px}#stage .hint{color:var(--mut);margin:0 0 14px;font-size:15px}
 .stage-glow{position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(47,143,220,.15),transparent 40%);animation:rot 12s linear infinite;pointer-events:none}

@@ -21,9 +21,8 @@ LAB = (ROOT / "marketing/online-programme/feature-lab/index.html").read_text()
 lab_css = LAB.split("<style>", 1)[1].split("</style>", 1)[0]
 helpers = LAB[LAB.index("const loop=fn=>"):LAB.index("/* ---------- demos ---------- */")]
 tools = LAB[LAB.index("const D={};"):LAB.index("/* ---------- summary ---------- */")]
-for drop in ("hub", "hero", "bento", "lang", "check", "journey",  # page has its own versions
-             "onset", "today", "vfe", "mpt", "rmirror", "echo", "lips", "listen", "pacem"):  # new demos: lab only until approved
-    m = re.search(r"\nD\.%s=el=>.*?(?=\nD\.[a-z]+=el=>|\Z)" % drop, tools, re.S)
+for drop in ("hub", "hero", "bento", "lang", "check", "journey"):  # page has its own versions
+    m = re.search(r"\nD\.%s=el=>.*?(?=\nD\.[a-z]+=el=>|\n/\*|\Z)" % drop, tools, re.S)
     tools = tools.replace(m.group(0), "")
 helpers = helpers.replace('const acc=()=>getComputedStyle(document.getElementById("stage"))',
                           'const acc=()=>getComputedStyle(document.getElementById("stage")||document.body)')
@@ -63,6 +62,7 @@ header.bar{position:sticky;top:0;z-index:20;background:rgba(4,15,31,.82);backdro
 .qs .q p{font-size:17px}
 .labtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
 .labtabs .chip{flex:none}
+.lab-swipe{display:none;margin:-6px 0 10px;font-size:13px;color:var(--mut)}@media(max-width:860px){.lab-swipe{display:block}}
 #stage{--acc2:var(--acc);background:radial-gradient(circle at 50% 30%,#0f3460,#05152b);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:440px;position:relative;overflow:hidden}
 #stage h3{margin:0 0 2px;font-size:24px}#stage .hint{color:var(--mut);margin:0 0 14px;font-size:15px}
 .stage-glow{position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(47,143,220,.15),transparent 40%);animation:rot 12s linear infinite;pointer-events:none}
@@ -178,7 +178,12 @@ function tool(id){stop.forEach(fn=>fn());stop=[];micOff();cur=id;lt.querySelecto
  document.getElementById("tt").textContent=T("tool_"+id+"_t");document.getElementById("td").textContent=T("tool_"+id+"_d");
  stage.innerHTML="";D[id](stage);}
 lt.onclick=e=>{const b=e.target.closest(".chip");if(b)tool(b.dataset.t)};
-let labOn=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!labOn){labOn=true;tool(P.tools[0])}},{rootMargin:"200px"}).observe(document.getElementById("stage"));
+let labOn=false;const want=location.hash.startsWith("#tool-")?location.hash.slice(6):"";
+if(want&&P.tools.includes(want)){labOn=true;tool(want);setTimeout(()=>document.getElementById("stage").scrollIntoView({block:"start"}),60)}
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!labOn){labOn=true;tool(P.tools[0])}},{rootMargin:"200px"}).observe(document.getElementById("stage"));
+window.__vzOpen=id=>{if(id==="check"){document.getElementById("qs").scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(P.tools.includes(id)){labOn=true;tool(id);document.getElementById("stage").scrollIntoView({behavior:"smooth",block:"start"});return}
+ const dir=Object.keys(P.all).find(d=>P.all[d].includes(id));if(dir)location.href="../"+dir+"/"+(lang==="en"?"":"?lang="+lang)+"#tool-"+id};
 
 /* ---------- free sample: ask for a number first ---------- */
 try{const q=new URLSearchParams(location.search),gc=q.get("gclid")||q.get("gbraid")||q.get("wbraid");if(gc)sessionStorage.setItem("vz_gclid",gc);if(gc||q.get("gad_source"))sessionStorage.setItem("vz_ad","1")}catch(e){}
@@ -247,7 +252,7 @@ def page(topic):
     labtabs = "".join(f'<button class="chip" data-t="{t}" data-k="tool_{t}_t">{e(en[f"tool_{t}_t"])}</button>' for t in T["tools"])
     weeks = "".join(f'<button class="wk"><div class="f"><span data-k="wk">{e(en["wk"])}</span>&nbsp;{i + 1}</div><div class="b" data-k="w{i}">{e(en[f"w{i}"])}</div></button>' for i in range(12))
     faq = "".join(f'<details><summary data-k="fq{i}">{e(en[f"fq{i}"])}</summary><p data-k="fa{i}">{e(en[f"fa{i}"])}</p></details>' for i in range(4))
-    data = {"topic": topic, "code": TOPICS[topic]["code"], "cbTopic": {"stam": "stammering", "voice": "adult", "clear": "adult"}[topic], "tools": T["tools"], "waTag": WA_TAG[topic], "L": L}
+    data = {"topic": topic, "code": TOPICS[topic]["code"], "cbTopic": {"stam": "stammering", "voice": "adult", "clear": "adult"}[topic], "tools": T["tools"], "all": {TOPICS[x]["dir"]: TOPICS[x]["tools"] for x in TOPIC_KEYS}, "waTag": WA_TAG[topic], "L": L}
     wa = "https://wa.me/919910671188?text=" + __import__("urllib.parse").parse.quote(f"[{WA_TAG[topic]}] " + en["wa_msg"])
     robots = '<meta name="robots" content="noindex, nofollow">' if PREVIEW else ""
     return f"""<!DOCTYPE html>
@@ -290,7 +295,7 @@ def page(topic):
 
 <section class="sec" id="lab"><div class="wrap rv">
  <h2 data-k="lab_h">{e(en['lab_h'])}</h2><p class="lead" data-k="lab_p">{e(en['lab_p'])}</p>
- <div class="labtabs" id="labtabs">{labtabs}</div>
+ <div class="labtabs" id="labtabs">{labtabs}</div><p class="lab-swipe" data-k="lab_swipe">{e(en["lab_swipe"])}</p>
  <div id="stage"><div class="stage-glow"></div><h3 id="tt"></h3><p class="hint" id="td"></p><div id="demo"></div></div>
 </div></section>
 

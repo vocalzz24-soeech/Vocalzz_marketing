@@ -1,7 +1,7 @@
 """Insert new-tools.js, its CSS and the 9 feature entries into the feature lab (index.html). Re-runnable."""
 import pathlib,re
 here=pathlib.Path(__file__).parent
-p=here/"index.html";s=p.read_text();js=(here/"new-tools.js").read_text()
+p=here/"index.html";s=p.read_text();js=(here/"new-tools.js").read_text();warm=(here/"warm-test.js").read_text()
 CSS="""/* NEW-CSS-START */
 .on-word{font-size:clamp(22px,4vw,30px);font-weight:800;margin:12px 0 6px}.on-word b{color:var(--cyan)}
 .on-res{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:40px;font-size:16px}
@@ -37,6 +37,17 @@ CSS="""/* NEW-CSS-START */
 .ls-top{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:10px}
 .ls-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}.ls-opts button{min-height:70px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.05);font-size:24px;font-weight:800}.ls-opts button.ok{background:#2fe39a;border-color:#2fe39a;color:#04213f}.ls-opts button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
 .ls-fb{text-align:center;min-height:48px;font-size:16px;margin:6px 0 0}.ls-fb small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.iv-guide{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;background:rgba(255,255,255,.04)}.iv-guide summary{font-weight:800;cursor:pointer;min-height:32px;display:flex;align-items:center}.iv-guide h5{margin:12px 0 4px;font-size:16px;color:var(--cyan)}.iv-guide ul{margin:0;padding-left:20px}.iv-guide li{margin:3px 0}
+.iv-plan{margin:8px 0;padding-left:22px}.iv-plan li{margin:6px 0}.iv-plan small{color:var(--mut)}.iv-plan span{display:block;color:#cfe6ff;font-style:italic}
+.iv-run [hidden],.iv-rep [hidden]{display:none!important}.iv-q{font-size:22px;font-weight:800}.iv-live{margin:8px 0 10px;font-weight:700;min-height:24px}.iv-live .ec-lvl{margin:6px 0 0}
+.iv-rep{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;background:linear-gradient(160deg,#0c2a4f,#061730)}.iv-rep h5{margin:16px 0 6px;font-size:17px}
+.iv-head{display:flex;gap:16px;align-items:center}.iv-head h4{margin:0;font-size:21px}.iv-head p{margin:4px 0 0;color:var(--mut)}
+.iv-score{flex:none;width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(255,255,255,.1) 0);display:grid;place-items:center;position:relative}.iv-score:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#071c36}.iv-score b,.iv-score small{position:relative}.iv-score b{font-size:32px;line-height:1}.iv-score small{position:absolute;bottom:22px;font-size:12px;color:var(--mut)}
+.iv-rows{display:grid;gap:8px;margin-top:14px}.iv-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.05);border-left:5px solid #64748b}
+.iv-row.g{border-left-color:#2fe39a}.iv-row.a{border-left-color:#ffb547}.iv-row.r{border-left-color:#ff6b6f}.iv-row small{display:block;color:var(--mut);font-size:13px;line-height:1.35}.iv-ic{font-size:22px}.iv-val{font-weight:800;text-align:right;font-size:14px;max-width:9.5em}
+.iv-row.g .iv-val{color:#2fe39a}.iv-row.a .iv-val{color:#ffb547}.iv-row.r .iv-val{color:#ff8a8e}
+.iv-ok{margin:0;padding-left:20px}.iv-fix{margin:0;padding-left:22px}.iv-fix li{margin:8px 0}.iv-fix span{display:block;color:#cfe6ff;margin:2px 0 6px}.iv-acts{margin-top:16px}.iv-rep audio{width:100%;margin-top:10px}
+@media(max-width:600px){.iv-row{grid-template-columns:auto minmax(0,1fr)}.iv-val{grid-column:2;text-align:left;max-width:none}}
 .pm-num{font-size:34px;font-weight:800;color:var(--cyan);margin-right:6px}.lp-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pm-say{text-align:center;font-size:18px;font-weight:700;min-height:28px;margin:4px 0 6px}
 @media(max-width:600px){.vf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}.ec-sl input[type=range]{width:96px}}
@@ -54,6 +65,10 @@ FE=[
  dict(id="pacem",n="Live pace meter",where="Stammering page",what="Talk or read; a needle shows your speaking speed (syllables per second) in Slow, Comfortable or Fast zones, leaving out pauses.",why="Rate control is part of smooth speech; real-time feedback helps people slow down.",mine="Keep. Rough on noisy mics.",eff="Medium",speed="Light",demo=1)]
 def jsstr(v): return '"'+v.replace('\\','\\\\').replace('"','\\"')+'"'
 ent="".join("{"+",".join(f"{k}:{jsstr(v) if isinstance(v,str) else v}" for k,v in {**{"id":e["id"],"n":e["n"],"src":"New (demo)"},**{k:e[k] for k in e if k not in("id","n")}}.items())+"},\n" for e in FE)
+# replace the interview tool with the test version
+a=s.index("D.warm=el=>");b=s.index("\nD.phone=el=>")
+s=s[:a]+warm.rstrip("\n")+s[b:]
+s=re.sub(r'\{id:"warm",n:.*?\},\n','{id:"warm",n:"Interview test (60 s)",src:"Preview 1, now a test",where:"All 3 pages",what:"Answer \'Tell me about yourself\' for up to 60 seconds. You get a score and a report on length, speed, pauses, smooth flow, voice melody and loudness, plus what went well, what to work on (with links to the right tools), the how-to-answer guide, a play-back and a WhatsApp button.",why:"Interviews are the main goal of this audience. A test with feedback feels like real coaching, and the result can come to you on WhatsApp.",mine:"Keep. Measures how they speak, not what they say.",eff:"Done",speed:"Light"},\n',s,count=1)
 # remove old insertions
 s=re.sub(r"/\* NEW-CSS-START \*/.*?/\* NEW-CSS-END \*/\n","",s,flags=re.S)
 s=re.sub(r"/\* NEW-TOOLS-START \*/.*?/\* NEW-TOOLS-END \*/\n","",s,flags=re.S)

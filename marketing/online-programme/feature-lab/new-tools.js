@@ -56,8 +56,8 @@ D.today=el=>{const H=(c,t)=>"📖 Handbook "+c+": "+t;
   ["Facing the fear",[["Fear ladder: build or update yours",3,"ladder"],[H("7A","stammer on purpose, easy and calm"),3],["Phone-call practice: one full call",4,"phone"]]],
   ["Thoughts and feelings",[[H("8A","thought check"),4],[H("8B","body scan and calm-down"),3],["Easy start guide: 5 words",3,"breath"]]],
   ["Phone calls",[["Phone-call practice: one full call",5,"phone"],["Pace meter: say your phone opening line",2,"pacem"],[H("9A","make one real call"),3]]],
-  ["Interviews",[["Interview warm-up: 60 seconds",4,"warm"],["Pacing coach: the Interview line",3,"pace"],[H("10B","common questions"),3]]],
-  ["Groups, meetings and talks",[["Pace meter: 1 minute about your day",3,"pacem"],["Interview warm-up: 60 seconds",3,"warm"],[H("11B","a 1-minute talk"),4]]],
+  ["Interviews",[["Interview test: 60 seconds",4,"warm"],["Pacing coach: the Interview line",3,"pace"],[H("10B","common questions"),3]]],
+  ["Groups, meetings and talks",[["Pace meter: 1 minute about your day",3,"pacem"],["Interview test: 60 seconds",3,"warm"],[H("11B","a 1-minute talk"),4]]],
   ["Keeping your progress",[[H("12A","your 10-minute daily routine"),5],["Easy-start meter: 3 greens",2,"onset"],["Pacing coach: one line",3,"pace"]]]]},
  voice:{n:"Voice",w:[
   ["Understanding your voice",[[H("1A","be a voice detective"),4],["Voice meters: check your pitch",3,"meters"],["Aaa timer: 3 tries",3,"mpt"]]],
@@ -70,7 +70,7 @@ D.today=el=>{const H=(c,t)=>"📖 Handbook "+c+": "+t;
   ["Easy starts and a stronger voice",[["Easy-start meter: 3 greens",4,"onset"],["Voice meters: loudness",3,"meters"],[H("8B","louder without shouting"),3]]],
   ["Expression and presence",[["Pace meter: talk for 1 minute",3,"pacem"],["Pacing coach: one line",3,"pace"],[H("9A","melody: no more flat voice"),4]]],
   ["Phone and online calls",[["Phone-call practice",4,"phone"],["Voice meters: loudness",3,"meters"],[H("10A","your phone voice"),3]]],
-  ["Interviews and long talks",[["Interview warm-up",4,"warm"],["Aaa timer: 3 tries",2,"mpt"],[H("11B","long talks without tiring"),4]]],
+  ["Interviews and long talks",[["Interview test",4,"warm"],["Aaa timer: 3 tries",2,"mpt"],[H("11B","long talks without tiring"),4]]],
   ["Keeping your voice healthy",[["Daily voice routine: all 4 steps",6,"vfe"],["Aaa timer + S/Z test",2,"mpt"],[H("12B","when your voice has a bad day"),2]]]]},
  clear:{n:"Clear Sounds",w:[
   ["Understanding your sounds",[[H("1A","be a sound detective"),4],["Listening game: 10 rounds",4,"listen"],["Answer the 4 self-check questions",2,"check"]]],
@@ -83,9 +83,9 @@ D.today=el=>{const H=(c,t)=>"📖 Handbook "+c+": "+t;
   ["The L sound, and R vs L",[[H("8A","a clear L"),4],["R-sound mirror",3,"rmirror"],["Listening game: R vs L",3,"listen"]]],
   ["From words to sentences",[["Listening game: all sounds",3,"listen"],[H("9A","word pairs"),4],["Sound X-ray: your sound in words",3,"xray"]]],
   ["Into real conversation",[["Lip mirror: watch yourself say a sentence",3,"lips"],[H("10A","catch it and fix it"),4],["Sound X-ray",3,"xray"]]],
-  ["Interviews and fast talk",[["Interview warm-up",4,"warm"],["Pace meter: keep it clear at normal speed",3,"pacem"],[H("11B","clear on the phone"),3]]],
+  ["Interviews and fast talk",[["Interview test",4,"warm"],["Pace meter: keep it clear at normal speed",3,"pacem"],[H("11B","clear on the phone"),3]]],
   ["Keeping your sounds clear",[[H("12A","your 10-minute routine"),5],["Sound X-ray",3,"xray"],["Listening game",2,"listen"]]]]}};
- let st=lsGet("vz_today",{topic:"stam",week:1,done:{},days:[]});
+ let st=lsGet("vz_today",{topic:"stam",week:1,done:{},days:[]});if(window.PAGE&&window.PAGE.topic)st.topic=window.PAGE.topic;
  el.innerHTML=`${guide(["Pick your programme and the week you are in.","Do the items in order. Tap <b>Open →</b> to jump to that tool, then come back and tick it.","Tick all items to keep your streak going. About 10 minutes a day."],"A few minutes every day helps more than one long session a week.")}
  <div class="row" id="tp"></div><div class="tw" id="tw"></div>
  <div class="td-card"><div class="td-head"><div><small id="tsub"></small><h4 id="th"></h4></div><div class="td-ring" id="tr"></div></div><ul class="td-list" id="tl"></ul></div>
@@ -245,7 +245,7 @@ D.lips=el=>{const T={s:{n:"S",w:"sun",how:"Smile a little, teeth almost closed."
  const kill=()=>{cancelAnimationFrame(raf);if(vid&&vid.srcObject){vid.srcObject.getTracks().forEach(t=>t.stop());vid.srcObject=null}};stop.push(kill);
  const bar=(lab,v,th,on)=>`<div class="lp-bar${on?" on":""}"><span>${lab}</span><em><i style="width:${Math.min(100,v*100)}%"></i><b style="left:${th*100}%"></b></em></div>`;
  $("#lc").onclick=async function(){this.disabled=true;$("#ls").textContent="Loading face tracking…";
-  try{const base=new URL("mp/",location.href).href,V=await import(base+"vision_bundle.mjs");const fs=await V.FilesetResolver.forVisionTasks(base+"wasm");
+  try{const base=new URL("/vendor/mediapipe-1.5.0/",location.href).href,V=await import(base+"vision_bundle.mjs");const fs=await V.FilesetResolver.forVisionTasks(base+"wasm");
    const opt=d=>({baseOptions:{modelAssetPath:base+"face_landmarker.task",delegate:d},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:true});
    try{fl=await V.FaceLandmarker.createFromOptions(fs,opt("GPU"))}catch(e){fl=await V.FaceLandmarker.createFromOptions(fs,opt("CPU"))}
   }catch(e){$("#ls").textContent="Face tracking could not load here. Open this page on vocalzz.com in Chrome or Safari.";this.disabled=false;window.__lips="noload";return}
