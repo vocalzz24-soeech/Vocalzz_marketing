@@ -113,3 +113,9 @@
 - Reason: 16–19 Dec GN = 61 of 126 clicks (48%), ₹745 of ₹1,772, 0 leads; bursts 16 Dec 1–3 pm (21), 17 Dec 5 pm (15), 18 Dec 11 am (6).
 - Plan: keep paused until the page test ends (26 Dec); then bring back as a small separate test with a lower click limit. Reverse with enable_ad_group.
 - 20 Dec daily check (19 Dec): ₹409, 230 impr, 19 clicks, CPC ₹21.5, 0 conversions (18 Dec: ₹451, 26 clicks, 2 directions). IS 44% (rank-lost 56%, budget-lost 0%). New pages 5 clicks/₹114, old pages 14/₹294, 0 leads both. Greater Noida ₹53 before 3:30 pm pause. No block suggestions (all paid searches relevant).
+
+## 20 Dec 2026: OWNER DECISION — end page test early, keep NEW pages
+- Owner: checks show no issue with either design; new pages better (more realistic, colourful) → switch to new pages now (6 days before planned 26 Dec end).
+- Data at decision (12–20 Dec): new pages website 40 visits → 3.5–4 taps (~9%); old 43 → 1 (~2%); not statistically conclusive (p≈0.16) but new ahead on every check; old arm 65% map clicks.
+- Action: owner ends experiment in Google Ads UI (Experiments → "Old vs new pages" → End experiment; NOT Apply, since the base campaign already = new pages). Trial "[Old pages]" (24622515794) stops; base campaign 24534307196 gets 100% traffic.
+- Page-test freeze lifted → next single experiment can start on the main campaign (proposal: map card / location asset on vs off).
