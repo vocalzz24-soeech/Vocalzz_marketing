@@ -36,6 +36,8 @@ main{max-width:none;padding:0;margin:0}
 .bx .big{position:absolute;right:16px;bottom:8px;font-size:clamp(48px,7vw,84px);font-weight:800;line-height:1;background:linear-gradient(180deg,#9fdcff,#2f8fdc);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(92,200,255,.45))}
 body{background:radial-gradient(1100px 600px at 85% -5%,#123d6c 0,transparent 60%),var(--bg)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media(max-width:600px){#stage{padding:10px}.tx-cap{font-size:13.5px}}
+.res-ent{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,181,71,.12);border:1px solid rgba(255,181,71,.35);font-size:14.5px}
 header.bar{position:sticky;top:0;z-index:20;background:rgba(4,15,31,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
@@ -164,6 +166,7 @@ qs.onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;ans[b.dataset.q
  document.getElementById("bar").style.width=Object.keys(ans).length*25+"%";checkResult()};
 function checkResult(){if(Object.keys(ans).length<4)return;const often=Object.values(ans).filter(v=>v===1).length,some=Object.values(ans).filter(v=>v===2).length;
  document.getElementById("resh").textContent=T(often>=1||some>=2?"res_hi":"res_lo");
+ let en=document.getElementById("resent");if(!en){en=document.createElement("p");en.id="resent";en.className="res-ent";document.getElementById("resh").after(en)}en.textContent=P.topic==="voice"&&ans[1]&&ans[1]<=2?T("res_ent"):"";en.style.display=en.textContent?"":"none";
  const EN=["Often","Sometimes","Rarely"];document.getElementById("reswa").href=WA+encodeURIComponent("["+P.waTag+" · self-check] My answers: "+[0,1,2,3].map(i=>(i+1)+") "+EN[ans[i]-1]).join(", ")+". My city: ");
  document.getElementById("res").style.display="block"}
 
