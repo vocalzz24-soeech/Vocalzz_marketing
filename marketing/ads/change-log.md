@@ -112,3 +112,4 @@
 - Main campaign ad group 202199467373 and [Old pages] ad group 203693543038 paused.
 - Reason: 16–19 Dec GN = 61 of 126 clicks (48%), ₹745 of ₹1,772, 0 leads; bursts 16 Dec 1–3 pm (21), 17 Dec 5 pm (15), 18 Dec 11 am (6).
 - Plan: keep paused until the page test ends (26 Dec); then bring back as a small separate test with a lower click limit. Reverse with enable_ad_group.
+- 20 Dec daily check (19 Dec): ₹409, 230 impr, 19 clicks, CPC ₹21.5, 0 conversions (18 Dec: ₹451, 26 clicks, 2 directions). IS 44% (rank-lost 56%, budget-lost 0%). New pages 5 clicks/₹114, old pages 14/₹294, 0 leads both. Greater Noida ₹53 before 3:30 pm pause. No block suggestions (all paid searches relevant).
