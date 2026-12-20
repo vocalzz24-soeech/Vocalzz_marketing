@@ -21,7 +21,8 @@ LAB = (ROOT / "marketing/online-programme/feature-lab/index.html").read_text()
 lab_css = LAB.split("<style>", 1)[1].split("</style>", 1)[0]
 helpers = LAB[LAB.index("const loop=fn=>"):LAB.index("/* ---------- demos ---------- */")]
 tools = LAB[LAB.index("const D={};"):LAB.index("/* ---------- summary ---------- */")]
-for drop in ("hub", "hero", "bento", "lang", "check", "journey"):  # page has its own versions
+for drop in ("hub", "hero", "bento", "lang", "check", "journey",  # page has its own versions
+             "onset", "today", "vfe", "mpt", "rmirror", "echo", "lips", "listen", "pacem"):  # new demos: lab only until approved
     m = re.search(r"\nD\.%s=el=>.*?(?=\nD\.[a-z]+=el=>|\Z)" % drop, tools, re.S)
     tools = tools.replace(m.group(0), "")
 helpers = helpers.replace('const acc=()=>getComputedStyle(document.getElementById("stage"))',
