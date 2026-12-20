@@ -3,6 +3,8 @@
   Cache-Control: public, max-age=31536000, immutable
 /photos/*
   Cache-Control: public, max-age=2592000
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
 /favicon.svg
   Cache-Control: public, max-age=2592000
 /*
@@ -15,5 +17,7 @@
   Permissions-Policy: camera=(self), microphone=(self), geolocation=()
 /online-edf6b2/*
   X-Robots-Tag: noindex, nofollow
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
 /files-e54a6e/*
   X-Robots-Tag: noindex, nofollow
