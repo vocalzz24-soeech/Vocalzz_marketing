@@ -11,6 +11,8 @@
   Permissions-Policy: camera=(), microphone=(self), geolocation=()
 /lab-1d1a72/*
   X-Robots-Tag: noindex, nofollow
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
 /online-edf6b2/*
   X-Robots-Tag: noindex, nofollow
 /files-e54a6e/*
