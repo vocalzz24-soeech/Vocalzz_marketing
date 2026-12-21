@@ -138,7 +138,7 @@ def steps(items):
         f'<div><i>{i + 1}</i><b>{bp.esc(t)}</b>{bp.esc(d)}</div>' for i, (t, d) in enumerate(items)) + "</div></section>"
 
 
-FEE = "Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy starting from ₹600 per session"  # owner, 7 Dec 2026: same for everyone
+FEE = "Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy starting from ₹633 per session"  # owner, 7 Dec 2026: same for everyone
 HOME_FEE = "Consultation ₹399 (fully adjusted in your package) · Home visit fees shared on WhatsApp"
 
 
