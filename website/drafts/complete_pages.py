@@ -467,12 +467,63 @@ CLINIC_FULL = dict(bp.CLINIC, email="contactus@vocalzz.com", image="https://voca
                                                "opens": "10:00", "closes": "20:00"}])
 
 
+# Owner decisions pending (21 Dec 2026 audit, points 1, 2, 3, 4, 5, 6). All False = the version the owner has seen.
+OPT = dict(merge_tanu=False, no_hero_chips=False, swipe_gallery=False, short_titles=False, dark_wa=False, reviewed_by=False)
+SHORT = {  # titles <= 60 characters, descriptions <= 155 (point 4)
+    "speech-language-therapy": ("Speech Therapy in Sector 137, Noida | Vocalzz Speech & Audio",
+                                "Speech therapy in Sector 137, Noida for late talkers, autism, stammering, unclear speech and adults after stroke, with home practice after every session."),
+    "child-not-talking": ("Child Not Talking? Speech Delay Therapy Noida | Vocalzz",
+                          "Is your 2 or 3 year old not talking yet? Play-based speech therapy for late talkers in Sector 137, Noida, with simple activities to practise at home."),
+    "stammering-therapy": ("Stammering (हकलाना) Therapy in Noida | Vocalzz",
+                           "Stammering (stuttering, हकलाना) therapy in Sector 137, Noida and online for children, teens and adults: practical techniques and confidence."),
+    "therapy-at-home": ("Speech & OT Therapy at Home in Noida | Vocalzz",
+                        "Home sessions of speech therapy and occupational therapy in Noida and Greater Noida by the Vocalzz team. WhatsApp us to check your area."),
+    "speech-therapy-adults": ("Speech Therapy for Adults in Noida | Vocalzz Speech & Audio",
+                              "Speech therapy for adults in Sector 137, Noida and online: stammering, voice problems, and speech or swallowing difficulties after a stroke."),
+    "voice-therapy": ("Voice Therapy in Sector 137, Noida | Vocalzz Speech & Audio",
+                      "Voice therapy in Sector 137, Noida and online for a hoarse, tired or strained voice, with Dr. Tanu Garg, Speech-Language Therapist."),
+    "occupational-therapy": ("Occupational Therapist in Noida, Sector 137 | Vocalzz",
+                             "Occupational therapy in Sector 137, Noida for children and adults: sensory integration, fine motor skills, handwriting and daily living skills."),
+    "special-education": ("Special Education in Sector 137, Noida | Vocalzz",
+                          "One-on-one special education in Sector 137, Noida for learning difficulties, dyslexia and school support, planned with speech therapy and OT."),
+}
+OPT_CSS = {
+    "dark_wa": ".lp .btn-wa{background:#cf4433;box-shadow:0 7px 0 #a8331f}.lp .btn-wa:hover{background:#d94a38}",  # 4.64:1 with white text
+    "swipe_gallery": (".kit-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}"
+                      ".kit-gal figure{flex:0 0 70%;scroll-snap-align:start;min-width:0}@media (min-width:800px){.kit-gal figure{flex-basis:24%}}"
+                      ".kit-swipe{text-align:center;color:#5a5f78;font-size:.9rem;margin:6px 0 0}"),
+    "merge_tanu": ".kit-team{max-width:620px}.kit-intro{margin:.7em 0 0 !important;color:#3b4060 !important;font-size:.97rem !important;text-align:left;line-height:1.6}",
+    "reviewed_by": ".kit-revby{margin:10px 0 0;font-size:.92rem;color:#3b4060;background:#eef7f1;border:1px solid #cdebd8;border-radius:12px;padding:8px 12px}",
+}
+
+
+def apply_options(doc):
+    if OPT["merge_tanu"]:
+        m = re.search(r'<section class="lp-sec"><h2>Meet Dr\. Tanu Garg</h2>.*?</section>', doc, re.S)
+        if m:
+            intro = re.search(r'<p style="margin:0 0 \.4em">(.*?)</p>', m.group(0), re.S).group(1)
+            doc = doc.replace(m.group(0), "", 1)
+            doc = re.sub(r'(<h3>Dr\. Tanu Garg</h3><p>.*?</p>)', lambda k: k.group(1) + f'<p class="kit-intro">{intro}</p>', doc, count=1, flags=re.S)
+    if OPT["no_hero_chips"]:
+        doc = re.sub(r'<ul class="lp-trust">.*?</ul>', "", doc, count=1, flags=re.S)
+    if OPT["swipe_gallery"]:
+        doc = doc.replace('<div class="kit-gal">', '<p class="kit-swipe">Swipe to see more photos →</p><div class="kit-gal">', 1)
+    if OPT["reviewed_by"]:
+        doc = re.sub(r'(<ul class="kit-cred".*?</ul>)', r'\1<p class="kit-revby">✔️ Reviewed by Dr. Tanu Garg, BASLP, RCI registered · Updated December 2026</p>', doc, count=1, flags=re.S)
+    css = "".join(v for k, v in OPT_CSS.items() if OPT[k])
+    if css:
+        doc = doc.replace("</main>", f"<style>{css}</style>\n</main>", 1)
+    return doc
+
+
 def write(out: Path, preview=True):
     old = bp.ROOT
     bp.ROOT = out
     try:
         for slug, meta, body, faqs in pages():
-            s = meta or lt._svc(slug)
+            s = dict(meta or lt._svc(slug))
+            if OPT["short_titles"] and slug in SHORT:
+                s["title"], s["desc"] = SHORT[slug]
             faqs = faqs or _faqs_from(body)
             schema = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": s["h1"], "url": f"{bp.SITE}/{slug}/",
                        "about": {"@type": "MedicalTherapy", "name": s["name"]}, "provider": CLINIC_FULL, "inLanguage": "en-IN"},
@@ -489,7 +540,7 @@ def write(out: Path, preview=True):
                 doc = re.sub(r"<!-- Google tag.*?</script>\n</script>\n|<!-- Google tag.*?gtag\('js', new Date\(\)\);\n</script>\n", "", doc, count=1, flags=re.S)
                 doc = doc.replace("<meta charset=\"utf-8\">", '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
                 doc = re.sub(r'<script src="/conversions.js"[^>]*></script>\n?', '', doc)
-            f.write_text(doc, encoding="utf-8")
+            f.write_text(apply_options(doc), encoding="utf-8")
     finally:
         bp.ROOT = old
 

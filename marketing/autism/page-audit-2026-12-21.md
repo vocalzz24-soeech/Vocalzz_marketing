@@ -42,3 +42,10 @@ Scope: the 9 preview pages built this session (website/drafts/complete_pages.py;
 - Change the old redirect /best-speech-therapy-for-autism-in-noida/ → /autism-therapy/ (today it goes to /speech-language-therapy/).
 - Remove the preview banner/noindex (build with preview=False), then request indexing in Search Console.
 - The 8 other complete pages go live as the old-vs-new page test after the map card test ends (10 Jan); links to /autism-therapy/ must not go live before the autism page does.
+
+## 21 Dec, later: decisions page for the 9 points
+- Decisions page (before/after previews, Approve / Not now / Discuss, Copy answers): https://claude.ai/artifact/RJJxHbSmAKsTpJuhoE3AmD
+- Builder switches added to website/drafts/complete_pages.py: `OPT` (merge_tanu, no_hero_chips, swipe_gallery, short_titles, dark_wa, reviewed_by), all OFF until the owner approves. `SHORT` holds the shorter titles/descriptions.
+- **Correction (Windsor, last 7 days):** "Therapy From ₹600 Per Session" is in RUNNING ads, not only paused ones: the v3 ads in Child Speech, Late Talkers, Stammering, Adults, OT, Brand (and Greater Noida, ad group paused), in both test campaigns, ~420 impressions. The same ads have the description "... Sessions from ₹600." Account price asset also says ₹600 (2 items).
+- **Also found:** 4 older running ads (Child Speech 832441924541, 832857973120; OT 832310643486, 832803822231) have the description "Speech, OT, behaviour support & special education under one roof. WhatsApp us 7 days." (~440 impressions in 7 days). Proposed: "Speech, OT & special education under one roof. WhatsApp us 7 days a week."
+- **Also found:** live /about/ and /services/ (the two ad sitelink pages) and the menu/footer of every page still say "behavioural therapy". The Brand ad lands on the home page.
