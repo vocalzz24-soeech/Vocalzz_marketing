@@ -658,7 +658,8 @@ def write(out: Path, preview=True, only=None):
                 "Consultation ₹399 (fully adjusted in your package) · Therapy starting from ₹633 per session · Home visit fees shared on WhatsApp")
             doc = re.sub(r'<nav class="crumbs".*?</nav>\n', "", doc, count=1, flags=re.S)  # no "Home › Services ›" trail: page stands on its own
             doc = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "BreadcrumbList".*?</script>\n', "", doc, count=1)
-            doc = doc.replace('<meta property="og:url"', OG_IMAGE + '\n<meta property="og:url"', 1)
+            if 'property="og:image"' not in doc:  # 22 Dec: the shared page wrapper now adds the share image itself
+                doc = doc.replace('<meta property="og:url"', OG_IMAGE + '\n<meta property="og:url"', 1)
             doc = new_photos(slug, doc)
             if preview:
                 doc = re.sub(r"<!-- Google tag.*?</script>\n</script>\n|<!-- Google tag.*?gtag\('js', new Date\(\)\);\n</script>\n", "", doc, count=1, flags=re.S)

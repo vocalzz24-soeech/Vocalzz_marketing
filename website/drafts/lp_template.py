@@ -45,7 +45,7 @@ BASE = """
 .lp-steps i{position:absolute;top:-15px;left:16px;font-style:normal;color:#fff;font-weight:900;border-radius:999px;width:32px;height:32px;display:grid;place-items:center}
 .lp-steps b{display:block;margin-bottom:4px;color:var(--ink2)}
 .lp-end{text-align:center;border-radius:32px;padding:30px 18px}
-.lp-note{color:#6b6f88;font-size:.9rem}
+.lp-note{color:#5f637d;font-size:.9rem}
 .lp-flag{background:#fff3cd;color:#664d03;border:1px solid #ffe69c;border-radius:12px;padding:8px 12px;font-size:.9rem;margin:8px 0 0}
 """
 

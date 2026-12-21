@@ -198,3 +198,10 @@
 - "Inside our clinic" gallery on all 9 service pages rebuilt from the new set; older "A peek inside" photo boxes removed on speech, late talkers, stammering, home therapy.
 - Home slider +3 slides (OT room, climbing wall, reception); About 9 photos; hearing page 3 photos. Greater Noida page unchanged.
 - Text, prices, forms and tracking unchanged. When reading map-test results, note photos changed on 22 Dec.
+
+## 22 Dec 2026, ~01:45 IST: 6 small SEO fixes from the audit (owner "Yes"; exception to test rule, same pages in both map-test halves)
+- Home: Google title "Vocalzz Speech & Audio | Speech Therapy & OT, Sector 137 Noida" (61 ch), description 142 ch; share image added; clinic data + image, logo, map point (28.509216, 77.413537 = Ads location), price range (₹399 / from ₹633).
+- Share image (photos/clinic.jpg) on every page built by the site builder (About, Contact, Services, Blog, Audiology, Greater Noida, blog posts); one per page.
+- Privacy: footer, contact page and sitemap now /privacy (was /privacy.html → 307); privacy page canonical fixed.
+- Grey note text darker (#5f637d, contrast 5.3 on the calm pages).
+- Blog index: "Parent Tips on Speech & Learning" (no "Behaviour").

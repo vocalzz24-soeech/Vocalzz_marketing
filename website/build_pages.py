@@ -61,6 +61,9 @@ def page(path: str, title: str, description: str, crumbs: list[tuple[str, str]],
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/photos/clinic.jpg">
+<meta property="og:image:alt" content="Vocalzz Speech &amp; Audio clinic, Sector 137, Noida">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
@@ -610,7 +613,7 @@ def build_contact():
 <div class="map" style="margin-top:20px"><iframe title="Map showing Vocalzz in Sector 137, Noida" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
 src="https://maps.google.com/maps?q=Vocalzz%2C%20Tower%20E-004%2C%20Logix%20Blossom%20County%2C%20Sector%20137%2C%20Noida%20201304&amp;z=16&amp;output=embed"></iframe></div>
 <h2>Questions about your data</h2>
-<p>To see, correct or delete your information, write to <a href="mailto:contactus@vocalzz.com">contactus@vocalzz.com</a> or message us on WhatsApp. Read our <a href="/privacy.html">privacy notice</a>.</p>
+<p>To see, correct or delete your information, write to <a href="mailto:contactus@vocalzz.com">contactus@vocalzz.com</a> or message us on WhatsApp. Read our <a href="/privacy">privacy notice</a>.</p>
 </article>
 {aside("assessment", "Hi Vocalzz, I'd like to book an assessment.")}
 </div>"""
@@ -764,15 +767,15 @@ def build_blog_index():
     body = f"""<header class="page-hero">
 <span class="eyebrow">Parent tips</span>
 <h1>Parent tips from the Vocalzz team</h1>
-<p class="lead">Simple, practical guidance on speech, language, learning and behaviour, reviewed by our therapists.</p>
+<p class="lead">Simple, practical guidance on speech, language, learning and development, reviewed by our therapists.</p>
 </header>
 <div class="related services-index" style="margin:12px 0 24px">{cards}</div>
 <aside class="mid-cta" style="margin:0 0 64px"><p class="mid-q">Have a question about your child, or about stammering?</p><p>WhatsApp us 7 days a week, call, or leave your number and we\'ll call you back.</p>
 <div class="cta-row"><a class="btn btn-wa" href="{esc(wa("Hi Vocalzz, I read your parent tips and I'd like some advice."))}" target="_blank" rel="noopener">💬 WhatsApp us</a>
 <a class="btn btn-ghost" href="{TEL}">Call +91 99106 71188</a>
 <button type="button" class="btn btn-cb" data-cb="other">📞 Request a call back</button></div></aside>"""
-    page("/blog/", "Parent Tips on Speech, Learning & Behaviour | Vocalzz Speech & Audio",
-         "Practical tips for parents on speech delay, stammering, sensory needs, learning and behaviour, from the Vocalzz therapy team in Sector 137, Noida.",
+    page("/blog/", "Parent Tips on Speech & Learning | Vocalzz Speech & Audio",
+         "Practical tips for parents on speech delay, stammering, sensory needs and learning, from the Vocalzz therapy team in Sector 137, Noida.",
          [("Home", "/"), ("Parent tips", "/blog/")], body, [])
 
 
@@ -782,7 +785,7 @@ def _lastmod(u):
     import datetime
     import os
     import subprocess
-    f = ROOT / ("privacy.html" if u == "/privacy.html" else (u.strip("/") + "/index.html").lstrip("/"))
+    f = ROOT / ("privacy.html" if u == "/privacy" else (u.strip("/") + "/index.html").lstrip("/"))
     env = dict(os.environ, TZ="Asia/Kolkata")
     try:
         if subprocess.run(["git", "status", "--porcelain", "--", str(f)], cwd=ROOT, capture_output=True, text=True, env=env).stdout.strip():
@@ -794,7 +797,7 @@ def _lastmod(u):
 
 
 def build_sitemap():
-    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/autism-therapy/", "/about/", "/contact-us/", "/privacy.html"]
+    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/autism-therapy/", "/about/", "/contact-us/", "/privacy"]
     if published_posts():
         urls += ["/blog/"] + [f"/blog/{p['slug']}/" for p in published_posts()]
 
