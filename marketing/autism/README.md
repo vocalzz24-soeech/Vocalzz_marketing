@@ -20,6 +20,9 @@ Everything for this work lives in this folder. Nothing here is live until the ow
   - Behaviour / ADHD ad group stays paused.
   - ⚠️ The live website still says we have one: home page "Speech, OT and behaviour therapists agree on goals"; OT page "…speech therapist and behaviour therapist plan together"; /behavioral-therapy/ page (with ABA FAQ) and "every therapy under one roof: … behavioural therapy" on home. Live Google ads (30 Nov edit) say "Speech, OT, behaviour support & special education under one roof". Owner to decide fixes (proposed as a "fixing something wrong" exception).
 
+- 21 Dec: **No separate autism package.** Same general fees: consultation ₹399 (adjusted if a package is taken) + 15-session package ₹9,500 (≈₹633/session).
+- 21 Dec: owner asked whether to run autism separate (₹200/day) or merged. Claude recommends a SEPARATE campaign (reasons in chat: map card test with sync ON, costly autism clicks would eat the ₹600 main budget, clean cost-per-lead and stop rule). Awaiting owner decision.
+
 ## Rules that apply to every autism ad and post
 - Never promise cures, timelines or "recovery". Use "may help", "every child is different".
 - Never diagnose ("your child has autism"). Invite to an assessment. On Meta this is also a policy rule (no personal-attribute wording).
@@ -39,7 +42,7 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 ## Questions for the owner
 1. ✅ Answered 21 Dec: speech, OT, special educator; no behaviour therapist.
 2. ✅ No ABA (follows from 1).
-3. Is there an autism package or a combined plan (speech + OT + behaviour) with a price, or the usual ₹399 consultation + from ₹600/session?
+3. ✅ General package only: ₹399 consultation + ₹9,500 for 15 sessions.
 4. Age range we take (e.g. 2–12)? Early intervention / group sessions for autistic children?
 5. Any parent review about autism progress we may quote (needs your approval)?
 6. Budget for the autism test: ~₹200/day separate, or wait until the map card test ends (10 Jan)?
