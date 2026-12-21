@@ -347,6 +347,9 @@ LT_AUTISM_BOX = """<section class="lp-sec"><div class="kit-honest"><b>🧩 Worri
 SPEECH_CENTRE = '''<section class="lp-sec"><h2>🏥 A speech therapy centre near you</h2><article class="kit-art"><p>Vocalzz is a speech therapy centre in Sector 137, Noida, for children and adults. Our child speech therapist sees late talkers, children with unclear speech, autistic children and children who stammer, and our team also works with adults after a stroke and with voice problems. Every visit starts from what you or your child can already do, and ends with simple practice for home. If you're looking for a speech therapist near you in Noida, Greater Noida or Greater Noida West, we're right beside the Expressway.</p></article></section>
 '''
 
+ADULT_SIGNPOST = """<section class="lp-sec"><div class="kit-honest">👩‍💼 Looking for a speech therapist in Noida for an adult (stammering, voice problems or after a stroke)? See <a href="/speech-therapy-adults/">speech therapy for adults →</a></div></section>
+"""
+
 
 def child_speech_complete():
     body = lt.child_speech().replace('("🧩 Autism or social communication"', '("🧩 Autism or social communication"')
@@ -357,11 +360,13 @@ def child_speech_complete():
     body = body[:k] + autism_article() + body[k:]
     m = '<section class="lp-sec"><h2>🏠 3 things to try at home this week</h2>'
     body = body.replace(m, SPEECH_CENTRE + m, 1)
+    w = body.rfind("<section", 0, body.index('class="lp-worry"'))  # just after the hero
+    body = body[:w] + ADULT_SIGNPOST + body[w:]
     return _complete(body, "speech", extra_nav=[("#autism", "Autism guide")], faq_markers=FAQ_MARKERS,
                      add_faqs=[("Do you offer speech therapy for autistic children?", "Yes. Speech therapy for autistic children is a big part of our work, together with occupational therapy and special education when needed. See the autism guide on this page or our autism support page.")])
 
 
-LATE_TEXT = '''<section class="lp-sec"><h2>🧸 Is my child a late talker?</h2><article class="kit-art"><p>A late talker is a toddler who understands a lot but says fewer words than most children their age. Some catch up on their own, many need a little help, and it's hard to tell which without an assessment. Speech delay therapy at Vocalzz is play-based: our speech therapist finds what your child can already do and builds words from there, and you get play ideas to use at home every day.</p></article></section>
+LATE_TEXT = '''<section class="lp-sec"><h2>🧸 Is my child a late talker?</h2><article class="kit-art"><p>A late talker is a toddler who understands a lot but says fewer words than most children their age. If your 2-year-old is not talking yet, or your 3-year-old uses only a few words, it's worth getting an assessment rather than waiting to see. Some children catch up on their own, many need a little help, and it's hard to tell which without an assessment. Speech delay treatment at Vocalzz is play-based: our speech therapist finds what your child can already do and builds words from there, and you get play ideas to use at home every day.</p></article></section>
 '''
 
 
@@ -370,7 +375,7 @@ def late_complete():
     return _complete(lt.late_talkers().replace(m, LATE_TEXT + m, 1), "late", faq_markers=FAQ_MARKERS, add_faqs=LT_AUTISM_FAQ, before_faq_extra=LT_AUTISM_BOX)
 
 
-STAMMER_TEXT = '''<section class="lp-sec"><h2>Stammering, stuttering or हकलाना?</h2><article class="kit-art"><p>Stammering and stuttering are two words for the same thing; in Hindi it's हकलाना (haklana). It can mean repeating sounds or words, stretching sounds, or getting stuck with no sound coming out. It isn't caused by nervousness or anything parents did. Stuttering therapy at Vocalzz is practical: techniques to speak more easily, practised in the situations that matter to you. There is no honest promise of a cure; many people find speaking easier and feel more confident with practice.</p></article></section>
+STAMMER_TEXT = '''<section class="lp-sec"><h2>Stammering, stuttering or हकलाना?</h2><article class="kit-art"><p>Stammering and stuttering are two words for the same thing; in Hindi it's हकलाना (haklana). It can mean repeating sounds or words, stretching sounds, or getting stuck with no sound coming out. It isn't caused by nervousness or anything parents did. Stammering treatment and stuttering therapy at Vocalzz are practical: techniques to speak more easily, practised in the situations that matter to you. There is no honest promise of a cure; many people find speaking easier and feel more confident with practice.</p></article></section>
 '''
 
 
@@ -379,8 +384,12 @@ def stammer_complete():
     return _complete(lt.stammering().replace(m, STAMMER_TEXT + m, 1), "stammer", adult=True, faq_markers=FAQ_MARKERS)
 
 
+HOME_TEXT = """<section class="lp-sec"><h2>🏠 Speech therapy at home and home occupational therapy</h2><article class="kit-art"><p>A speech therapist home visit, or occupational therapy at home, can suit children who settle better in their own space, families juggling a new baby or long work hours, and adults who find travelling hard after a stroke. The therapist brings activities, uses your child's own toys and daily routines, and shows you what to practise between visits. Home sessions are available in parts of Noida and Greater Noida, depending on your area and the therapist's timings, so send us your sector or society name and we'll tell you what's possible.</p></article></section>
+"""
+
+
 def home_complete():
-    return _complete(lt.home_therapy(), "home", home=True, faq_markers=FAQ_MARKERS)
+    return _complete(lt.home_therapy(), "home", home=True, faq_markers=FAQ_MARKERS, before_faq_extra=HOME_TEXT)
 
 
 # ------------------------------------------------------------------ plain service pages rebuilt in the designed style
@@ -424,6 +433,26 @@ OT_EXTRA = ("Working together with speech therapy and special education",
             "Many children need more than one kind of support. Our occupational therapist, speech therapist and special educator plan together, so your child works towards one shared set of goals.")
 
 
+OT_DEEP = """<section class="lp-sec"><h2>🧠 Occupational therapy for children and adults in Noida</h2><article class="kit-art">
+<p>Occupational therapy (OT) helps with the everyday "jobs" of life. For a child that means playing, eating, dressing, sitting in class and holding a pencil; for an adult it can mean getting back to dressing, cooking or writing after a stroke. Our occupational therapist, Tanishk Kaushik, sees children and adults at our Sector 137 clinic, which has a dedicated sensory and OT room.</p>
+<h3>Sensory integration therapy</h3><p>Some children are very bothered by noise, touch, clothes or certain foods; others seek a lot of movement and find it hard to sit still. Sensory integration therapy uses play-based movement, balance, "heavy work" and textured activities to help a child respond more calmly. Our therapist explains what we notice and what you can try at home.</p>
+<h3>Handwriting and fine motor skills</h3><p>If your child avoids colouring, holds the pencil very tightly, tires quickly when writing, or finds buttons and scissors hard, we first build hand strength, grip, control and sitting posture, then work on letters, size and spacing.</p>
+<h3>Attention, routines and daily living skills</h3><p>Picture routines, step-by-step practice and small, reachable goals help children do more by themselves, from brushing teeth to packing a school bag.</p>
+<h3>Occupational therapy for adults after a stroke</h3><p>After a stroke, everyday tasks can become hard. With the doctor's go-ahead, our occupational therapist works on hand and arm use, dressing, eating, writing and daily routines, and shows family members how to help safely at home.</p>
+<h3>What happens at the first OT visit?</h3><p>We talk with you about daily life, watch your child play and move (or, for adults, how daily tasks are going), look at fine motor skills and sensory responses, and explain what we see in simple words. Then we agree goals together. You don't need a diagnosis to book. Home OT sessions are also possible in parts of Noida and Greater Noida, depending on therapist availability.</p>
+<p>Not sure if your child needs OT? Read <a href="/blog/signs-child-needs-occupational-therapy/">8 signs your child may need occupational therapy</a>.</p>
+</article></section>
+"""
+
+ADULT_DEEP = """<section class="lp-sec"><h2>🎤 Voice therapy, stammering and stroke support for adults</h2><article class="kit-art">
+<h3>Voice therapist in Noida</h3><p>If your voice is often hoarse, tired by evening or strained when you talk, our voice therapist can help you use your voice in a healthier way, with guided exercises and simple daily habits. It is often useful for teachers, singers, call-centre staff and anyone who talks all day. If hoarseness has lasted more than 2–3 weeks, we'll also suggest seeing an ENT doctor. <a href="/voice-therapy/">More about voice therapy →</a></p>
+<h3>Stammering in adults</h3><p>Practical techniques to speak more easily, practised for phone calls, meetings, interviews and introducing yourself, at the clinic or online. <a href="/stammering-therapy/">Stammering therapy →</a></p>
+<h3>Speech therapy after a stroke</h3><p>After a stroke, some people find it hard to find words, speak clearly, understand, read, write or swallow. Speech therapy after a stroke works on these step by step, and family members learn how to help at home. It usually starts once the doctor says it's safe, and people can still make progress months later.</p>
+</article></section>
+"""
+DEEP = {"occupational-therapy": OT_DEEP, "speech-therapy-adults": ADULT_DEEP}
+
+
 def generic_page(slug):
     s, g = lt._svc(slug), GENERIC[slug]
     extra_h, extra_p = OT_EXTRA if slug == "occupational-therapy" else s["extra"]
@@ -434,7 +463,7 @@ def generic_page(slug):
 <section class="lp-sec"><h2>Who it can help</h2><div class="kit-signs">{"".join(f"<div>✔️ {bp.esc(w)}</div>" for w in s["who"])}</div></section>
 <section class="lp-sec"><h2>What we work on</h2><div class="kit-signs">{"".join(f"<div>{bp.esc(w)}</div>" for w in s["work"])}</div></section>
 <section class="lp-sec"><div class="kit-honest"><b>{bp.esc(extra_h)}</b><br>{bp.esc(extra_p)}</div></section>
-{tips(slug)}
+{DEEP.get(slug, "")}{tips(slug)}
 {lt.doc_card("Dr. Tanu Garg founded Vocalzz and leads a team that plans together, so " + ("adults get one clear plan for work and home." if g["adult"] else "every child gets one joined-up plan."))}
 {lt.steps([("Message us 👋", "Tell us the age and your main concern on WhatsApp, or ask for a call back."),
            ("Assessment 🎲", "We listen, observe and understand strengths and needs."),
