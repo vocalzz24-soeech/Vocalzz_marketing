@@ -69,3 +69,25 @@ No location (GPS) data in any file.
 | P39 | Two shelves of OT equipment (labelled boxes, cones, domes) with a Nescafé cup, cables, a massager, black clothes, curtain, treadmill edge | Not used | – | Suggest NOT used (cluttered; P32–P34 show the same items closer) |
 
 Running total P01–P39 (corrected count 22 Dec): 21 to use, 12 backups (P02 counted as backup), 6 not used (P25, P30 pending owner's blur-or-drop decision).
+
+## Batch 5 (22 Dec, 14 photos; owner: "remaining room pics", the empty OT room; owner: all clinic photos now sent)
+No people in any photo. P46 carries GPS location data in the file: it is stripped with all other metadata when processed (every photo is re-saved without metadata).
+
+| # | What it shows | Group | Fixes needed | Suggested use |
+|---|---|---|---|---|
+| P40 | Blue/red foam ramp and steps, from above | Equipment & materials | – | Backup (P41 is clearer) |
+| P41 | Same ramp and steps, side view (red sides) | Equipment & materials | – | Use |
+| P42 | OT room, low wide angle: yellow/orange ceiling, gym balls, tyre, red bolster, swing frame, cones, ramp (bright copy) | Rooms: OT room | – | Use |
+| P43 | OT room, full length from above: balls, tyre, mats, swing frame, ramp with balance dome, "Dr. Tanu Garg" nameplate | Rooms: OT room | – | MAIN OT room photo |
+| P44 | Climbing wall with coloured holds and hoops, ramp/steps, mats, lit wooden-slat wall | Rooms: OT room | – | MAIN climbing-wall photo |
+| P45 | Climbing wall, gym balls, ramp, cones, yellow ceiling, CCTV camera (bright, upright) | Rooms: OT room | – | Use |
+| P46 | Close-up of climbing holds and two hoops | Equipment & materials | – | Backup |
+| P47 | Bolster swing in front, climbing wall and balls behind (natural colours) | Rooms: OT room | – | Backup (P52 is the brighter copy) |
+| P48 | OT room from the far end: bolster swing, tyre swing, lycra hammock, wall ladder, mats, roller and treadmill in front, climbing wall at back | Rooms: OT room | – | Use |
+| P49 | Swing frame straight on: tyre swing, bolster swing, hammock, ladder, ball pool, gym ball, red mats; black backpack on the floor | Rooms: OT room | – (backpack is small) | Use |
+| P50 | Closer view of the swings; the black backpack is large in the frame | Rooms: OT room | – | Backup |
+| P51 | CCTV camera on the ceiling (Hindi chart on the door below) | Safety | – | Use for "CCTV-equipped clinic" (never suggest parents can watch) |
+| P52 | Same as P47, brighter | Rooms: OT room | – | Use |
+| P53 | Climbing wall from above, more floor, tyre, ball, pink bag | Rooms: OT room | – | Backup (P44 is straighter) |
+
+FINAL TOTAL P01–P53: 30 to use, 17 backups, 6 not used. Next: preview page for owner approval of the sorting, before anything is processed or uploaded.
