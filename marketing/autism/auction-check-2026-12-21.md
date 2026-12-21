@@ -21,3 +21,22 @@
    autism therapy noida; autism centre noida; autism treatment noida; autism centre near me; autism therapy near me; speech therapy for autism; occupational therapy for autism; autism special school noida; autism child speech delay; autism test for child noida; autism doctor noida; aba therapy noida
 2. Optional: Ads Transparency Center (adstransparency.google.com) → search "Lissun", "CureAble", "Neurohopes" → region India → screenshot their autism ads.
 3. Real auction insights: only after the separate autism campaign runs ~7 days.
+
+## Keyword Planner result 1 (owner screenshot 21 Dec, 5:28 pm) — LOCATION WAS "INDIA", Dec 2025–Nov 2026
+| Keyword | Avg monthly searches (India) | Competition | Top of page bid low–high |
+|---|---|---|---|
+| speech therapy for autism | 2,400 (3-mo −80%, YoY −46%) | Low | ₹19.50–91.00 |
+| early intervention for autism | 3,600 (3-mo −73%) | Low | ₹16.41–66.28 |
+| autism therapy centre near me | 1,600 (+23%) | Low | ₹19.00–83.45 |
+| autism centre near me | 1,600 | Low | ₹18.70–80.41 |
+| aba therapy near me (block) | 880 (+22%) | Low | ₹25.99–105.82 |
+| occupational therapy for autism | 720 | Low | ₹15.57–64.68 |
+| sensory integration therapy for autism | 320 (our IS <1%) | Low | ₹14.48–60.49 |
+| autism and speech delay / autism speech delay | 170 each | Low | ₹13.20–39.38 |
+| special education for autism | 90 | Low | ₹26.05–88.44 |
+| autism treatment (one variant) | 90 | Low | – |
+| autism ka ilaj | 70 | Low | ₹14.76–28.94 |
+| aba therapy noida (block) | 20 | Medium | ₹32.17–73.03 |
+| All "...noida", "...greater noida", autism doctor/test/assessment/school, child development centre | "–" (too few searches to report, even India-wide) | | |
+
+Reading (estimates): people don't type "Noida" for autism; demand is "near me" / "for autism" searches. Top-of-page high end ₹60–105 India-wide; NCR usually at or above that. A ₹45 cap would show ads but often below the top bidders. Local volumes still unknown → rerun with location Noida + Greater Noida.
