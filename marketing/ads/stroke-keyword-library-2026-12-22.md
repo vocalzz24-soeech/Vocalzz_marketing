@@ -98,3 +98,6 @@ Add to the Adults ad group in BOTH test halves (main 203056682820, No-map 204505
 Plus the 2 stroke headlines already proposed (Speech Therapy After Stroke / Stroke Speech Therapist Noida).
 Why only ~10 and not 60: stroke searches are ~35 a month here; very small keywords get "Low search volume" and never serve. Phrase match covers the longer versions.
 Website (item W4): add dysarthria, slurred speech, paralysis / लकवा wording and "brain stroke" to the Adults page so these keywords match the page.
+
+## Keyword Planner paste list (22 Dec, sent to owner for volumes)
+Two blocks: 56 English/Hinglish terms (incl. 2 OT-after-stroke) and 6 Hindi terms. Steps: Keyword Planner → Get search volume and forecasts → paste → Historical metrics tab; run once with Noida and once with India, last 12 months.
