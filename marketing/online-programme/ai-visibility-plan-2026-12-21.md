@@ -54,7 +54,7 @@ Suggested: keep the fancy mini-site for ads, and publish plain, fast, indexable 
 - `/online-therapy/` (hub: what we offer online, who it suits, how a session works, languages, prices)
 - `/online-stammering-therapy/` (first; teens and adults, interviews and job confidence)
 - `/online-voice-therapy/` and `/online-speech-therapy-clear-sounds/` (later)
-- `/online-speech-therapy-for-indian-families-abroad/` (Hindi/English sessions, time zones, payment).
+- `/online-speech-therapy-in-hindi/` (was: "for Indian families abroad"; renamed 21 Dec, owner wants India-only positioning, see section 5).
   Updated 21 Dec after owner's question: this page can go up with careful wording ("Indian clinic; sessions are
   delivered from India by an RCI-registered therapist; not a substitute for local care where it is needed").
   Don't claim any foreign licence, and don't use a country's protected job title ("Dubai speech therapist",
@@ -120,3 +120,29 @@ Write every page so an assistant can lift a sentence and quote it:
 ## Rules that still apply
 Never promise cures or timelines ("every person is different"); no diagnosing in Quora / Reddit answers or DMs;
 no hearing / audiology push; no fake or scripted reviews; WhatsApp call to action on everything.
+
+## 5. Overseas clients: India-first positioning, no foreign targeting (owner, 21 Dec)
+Owner rule: no paid ads in other countries, never market as a Dubai / US / UK / Australia therapist. Vocalzz is an
+Indian clinic; overseas people who look for an Indian or Hindi-speaking therapist find us and choose to come to us.
+
+How (all "pull", nothing aimed at a country):
+- Words people abroad actually use: "Indian speech therapist online", "Hindi speaking speech therapist",
+  "speech therapy in Hindi online", "online stammering therapy India", "हकलाने का इलाज ऑनलाइन",
+  "bilingual child Hindi English speech delay", "RCI registered speech therapist online".
+  Put these in page titles, headings and FAQ. No country names in titles, headings, URLs or ads.
+- One line is enough for overseas visitors: "Families living outside India also join our online sessions;
+  sessions are run from our clinic in Noida, India, in IST." Slots: "early morning and late evening IST".
+- Structured data: areaServed India, available online; address Noida. No foreign areaServed.
+- Channels that reach Indians everywhere without targeting: Hinglish YouTube and Instagram reels, Quora / Reddit
+  answers where people ask, Indian directories (Practo, Apollo 24|7, Lybrate), Google Business Profile.
+- Google / Meta ads (if any for online): location = India, "Presence" only, so ads never show abroad.
+
+Paperwork that makes it an Indian service:
+- Price and invoice in INR from the Indian company (overseas card / UPI-international / Razorpay international);
+  CA to advise on GST export of services (LUT) and foreign receipts.
+- Online consent and terms (client ticks before the first session): service delivered from India by an
+  RCI-registered therapist; governed by Indian law, courts at Noida / Gautam Buddh Nagar; client chose an Indian
+  provider and is responsible for checking whether local care is needed; not for emergencies; we may advise local
+  in-person care if online does not suit. Claude to draft; a lawyer to glance over once.
+- Honest limit: terms and positioning lower the risk a lot, but cannot fully override another country's law.
+  Not soliciting in that country is the main protection.
