@@ -54,8 +54,13 @@ Suggested: keep the fancy mini-site for ads, and publish plain, fast, indexable 
 - `/online-therapy/` (hub: what we offer online, who it suits, how a session works, languages, prices)
 - `/online-stammering-therapy/` (first; teens and adults, interviews and job confidence)
 - `/online-voice-therapy/` and `/online-speech-therapy-clear-sounds/` (later)
-- `/online-speech-therapy-for-indian-families-abroad/` (Hindi/English sessions, time zones, payment):
-  **only after** the owner's licence / payment check for other countries (OPEN-ITEMS idea 12, UAE roadmap).
+- `/online-speech-therapy-for-indian-families-abroad/` (Hindi/English sessions, time zones, payment).
+  Updated 21 Dec after owner's question: this page can go up with careful wording ("Indian clinic; sessions are
+  delivered from India by an RCI-registered therapist; not a substitute for local care where it is needed").
+  Don't claim any foreign licence, and don't use a country's protected job title ("Dubai speech therapist",
+  UK "speech and language therapist" for UK clients). Before **paid ads aimed at a foreign country**, get a one-time
+  legal check for that country. US and UAE are the strictest; Australia is lighter (speech pathology isn't
+  government-registered there). Add a client consent / terms line: "services delivered from India, Indian law".
 
 Write every page so an assistant can lift a sentence and quote it:
 - First 2 lines answer the question directly ("Vocalzz offers online stammering therapy for teens and adults across
@@ -110,7 +115,7 @@ Write every page so an assistant can lift a sentence and quote it:
 3. Confirm prices to publish (₹15,000 / ₹12,500; the ₹11,500 offer ends 5 Jan) and session timings.
 4. Bing Webmaster Tools step (Phase 0): owner logs in; Claude guides step by step.
 5. Which directories to join (fees vary).
-6. Abroad page: only after the licence / payment check.
+6. Abroad page: OK with careful wording; foreign paid ads only after a one-time legal check per country.
 
 ## Rules that still apply
 Never promise cures or timelines ("every person is different"); no diagnosing in Quora / Reddit answers or DMs;
