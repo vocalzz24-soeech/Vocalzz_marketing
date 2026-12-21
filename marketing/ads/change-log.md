@@ -160,6 +160,8 @@
   - Callout "Home & Online Sessions" (450290959193) PAUSED on this campaign; new callout "1-to-1 Sessions in Clinic" (450292223207) added.
   - No test needed: campaign has never run (no data), owner's direct request.
 - 21 Dec ~9:30 pm (owner: "we are targeting clinic sessions now, I want people to come to the clinic"): AUTISM PAGE ONLY made clinic-only. 5 places changed: trust box "One-to-one sessions · Face to face at our Sector 137 clinic"; why-us card "🏥 One-to-one at our clinic"; fees 3rd box "One-to-one sessions · At our clinic"; FAQ "Are sessions at the clinic, at home or online?" → one-to-one at the clinic; centre paragraph (no home/online). All other pages keep home & online. Builder: complete_pages.py clinic_only option.
+- 21 Dec ~10 pm: autism ad 835346381994 already REVIEWED + APPROVED by Google. Campaign status PAUSED only (reason CAMPAIGN_PAUSED). Owner steps sent: top up ~₹6–7k, enable campaign; ads can show from 09:00.
+- 22 Dec ~12:02 am: OWNER ENABLED the autism campaign. Confirmed via API: ENABLED, primary status LEARNING (bid strategy learning), ad APPROVED. Serves 09:00–23:45 within 6 km. Daily checks start 22 Dec; first read of search terms after 2 days.
 - 21 Dec position breakdown: today eligible ~316 searches, shown 165 (52%), lost 48% to ad rank, 0% budget; #1 ~19% of our impressions (<=10% of eligible), top-of-page ~88%. 15-21 Dec: eligible ~3,990, shown 41%, lost rank 36%, lost budget 20% (pre-funds days); #1 ~16% of eligible. Every keyword with a QS has landing page BELOW AVERAGE; QS 1-7; worst #1 share: speech therapist near me / speech therapy centre / near me (<=10%).
 - 21 Dec END OF DAY (data to ~11 pm): total 202 impr / 17 clicks / ₹627 / 1 lead (WhatsApp, No-map, kw 'speech therapist home visit'). Map half: 125 impr, 9 clicks (4 web ₹155, 5 map ₹160), ₹315, 0 leads, IS 56%, abs-top 14%. No-map half: 77 impr, 8 web clicks, ₹313, 1 lead, IS 51%, abs-top <10%. Map clicks came from speech therapist noida x2, speech therapist near me, child speech therapist, speech therapy centre. Budget lost 0%.
 - 22 Dec ~1:30 am (owner: "Sure, do those changes as well", exception to test rule, applied to BOTH map-test halves; ads are shared so one edit = both arms):
@@ -189,3 +191,10 @@
 - Website: /speech-language-therapy/ new section "Unclear speech or तुतलाना (totla bolna)" (id #totla, linked from the "Speech is hard to understand" card); /stammering-therapy/ box "Is it stammering or तुतलाना?" linking to #totla; /speech-therapy-adults/ short "Lisp or unclear sounds in adults" line (so the adult-lisp link has a match). Published. Dr. Tanu to check the ages (about 4 years / 5–6 years).
 - Keywords (phrase, enabled) added to Child Speech in main (210752625548) and No-map (204505030042): speech therapist for lisp, lisp treatment, totlapan, tutlana, totla bolna, tutlane ka ilaj, तुतलाना, misarticulation therapy, articulation therapy, articulation disorder treatment. Source: totla-keyword-research-2026-12-22.md. No negatives (totla searches cost ₹0).
 - Check 24–26 Dec: totla searches now served by Child Speech, not Stammering.
+
+## 22 Dec 2026, ~01:17 IST: new clinic photos on the website (owner approved all 5 placement parts; test-rule exception, same pages in both map-test halves)
+- 31 approved owner photos (marketing/photos/catalog.md) as webp in /photos/clinic/; no child face visible; metadata removed.
+- Top photo changed: /speech-language-therapy/ + /autism-therapy/ → Dr. Tanu in a session; /stammering-therapy/ + /voice-therapy/ → consultation room.
+- "Inside our clinic" gallery on all 9 service pages rebuilt from the new set; older "A peek inside" photo boxes removed on speech, late talkers, stammering, home therapy.
+- Home slider +3 slides (OT room, climbing wall, reception); About 9 photos; hearing page 3 photos. Greater Noida page unchanged.
+- Text, prices, forms and tracking unchanged. When reading map-test results, note photos changed on 22 Dec.

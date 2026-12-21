@@ -121,26 +121,57 @@ def team_full(line):
 
 
 # ------------------------------------------------------------------ photos
-GAL_CHILD = [("lp", "kids-corner", "The colourful children's corner at Vocalzz", "Children's corner 🌈"),
-             ("lp", "sensory-room", "The Vocalzz sensory room", "Sensory room 🤸"),
-             ("lp", "therapy-room", "A therapy room with soft mats and child-sized furniture", "Therapy room 🧸"),
-             ("lp", "play-room", "The Vocalzz play room", "Play room 🎈"),
-             ("slider", "ot-coordination", "An occupational therapist guiding a child on a balance activity", "OT in action"),
-             ("slider", "group-session", "A small group session at Vocalzz (faces blurred)", "Group session"),
-             ("lp", "waiting-area", "The Vocalzz waiting area with sofas", "Waiting area 🛋️"),
-             ("lp", "awards", "Awards received by Dr. Tanu Garg", "Dr. Tanu's awards 🏆")]
-GAL_ADULT = [("lp", "dr-tanu", "Dr. Tanu Garg at her desk at Vocalzz", "Dr. Tanu's room"),
-             ("lp", "clinic-reception", "The Vocalzz reception in Logix Blossom County", "Reception"),
-             ("lp", "waiting-room", "The calm Vocalzz waiting room", "Waiting room 🛋️"),
-             ("lp", "therapy-room", "A Vocalzz therapy room", "Therapy room"),
-             ("lp", "waiting-area", "The Vocalzz waiting area", "Waiting area"),
-             ("slider", "assessment-desk", "The Vocalzz assessment desk", "Assessment desk"),
-             ("lp", "sensory-room", "The Vocalzz sensory and OT room", "OT room"),
-             ("lp", "awards", "Awards received by Dr. Tanu Garg", "Dr. Tanu's awards 🏆")]
+# 22 Dec 2026: owner's own clinic photos (sorted and approved by the owner), in public/photos/clinic/
+# Children's faces are never visible: blurred or left out. No location data in the files.
+CLINIC = {
+    "consultation-room": ("Dr. Tanu Garg's consultation room at Vocalzz, Sector 137, Noida", "Consultation room"),
+    "consultation-room-doorway": ("The Vocalzz consultation room seen from the doorway", "Consultation room"),
+    "reception": ("Vocalzz reception with the clinic's glass door and awards shelf", "Reception"),
+    "dr-tanu-awards": ("Awards received by Dr. Tanu Garg, on display at the Vocalzz clinic", "Dr. Tanu's awards"),
+    "kids-corner-rainbow": ("Rainbow-themed children's corner in the Vocalzz waiting area", "Children's corner"),
+    "kids-corner-wide": ("Children's corner with poufs in the Vocalzz waiting area", "Children's corner"),
+    "learning-charts-hindi-english": ("Hindi varnamala and numbers learning charts used in therapy at Vocalzz", "Hindi &amp; English charts"),
+    "speech-therapy-room": ("Speech therapy room at Vocalzz with play mats and a child-sized therapy chair", "Speech therapy room"),
+    "dr-tanu-oral-motor-activity": ("Dr. Tanu Garg guiding an oral-motor activity during a speech therapy session", "Oral-motor activity"),
+    "dr-tanu-speech-session": ("Dr. Tanu Garg smiling during a speech therapy session with a child", "Dr. Tanu in a session"),
+    "dr-tanu-speech-closeup": ("Dr. Tanu Garg focused on a speech therapy activity", "Speech therapy session"),
+    "ot-balance-activity": ("An occupational therapist guiding a child on a balance activity with foam blocks", "OT balance activity"),
+    "ot-room-session": ("A child on foam blocks during an occupational therapy session in the Vocalzz OT room", "OT session"),
+    "ot-session-wide": ("An occupational therapy session in the Vocalzz sensory and OT room", "OT session"),
+    "ot-hands-on-guidance": ("An occupational therapist giving hands-on guidance during a balance activity", "Hands-on guidance"),
+    "ot-reach-activity": ("An occupational therapist supporting a child reaching for a block beside the soft ramp", "Balance and reaching"),
+    "fine-motor-materials": ("Fine motor materials at Vocalzz: sensory bins, bean bags and wooden peg sorters", "Fine motor materials"),
+    "balance-cones-domes": ("Cones and spiky balance domes in the Vocalzz OT room", "Balance equipment"),
+    "stacking-rings": ("Rainbow stacking rings, cones and a foam roller in the Vocalzz OT room", "Stacking rings"),
+    "weighted-vest": ("A weighted vest and hurdles in the Vocalzz OT room", "Weighted vest"),
+    "rings-wall-rod": ("Coloured rings on a wall rod in the Vocalzz OT room", "Coloured rings"),
+    "rings-wall-rod-bright": ("Bright play rings used in occupational therapy activities", "Play rings"),
+    "foam-ramp-steps": ("Soft foam ramp and steps in the Vocalzz OT room", "Ramp and steps"),
+    "ot-room-low-angle": ("The Vocalzz OT room with gym balls, a tyre, swings and a soft ramp", "OT room"),
+    "ot-room": ("The Vocalzz sensory and occupational therapy room, Sector 137, Noida", "Sensory &amp; OT room"),
+    "climbing-wall": ("Children's climbing wall in the Vocalzz OT room", "Climbing wall"),
+    "climbing-wall-gym-balls": ("Climbing wall, gym balls and ramp in the Vocalzz OT room", "Climbing wall"),
+    "ot-room-swings": ("The OT room with bolster swing, tyre swing, lycra hammock and wall ladder", "Swings &amp; ladder"),
+    "sensory-swings": ("Sensory swings at Vocalzz: tyre swing, bolster swing and lycra hammock", "Sensory swings"),
+    "cctv-camera": ("A CCTV camera in a Vocalzz therapy room", "CCTV-equipped clinic"),
+    "bolster-swing": ("Bolster swing with the climbing wall behind it in the Vocalzz OT room", "Bolster swing"),
+}
+GAL = {  # which photos each page shows, in order (proposed 22 Dec 2026; the page's top photo is left out so it isn't shown twice)
+    "speech": ["speech-therapy-room", "dr-tanu-oral-motor-activity", "dr-tanu-speech-closeup", "consultation-room", "learning-charts-hindi-english", "reception", "kids-corner-rainbow", "ot-room", "dr-tanu-awards", "cctv-camera"],
+    "late": ["dr-tanu-speech-session", "dr-tanu-oral-motor-activity", "speech-therapy-room", "learning-charts-hindi-english", "kids-corner-rainbow", "ot-room-session", "reception", "dr-tanu-awards", "cctv-camera"],
+    "stammer": ["dr-tanu-speech-session", "speech-therapy-room", "dr-tanu-speech-closeup", "reception", "consultation-room-doorway", "dr-tanu-awards", "cctv-camera"],
+    "adults": ["consultation-room", "consultation-room-doorway", "reception", "speech-therapy-room", "ot-room-low-angle", "dr-tanu-awards", "cctv-camera"],
+    "voice": ["consultation-room-doorway", "reception", "speech-therapy-room", "dr-tanu-awards", "cctv-camera"],
+    "ot": ["ot-balance-activity", "ot-room", "ot-room-session", "climbing-wall", "sensory-swings", "ot-session-wide", "ot-hands-on-guidance", "ot-reach-activity", "ot-room-swings", "bolster-swing", "ot-room-low-angle", "foam-ramp-steps", "fine-motor-materials", "balance-cones-domes", "stacking-rings", "weighted-vest", "rings-wall-rod-bright", "rings-wall-rod", "cctv-camera"],
+    "sped": ["learning-charts-hindi-english", "fine-motor-materials", "consultation-room", "kids-corner-rainbow", "speech-therapy-room", "dr-tanu-speech-session", "reception", "dr-tanu-awards", "cctv-camera"],
+    "home": ["dr-tanu-speech-session", "ot-balance-activity", "fine-motor-materials", "learning-charts-hindi-english", "speech-therapy-room", "ot-room", "reception", "dr-tanu-awards"],
+    "autism": ["ot-room-session", "ot-balance-activity", "ot-room", "climbing-wall", "sensory-swings", "kids-corner-rainbow", "speech-therapy-room", "stacking-rings", "cctv-camera", "reception", "dr-tanu-awards"],
+}
 
 
-def gallery(adult=False):
-    figs = "".join(f"<figure>{pic(f, n, a)}<figcaption>{c}</figcaption></figure>" for f, n, a, c in (GAL_ADULT if adult else GAL_CHILD))
+def gallery(current, adult=False):
+    names = GAL.get(current) or GAL["adults" if adult else "speech"]
+    figs = "".join(f"<figure>{pic('clinic', n, CLINIC[n][0])}<figcaption>{CLINIC[n][1]}</figcaption></figure>" for n in names)
     return f"""<section class="lp-sec" id="clinic"><h2>📸 Inside our clinic</h2><p class="lp-sub">Tower E-004, Logix Blossom County, Sector 137, Noida. A CCTV-equipped clinic.</p><div class="kit-gal">{figs}</div></section>"""
 
 
@@ -213,7 +244,7 @@ def visit():
 
 
 def kit_tail(current, adult=False, home=False, clinic_only=False, team_line="Speech therapy, occupational therapy and special education in one clinic, so your child gets one joined-up plan.", shown=()):
-    return why_us(adult, clinic_only) + team_full(team_line) + gallery(adult) + reviews(adult, shown) + fees(home, clinic_only) + services(current, adult)
+    return why_us(adult, clinic_only) + team_full(team_line) + gallery(current, adult) + reviews(adult, shown) + fees(home, clinic_only) + services(current, adult)
 
 
 def _shown(body):
@@ -584,6 +615,28 @@ def apply_options(doc):
     return doc
 
 
+# 22 Dec 2026: owner's new clinic photos. The top photo of 4 pages changes to a newer one, and the older photo blocks inside
+# the page body are dropped, because the "Inside our clinic" gallery now shows the full new set on every page.
+HERO_SWAP = {
+    "speech-language-therapy": ("play-room", "dr-tanu-speech-session", "Dr. Tanu Garg smiling during a one-to-one speech therapy session at Vocalzz, Sector 137, Noida"),
+    "stammering-therapy": ("waiting-room", "consultation-room", "Dr. Tanu Garg's consultation room at Vocalzz, Sector 137, Noida"),
+    "voice-therapy": ("waiting-room", "consultation-room", "Dr. Tanu Garg's consultation room at Vocalzz, Sector 137, Noida"),
+    "autism-therapy": ("sensory-room", "dr-tanu-speech-session", "Dr. Tanu Garg during a one-to-one session at the Vocalzz clinic, Sector 137, Noida"),
+}
+OLD_PHOTO_BLOCK = re.compile(r'<section class="lp-sec">(?:(?!</section>).)*?class="(?:lp-room|clinic-photos)"(?:(?!</section>).)*?</section>\n?', re.S)
+
+
+def new_photos(slug, doc):
+    doc = OLD_PHOTO_BLOCK.sub("", doc)
+    if slug in HERO_SWAP:
+        old, new, alt = HERO_SWAP[slug]
+        doc, n = re.subn(rf'<img src="/photos/lp/{old}-1200\.webp" srcset="[^"]*" (sizes="[^"]*" width="1200" height="1200" fetchpriority="high" decoding="async") alt="[^"]*">',
+                         lambda m: f'<img src="/photos/clinic/{new}-1200.webp" srcset="/photos/clinic/{new}-640.webp 640w, /photos/clinic/{new}-1200.webp 1200w" {m.group(1)} alt="{bp.esc(alt)}">',
+                         doc, count=1)
+        assert n == 1, slug
+    return doc
+
+
 def write(out: Path, preview=True, only=None):
     old = bp.ROOT
     bp.ROOT = out
@@ -606,6 +659,7 @@ def write(out: Path, preview=True, only=None):
             doc = re.sub(r'<nav class="crumbs".*?</nav>\n', "", doc, count=1, flags=re.S)  # no "Home › Services ›" trail: page stands on its own
             doc = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "BreadcrumbList".*?</script>\n', "", doc, count=1)
             doc = doc.replace('<meta property="og:url"', OG_IMAGE + '\n<meta property="og:url"', 1)
+            doc = new_photos(slug, doc)
             if preview:
                 doc = re.sub(r"<!-- Google tag.*?</script>\n</script>\n|<!-- Google tag.*?gtag\('js', new Date\(\)\);\n</script>\n", "", doc, count=1, flags=re.S)
                 doc = doc.replace("<meta charset=\"utf-8\">", '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
