@@ -454,7 +454,15 @@ ADULT_DEEP = """<section class="lp-sec"><h2>🎤 Voice therapy, stammering and s
 <p><b>Can't travel?</b> Speech therapy at home after a stroke is available in parts of Noida and Greater Noida, subject to therapist availability. <a href="/therapy-at-home/">Therapy at home →</a> Occupational therapy after a stroke, for hand use and daily activities, is also available. <a href="/occupational-therapy/">Occupational therapy →</a></p>
 </article></section>
 """
-DEEP = {"occupational-therapy": OT_DEEP, "speech-therapy-adults": ADULT_DEEP}
+VOICE_DEEP = """<section class="lp-sec"><h2>🗣️ Weak voice, vocal cord problems and nodules</h2><article class="kit-art">
+<h3>Weak, breathy or soft voice</h3><p>If your voice has become weak or breathy, runs out quickly, or you have to strain to be heard, voice therapy works on breathing, voice placement and healthy voice habits, so speaking takes less effort.</p>
+<h3>Vocal cord weakness or palsy</h3><p>If an ENT doctor has found that a vocal cord is weak or not moving well (vocal cord palsy or paralysis), voice therapy is often part of the plan. We choose exercises based on what the ENT has found and keep your doctor's advice at the centre.</p>
+<h3>Vocal nodules and voice strain</h3><p>Nodules and similar changes on the vocal cords are often linked to heavy voice use. Voice therapy teaches you to use your voice with less strain at work and at home, alongside your ENT doctor's treatment.</p>
+<h3>Vocal doctor or voice therapist?</h3><p>An ENT doctor examines the vocal cords and finds the cause. A voice therapist then helps you use your voice in a healthier way, and the two often work together.</p>
+<p>If speech, and not only the voice, has changed after a stroke, see <a href="/speech-therapy-adults/">speech therapy after a stroke →</a></p>
+</article></section>
+"""
+DEEP = {"occupational-therapy": OT_DEEP, "speech-therapy-adults": ADULT_DEEP, "voice-therapy": VOICE_DEEP}
 
 
 def generic_page(slug):
