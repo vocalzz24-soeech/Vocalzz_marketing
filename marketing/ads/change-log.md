@@ -184,3 +184,8 @@
 - Same 2 keywords PAUSED in Adults (203056682820 and 204505029562) so Adults and Voice don't compete.
 - Baseline (30 days, all via Adults page): voice searches ~36 impressions, 5 clicks, ₹98. QS before: "voice therapy" 4, "voice therapist near me" 7. Check 24–26 Dec: Voice ad approved, impressions flowing, search terms.
 - Undo: pause_ad_group 204531028242 / 205729986609 and re-enable the 2 keywords in Adults.
+
+## 22 Dec 2026, ~01:01 IST: unclear speech / तुतलाना update (owner "Yes, do that"; test-rule exception approved, same in both map-test halves)
+- Website: /speech-language-therapy/ new section "Unclear speech or तुतलाना (totla bolna)" (id #totla, linked from the "Speech is hard to understand" card); /stammering-therapy/ box "Is it stammering or तुतलाना?" linking to #totla; /speech-therapy-adults/ short "Lisp or unclear sounds in adults" line (so the adult-lisp link has a match). Published. Dr. Tanu to check the ages (about 4 years / 5–6 years).
+- Keywords (phrase, enabled) added to Child Speech in main (210752625548) and No-map (204505030042): speech therapist for lisp, lisp treatment, totlapan, tutlana, totla bolna, tutlane ka ilaj, तुतलाना, misarticulation therapy, articulation therapy, articulation disorder treatment. Source: totla-keyword-research-2026-12-22.md. No negatives (totla searches cost ₹0).
+- Check 24–26 Dec: totla searches now served by Child Speech, not Stammering.
