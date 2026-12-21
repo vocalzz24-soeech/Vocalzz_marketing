@@ -25,8 +25,8 @@ All of them lean heavily on **third-party pages** (directories like Practo / Apo
 - ❌ **No public online-therapy page.** The online pages (vocalzz.com/online-edf6b2/…) are hidden on purpose
   (noindex, not linked). The main site mentions online therapy only in one FAQ line on the home and
   stammering pages. An assistant has nothing to recommend for "online stammering therapy".
-- ✅ robots.txt in the repo allows all crawlers. ❓ Unknown: whether Cloudflare's "block AI bots" / managed
-  robots.txt setting is on for vocalzz.com (it can add blocks on top of our file). Must check the live file.
+- ✅ Checked live 21 Dec: vocalzz.com/robots.txt allows all crawlers, Cloudflare adds no AI-bot blocks, and
+  requests as OAI-SearchBot, GPTBot, PerplexityBot, Claude-SearchBot, ClaudeBot and Bingbot all get the page (200).
 - ❓ Bing Webmaster Tools: planned in the SEO plan (Nov), not confirmed done. Without Bing, ChatGPT and Copilot
   barely see us.
 - ⚠️ Structured data: MedicalClinic + FAQ exist, but no Person data for Dr. Tanu (RCI, BASLP, 10+ yrs,
@@ -41,9 +41,7 @@ All of them lean heavily on **third-party pages** (directories like Practo / Apo
 ## 3. Plan
 
 ### Phase 0: make sure the assistants can see us (this week, free, ~1 hour of owner time)
-1. Cloudflare → vocalzz.com → AI Crawl Control / Bots: allow **search** crawlers (OAI-SearchBot, ChatGPT-User,
-   PerplexityBot, Claude-SearchBot / Claude-User, Googlebot, Bingbot). Blocking *training* bots (GPTBot,
-   Google-Extended) is optional and does not stop us being recommended.
+1. ✅ AI crawlers are not blocked (checked 21 Dec). Keep it that way: don't switch on Cloudflare "Block AI bots".
 2. Bing Webmaster Tools: sign in → import from Google Search Console → submit sitemap. Turn on IndexNow
    (Cloudflare has a one-click "Crawler Hints" switch) so new pages reach Bing fast.
 3. Add `llms.txt` (a short plain-text summary of who we are and our key pages). Cheap; benefit unproven.
@@ -110,7 +108,7 @@ Write every page so an assistant can lift a sentence and quote it:
 1. OK to publish indexable online-therapy pages on the main site (linked), while the mini-site stays for ads?
 2. Dr. Tanu's RCI registration number (to show on pages and directories).
 3. Confirm prices to publish (₹15,000 / ₹12,500; the ₹11,500 offer ends 5 Jan) and session timings.
-4. Cloudflare and Bing Webmaster Tools steps (Phase 0): owner logs in; Claude guides step by step.
+4. Bing Webmaster Tools step (Phase 0): owner logs in; Claude guides step by step.
 5. Which directories to join (fees vary).
 6. Abroad page: only after the licence / payment check.
 
