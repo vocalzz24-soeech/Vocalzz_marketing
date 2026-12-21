@@ -158,3 +158,4 @@
   - Radius 15 km → **6 km** around Sector 137 (same 3 exclusions; Presence only). Owner asked "5 to 6 km"; 6 chosen for a little more reach, can go to 5 in one step.
   - Callout "Home & Online Sessions" (450290959193) PAUSED on this campaign; new callout "1-to-1 Sessions in Clinic" (450292223207) added.
   - No test needed: campaign has never run (no data), owner's direct request.
+- 21 Dec ~9:30 pm (owner: "we are targeting clinic sessions now, I want people to come to the clinic"): AUTISM PAGE ONLY made clinic-only. 5 places changed: trust box "One-to-one sessions · Face to face at our Sector 137 clinic"; why-us card "🏥 One-to-one at our clinic"; fees 3rd box "One-to-one sessions · At our clinic"; FAQ "Are sessions at the clinic, at home or online?" → one-to-one at the clinic; centre paragraph (no home/online). All other pages keep home & online. Builder: complete_pages.py clinic_only option.
