@@ -159,12 +159,12 @@ def fees(home=False):
 <div><span>{third[0]}</span><strong style="font-size:1.25rem">{third[1]}</strong><span>{third[2]}</span></div></div></section>"""
 
 
-def reviews(adult=False):
-    keys = ["anjali", "murtaza", "lalit"] if adult else ["lalit", "abuzar", "anjali", "murtaza"]
+def reviews(adult=False, exclude=()):
+    keys = [k for k in (["anjali", "murtaza"] if adult else ["lalit", "abuzar", "anjali", "murtaza"]) if k not in exclude]
     items = "".join(f'<figure class="rv"><blockquote>“{bp.esc(bp.REVIEWS[k][1])}”</blockquote><figcaption><span class="rv-stars" aria-label="5 out of 5 stars">★★★★★</span> '
                     f'{bp.esc(bp.REVIEWS[k][0])} · Google review</figcaption></figure>' for k in keys)
     return f"""<section class="lp-sec" id="reviews"><h2>⭐ 4.9 on Google from 130 reviews</h2><p class="lp-sub">What families say about us on Google.</p>
-<div class="kit-rv">{items}</div><p style="text-align:center;margin-top:14px"><a class="rv-all" href="{bp.GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read all 130 reviews on Google →</a></p></section>"""
+{f'<div class="kit-rv">{items}</div>' if items else ""}<p style="text-align:center;margin-top:14px"><a class="rv-all" href="{bp.GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read all 130 reviews on Google →</a></p></section>"""
 
 
 SVC = {
@@ -200,8 +200,13 @@ def visit():
 <a class="btn btn-ghost" href="{bp.GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">🗺️ Directions</a></div></div></div></section>"""
 
 
-def kit_tail(current, adult=False, home=False, team_line="Speech therapy, occupational therapy and special education in one clinic, so your child gets one joined-up plan."):
-    return why_us(adult) + team_full(team_line) + gallery(adult) + reviews(adult) + fees(home) + services(current, adult)
+def kit_tail(current, adult=False, home=False, team_line="Speech therapy, occupational therapy and special education in one clinic, so your child gets one joined-up plan.", shown=()):
+    return why_us(adult) + team_full(team_line) + gallery(adult) + reviews(adult, shown) + fees(home) + services(current, adult)
+
+
+def _shown(body):
+    """Review quotes already in the hero, so the reviews section doesn't repeat them."""
+    return {k for k, (name, _) in bp.REVIEWS.items() if bp.esc(name) + " · Google review" in body}
 
 
 def faq_sec(faqs, title="🤔 Questions families ask"):
@@ -264,28 +269,39 @@ def autism_page():
     wa_text = "Hi Vocalzz, I'd like to know about autism support for my child. Child's age: "
     return f"""<style>{lt.BASE}{lt.THEMES["playful"]}</style>{KIT_CSS}<div class="lp">{FLAG}
 {lt.hero("🧩 Every child communicates in their own way", '<span class="c1">Autism Therapy</span> <span class="c2">&amp; Early Support</span> <span class="c3">in Noida</span>',
-         "Speech therapy, occupational therapy and special education for autistic children, under one roof in Sector 137, Noida. One team plans together around your child, and you get simple ideas to practise at home after every session. No diagnosis needed to book an assessment.",
+         "An autism therapy centre in Sector 137, Noida: speech therapy, occupational therapy and special education for autistic children, under one roof. One team plans together around your child, and you get simple ideas to practise at home after every session. No diagnosis needed to book an assessment.",
          wa_text, "sensory-room", "The Vocalzz sensory room, Sector 137, Noida", fee=PACKAGE, cb="speech")}
 {cred_strip()}
-{jump_nav([("#signs", "Signs"), ("#how", "How we help")])}
+{jump_nav([("#signs", "Signs"), ("#how", "How we help"), ("#early", "Early support")])}
 
 <section class="lp-sec" id="signs"><h2>👀 Signs parents often notice</h2><p class="lp-sub">These can have many reasons. They are not a diagnosis; they are a good reason to get advice.</p>
 <div class="kit-signs">{"".join(f"<div>{bp.esc(s)}</div>" for s in AUTISM_SIGNS)}</div>
 <p style="text-align:center;margin-top:16px"><a class="btn btn-wa" href="{bp.esc(bp.wa(wa_text))}" target="_blank" rel="noopener">💬 Tell us what you've noticed</a></p></section>
 
 <section class="lp-sec" id="how"><h2>🤝 How our team helps</h2><p class="lp-sub">Three therapies, one shared plan for your child.</p>
-<div class="lp-cards">
-<div><b>🗣️ Speech therapy</b>Understanding, shared attention, gestures and picture cards, first words and sentences, play and conversation.</div>
-<div><b>🤸 Occupational therapy</b>Sensory needs (sounds, touch, movement), attention and sitting tolerance, fine motor and daily living skills.</div>
-<div><b>📚 Special education</b>Learning readiness, routines and visual schedules, early academics and school skills.</div>
-</div></section>
+<article class="kit-art">
+<h3>🗣️ Speech therapy for autism</h3>
+<p>Our speech therapist works on understanding, shared attention (looking, pointing, showing), ways to communicate such as gestures and picture cards, first words and sentences, and back-and-forth play and conversation. Sessions follow your child's interests, and you get simple practice ideas for home. <a href="/speech-language-therapy/#autism">Read our parent guide to speech therapy for autistic children →</a></p>
+<h3>🤸 Occupational therapy for autism</h3>
+<p>Many autistic children feel sounds, touch or movement more strongly than others. Our occupational therapist uses sensory integration activities in our sensory room, and works on attention and sitting for longer, fine motor skills, and daily living skills like eating, dressing and toileting.</p>
+<h3>📚 Special education for autism</h3>
+<p>Our special educator builds learning readiness: following routines with visual schedules, waiting and taking turns, early academics and school skills, at your child's own pace and planned with the therapists.</p>
+</article></section>
 
-<section class="lp-sec"><h2>📖 Speech therapy for autistic children</h2>{autism_article(standalone=True)}</section>
+<section class="lp-sec" id="early"><h2>🌱 Early intervention for autism</h2>
+<article class="kit-art"><p>Getting support early is often helpful, because young children learn quickly through play and everyday routines, and parents get guidance from the start. You don't have to wait for a formal diagnosis: if you're worried, an assessment is a good first step. Every child is different, so we don't promise results or timelines; we set realistic goals with you and review them regularly.</p>
+<h3>3 things you can try at home this week</h3><ul>
+<li><b>Picture routine:</b> show 2–3 pictures of what happens next (bath, dinner, bed) so changes feel less sudden.</li>
+<li><b>Quiet corner:</b> keep a calm space with fewer sounds and lights where your child can settle when things feel too much.</li>
+<li><b>Choices with pictures:</b> hold up two options ("juice or milk?") and let your child point or reach, then say the word.</li></ul></article></section>
+
+<section class="lp-sec" id="centre"><h2>📍 An autism therapy centre near you in Sector 137</h2>
+<article class="kit-art"><p>Vocalzz is a therapy centre inside Logix Blossom County, Sector 137, Noida, beside the Noida–Greater Noida Expressway. Families come to us from across Noida, Greater Noida and Greater Noida West. Speech therapy, occupational therapy and special education for autistic children happen in one clinic, with home sessions of speech therapy and OT in parts of Noida and Greater Noida, and online sessions with a parent joining.</p></article></section>
 
 {lt.steps([("Say hello 👋", "Tell us your child's age and what you've noticed on WhatsApp. No diagnosis needed."),
            ("Play-based assessment 🎲", "Our team watches how your child plays, communicates, moves and responds, and listens to you."),
            ("One plan 🌱", "We suggest which therapies will help most, set realistic goals and show you what to practise at home.")])}
-{kit_tail("autism")}
+{kit_tail("autism", shown={"lalit", "anjali"})}
 {faq_sec(AUTISM_FAQS)}
 {visit()}
 {lt.end("Let's understand your child together 🌈", "Send us your child's age and what you've noticed. We reply on WhatsApp 7 days a week.", wa_text, cb="speech")}
@@ -300,7 +316,7 @@ def _complete(body, current, adult=False, home=False, extra_nav=None, faq_marker
     i = body.index("</section>", body.index('class="lp-hero"')) + len("</section>")
     body = body[:i] + "\n" + cred_strip(adult) + jump_nav(extra_nav) + body[i:]
     faq_at = min(body.index(m) for m in faq_markers if m in body)
-    body = body[:faq_at] + before_faq_extra + kit_tail(current, adult, home) + body[faq_at:].replace('<section class="lp-sec">', '<section class="lp-sec" id="faq">', 1)
+    body = body[:faq_at] + before_faq_extra + kit_tail(current, adult, home, shown=_shown(body)) + body[faq_at:].replace('<section class="lp-sec">', '<section class="lp-sec" id="faq">', 1)
     if add_faqs:
         body = body.replace('<div class="faq" style="margin:12px 0 0">', '<div class="faq" style="margin:12px 0 0">' + "".join(
             f"<details><summary>{bp.esc(q)}</summary><p>{bp.esc(a)}</p></details>" for q, a in add_faqs), 1)
@@ -317,6 +333,10 @@ LT_AUTISM_FAQ = [("Could it be autism?", "Late talking on its own doesn't mean a
 LT_AUTISM_BOX = """<section class="lp-sec"><div class="kit-honest"><b>🧩 Worried it could be autism?</b> Late talking on its own doesn't mean autism, but if you've also noticed little eye contact, not responding to their name or very repetitive play, tell us. Our speech therapist, occupational therapist and special educator assess together. <a href="/autism-therapy/">Autism support at Vocalzz →</a></div></section>"""
 
 
+SPEECH_CENTRE = '''<section class="lp-sec"><h2>🏥 A speech therapy centre near you</h2><article class="kit-art"><p>Vocalzz is a speech therapy centre in Sector 137, Noida, for children and adults. Our child speech therapist sees late talkers, children with unclear speech, autistic children and children who stammer, and our team also works with adults after a stroke and with voice problems. Every visit starts from what you or your child can already do, and ends with simple practice for home. If you're looking for a speech therapist near you in Noida, Greater Noida or Greater Noida West, we're right beside the Expressway.</p></article></section>
+'''
+
+
 def child_speech_complete():
     body = lt.child_speech().replace('("🧩 Autism or social communication"', '("🧩 Autism or social communication"')
     body = body.replace("Understanding, gestures, play, eye contact and back-and-forth conversation.",
@@ -324,16 +344,28 @@ def child_speech_complete():
     # autism guide goes right after the "which sounds like your child" block
     k = body.index("</section>", body.index('class="lp-worry"')) + len("</section>")
     body = body[:k] + autism_article() + body[k:]
+    m = '<section class="lp-sec"><h2>🏠 3 things to try at home this week</h2>'
+    body = body.replace(m, SPEECH_CENTRE + m, 1)
     return _complete(body, "speech", extra_nav=[("#autism", "Autism guide")], faq_markers=FAQ_MARKERS,
                      add_faqs=[("Do you offer speech therapy for autistic children?", "Yes. Speech therapy for autistic children is a big part of our work, together with occupational therapy and special education when needed. See the autism guide on this page or our autism support page.")])
 
 
+LATE_TEXT = '''<section class="lp-sec"><h2>🧸 Is my child a late talker?</h2><article class="kit-art"><p>A late talker is a toddler who understands a lot but says fewer words than most children their age. Some catch up on their own, many need a little help, and it's hard to tell which without an assessment. Speech delay therapy at Vocalzz is play-based: our speech therapist finds what your child can already do and builds words from there, and you get play ideas to use at home every day.</p></article></section>
+'''
+
+
 def late_complete():
-    return _complete(lt.late_talkers(), "late", faq_markers=FAQ_MARKERS, add_faqs=LT_AUTISM_FAQ, before_faq_extra=LT_AUTISM_BOX)
+    m = '<section class="lp-sec"><h2>🧩 How we learn through play</h2>'
+    return _complete(lt.late_talkers().replace(m, LATE_TEXT + m, 1), "late", faq_markers=FAQ_MARKERS, add_faqs=LT_AUTISM_FAQ, before_faq_extra=LT_AUTISM_BOX)
+
+
+STAMMER_TEXT = '''<section class="lp-sec"><h2>Stammering, stuttering or हकलाना?</h2><article class="kit-art"><p>Stammering and stuttering are two words for the same thing; in Hindi it's हकलाना (haklana). It can mean repeating sounds or words, stretching sounds, or getting stuck with no sound coming out. It isn't caused by nervousness or anything parents did. Stuttering therapy at Vocalzz is practical: techniques to speak more easily, practised in the situations that matter to you. There is no honest promise of a cure; many people find speaking easier and feel more confident with practice.</p></article></section>
+'''
 
 
 def stammer_complete():
-    return _complete(lt.stammering(), "stammer", adult=True, faq_markers=FAQ_MARKERS)
+    m = '<section class="lp-sec"><h2>Practice for real life</h2>'
+    return _complete(lt.stammering().replace(m, STAMMER_TEXT + m, 1), "stammer", adult=True, faq_markers=FAQ_MARKERS)
 
 
 def home_complete():
@@ -346,15 +378,37 @@ GENERIC = {
                                   tag="Clearer speech, more confidence", h1="Speech Therapy for Adults in Noida",
                                   alt="Dr. Tanu Garg at Vocalzz, Sector 137"),
     "voice-therapy": dict(theme="calm", cur="voice", adult=True, cb="adult", photo="waiting-room",
-                          tag="For teachers, singers &amp; professionals", h1="Voice Therapy in Noida, Sector 137",
+                          tag="For teachers, singers &amp; professionals", h1="Voice Therapy in Sector 137, Noida",
                           alt="The calm Vocalzz waiting room"),
     "occupational-therapy": dict(theme="playful", cur="ot", adult=False, cb="ot", photo="sensory-room",
-                                 tag="🤸 Skills for everyday life", h1='<span class="c1">Occupational Therapy</span> <span class="c2">in Noida,</span> <span class="c3">Sector 137</span>',
+                                 tag="🤸 Skills for everyday life", h1='<span class="c1">Occupational Therapist</span> <span class="c2">in Noida,</span> <span class="c3">Sector 137</span>',
                                  alt="The Vocalzz sensory and OT room"),
     "special-education": dict(theme="playful", cur="sped", adult=False, cb="other", photo="flashcards",
-                              tag="📚 Learning at their own pace", h1='<span class="c1">Special Education</span> <span class="c2">in Noida,</span> <span class="c3">Sector 137</span>',
+                              tag="📚 Learning at their own pace", h1='<span class="c1">Special Education</span> <span class="c2">in Sector 137,</span> <span class="c3">Noida</span>',
                               alt="Picture-card learning at Vocalzz"),
 }
+GEN_TIPS = {
+    "speech-therapy-adults": ("👩‍⚕️ Working with an adult speech therapist", "Sessions are one-to-one with a speech therapist, at the clinic or online, planned around your goals at work and at home. Family members are welcome to join.",
+        "Tips for family after a stroke", ["Give extra time to answer, and don't finish their sentences", "Use short, simple sentences and one question at a time",
+        "Turn off the TV or music when talking", "Offer yes/no questions, pictures or writing when words are hard"]),
+    "voice-therapy": ("🎤 Working with a voice therapist", "Our voice therapist looks at how you use your voice in daily life and teaches healthy voice use and guided exercises, at the clinic or online.",
+        "Voice care tips", ["Sip water through the day", "Avoid shouting, and avoid whispering too, which also strains the voice",
+        "Rest your voice between long talks or classes", "See an ENT doctor if hoarseness lasts more than 2–3 weeks"]),
+    "occupational-therapy": ("🤸 Working with our occupational therapist", "Our occupational therapist uses play, the sensory room and everyday tasks, so skills carry over to home and school. You get activities to practise after every session.",
+        "3 things to try at home", ["Play-dough, pegs and tearing paper build finger strength for writing", "Carrying, pushing and pulling (\"heavy work\") can help some children feel calm",
+        "A picture routine for dressing or bath time helps a child do more by themselves"]),
+    "special-education": ("📚 Working with our special educator", "Our special educator works one-on-one at your child's pace, using multisensory activities (seeing, hearing, touching, moving), and shares progress with you regularly.",
+        "Signs your child may need learning support", ["Reading or spelling is much harder than for classmates", "Often mixes up letters or numbers after the early school years",
+        "Finds it hard to remember maths facts or follow classwork", "Avoids homework or gets upset about school work"]),
+}
+
+
+def tips(slug):
+    h, intro, th, items = GEN_TIPS[slug]
+    return (f'<section class="lp-sec"><h2>{h}</h2><article class="kit-art"><p>{bp.esc(intro)}</p><h3>{bp.esc(th)}</h3><ul>'
+            + "".join(f"<li>{bp.esc(i)}</li>" for i in items) + "</ul></article></section>")
+
+
 OT_EXTRA = ("Working together with speech therapy and special education",
             "Many children need more than one kind of support. Our occupational therapist, speech therapist and special educator plan together, so your child works towards one shared set of goals.")
 
@@ -365,9 +419,11 @@ def generic_page(slug):
     wa_text = s["wa"]
     body = f"""<style>{lt.BASE}{lt.THEMES[g["theme"]]}</style><div class="lp">
 {lt.hero(g["tag"], g["h1"], s["lead"], wa_text, g["photo"], g["alt"], fee=PACKAGE, cb=g["cb"])}
+{f'<section class="lp-sec"><div class="kit-honest">💬 {bp.esc(s["note"])}</div></section>' if s.get("note") else ""}
 <section class="lp-sec"><h2>Who it can help</h2><div class="kit-signs">{"".join(f"<div>✔️ {bp.esc(w)}</div>" for w in s["who"])}</div></section>
 <section class="lp-sec"><h2>What we work on</h2><div class="kit-signs">{"".join(f"<div>{bp.esc(w)}</div>" for w in s["work"])}</div></section>
 <section class="lp-sec"><div class="kit-honest"><b>{bp.esc(extra_h)}</b><br>{bp.esc(extra_p)}</div></section>
+{tips(slug)}
 {lt.doc_card("Dr. Tanu Garg founded Vocalzz and leads a team that plans together, so " + ("adults get one clear plan for work and home." if g["adult"] else "every child gets one joined-up plan."))}
 {lt.steps([("Message us 👋", "Tell us the age and your main concern on WhatsApp, or ask for a call back."),
            ("Assessment 🎲", "We listen, observe and understand strengths and needs."),
@@ -375,12 +431,14 @@ def generic_page(slug):
 <section class="lp-sec"><h2>🤔 Questions families ask</h2>{bp.faq_html(s["faqs"])}</section>
 {lt.end("Take the first step", "Send us the age and your main concern. We reply on WhatsApp 7 days a week.", wa_text, cb=g["cb"])}
 </div>"""
+    if g["adult"]:  # a parent's quote about their child doesn't fit an adult page
+        body = body.replace(bp.reviews_html(["lalit", "anjali"]), bp.reviews_html(["anjali", "murtaza"]))
     return _complete(body, g["cur"], adult=g["adult"], faq_markers=FAQ_MARKERS)
 
 
 # ------------------------------------------------------------------ build
-AUTISM_META = dict(title="Autism Therapy in Noida, Sector 137 | Speech Therapy, OT & Special Education | Vocalzz Speech & Audio",
-                   desc="Autism support for children in Sector 137, Noida: speech therapy, occupational therapy and special education planned by one team, with parent guidance after every session. Consultation ₹399.",
+AUTISM_META = dict(title="Autism Therapy in Noida, Sector 137 | Vocalzz Speech & Audio",
+                   desc="Autism therapy in Sector 137, Noida: speech therapy, OT and special education for autistic children, planned by one team, with parent guidance. Consultation ₹399.",
                    h1="Autism Therapy & Early Support in Noida", name="Autism Support")
 
 
@@ -400,6 +458,15 @@ def _faqs_from(body):
     return [(_h.unescape(q), _h.unescape(a)) for q, a in qs]
 
 
+OG_IMAGE = ('<meta property="og:image" content="https://vocalzz.com/photos/clinic.jpg">\n'
+            '<meta property="og:image:alt" content="Vocalzz Speech &amp; Audio clinic, Sector 137, Noida">\n<meta name="twitter:card" content="summary_large_image">')
+CLINIC_FULL = dict(bp.CLINIC, email="contactus@vocalzz.com", image="https://vocalzz.com/photos/clinic.jpg",
+                   sameAs=["https://www.instagram.com/vocalzz_4u/", "https://maps.google.com/?cid=5557810347074861479"],
+                   openingHoursSpecification=[{"@type": "OpeningHoursSpecification",
+                                               "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                                               "opens": "10:00", "closes": "20:00"}])
+
+
 def write(out: Path, preview=True):
     old = bp.ROOT
     bp.ROOT = out
@@ -408,7 +475,7 @@ def write(out: Path, preview=True):
             s = meta or lt._svc(slug)
             faqs = faqs or _faqs_from(body)
             schema = [{"@context": "https://schema.org", "@type": "MedicalWebPage", "name": s["h1"], "url": f"{bp.SITE}/{slug}/",
-                       "about": {"@type": "MedicalTherapy", "name": s["name"]}, "provider": bp.CLINIC, "inLanguage": "en-IN"},
+                       "about": {"@type": "MedicalTherapy", "name": s["name"]}, "provider": CLINIC_FULL, "inLanguage": "en-IN"},
                       bp.faq_schema(faqs)]
             bp.page(f"/{slug}/", s["title"], s["desc"], [("Home", "/"), (s["name"], f"/{slug}/")], body, schema)
             f = out / slug / "index.html"
@@ -416,6 +483,8 @@ def write(out: Path, preview=True):
                 "Consultation ₹399 (fully adjusted in your package) · Home visit fees shared on WhatsApp",
                 "Consultation ₹399 (fully adjusted in your package) · Therapy starting from ₹633 per session · Home visit fees shared on WhatsApp")
             doc = re.sub(r'<nav class="crumbs".*?</nav>\n', "", doc, count=1, flags=re.S)  # no "Home › Services ›" trail: page stands on its own
+            doc = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "BreadcrumbList".*?</script>\n', "", doc, count=1)
+            doc = doc.replace('<meta property="og:url"', OG_IMAGE + '\n<meta property="og:url"', 1)
             if preview:
                 doc = re.sub(r"<!-- Google tag.*?</script>\n</script>\n|<!-- Google tag.*?gtag\('js', new Date\(\)\);\n</script>\n", "", doc, count=1, flags=re.S)
                 doc = doc.replace("<meta charset=\"utf-8\">", '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
