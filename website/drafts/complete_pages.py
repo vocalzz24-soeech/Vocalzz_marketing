@@ -26,7 +26,7 @@ import lp_template as lt  # noqa: E402
 
 lt.PREVIEW = False  # we add our own preview banner
 FLAG = '<p class="lp-flag">PREVIEW ONLY · complete page draft, 21 Dec 2026 · Not live. Dr. Tanu to check clinical text.</p>'
-PACKAGE = "Consultation ₹399 (fully adjusted if you take a therapy package)"  # owner, 21 Dec 2026: no session/package prices on any page
+PACKAGE = "Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy starting from ₹600 per session"  # owner, 21 Dec 2026: never the ₹9,500 package; "starting from ₹600" is fine
 
 # ------------------------------------------------------------------ shared CSS for the new blocks
 KIT_CSS = """<style>
@@ -155,7 +155,7 @@ def fees(home=False):
     third = ("Home visits", "Fees shared on WhatsApp", "Depends on your area") if home else ("Online sessions", "Available", "Ask us on WhatsApp")
     return f"""<section class="lp-sec" id="fees"><h2>💰 Clear fees</h2><p class="lp-sub">No hidden charges. We tell you everything before you start.</p>
 <div class="kit-fees"><div><span>First consultation</span><strong>₹399</strong><span>Fully adjusted if you take a package</span></div>
-<div><span>Therapy plan</span><strong style="font-size:1.25rem">After the assessment</strong><span>We explain the plan and fees before you start</span></div>
+<div><span>Therapy sessions</span><strong>From ₹600</strong><span>Per session. We explain the plan and fees before you start</span></div>
 <div><span>{third[0]}</span><strong style="font-size:1.25rem">{third[1]}</strong><span>{third[2]}</span></div></div></section>"""
 
 
@@ -229,7 +229,7 @@ AUTISM_FAQS = [
     ("Do you offer home or online sessions?",
      "Yes: home sessions of speech therapy and OT in parts of Noida and Greater Noida (depending on therapist availability), and online sessions with a parent joining."),
     ("What are the fees?",
-     "The first consultation is ₹399, fully adjusted if you take a therapy package. After the assessment we explain the suggested plan and its fees before you start."),
+     "The first consultation is ₹399, fully adjusted if you take a therapy package. Therapy starts from ₹600 per session; after the assessment we explain the suggested plan and its fees before you start."),
 ]
 
 
@@ -412,7 +412,7 @@ def write(out: Path, preview=True):
                       bp.faq_schema(faqs)]
             bp.page(f"/{slug}/", s["title"], s["desc"], [("Home", "/"), (s["name"], f"/{slug}/")], body, schema)
             f = out / slug / "index.html"
-            doc = f.read_text(encoding="utf-8").replace(" · Therapy from ₹600 per session", "")
+            doc = f.read_text(encoding="utf-8")
             doc = re.sub(r'<nav class="crumbs".*?</nav>\n', "", doc, count=1, flags=re.S)  # no "Home › Services ›" trail: page stands on its own
             if preview:
                 doc = re.sub(r"<!-- Google tag.*?</script>\n</script>\n|<!-- Google tag.*?gtag\('js', new Date\(\)\);\n</script>\n", "", doc, count=1, flags=re.S)

@@ -485,7 +485,7 @@ def build_service(s):
 {f'<button type="button" class="btn btn-cb" data-cb="{CB_TOPIC.get(s["slug"], "other")}">📞 Request a call back</button>'}
 </div>
 {f'<p class="hero-note">{esc(s["note"])}</p>' if s.get("note") else ""}
-{"" if s["slug"] == "audiology" else '<p class="fee-line">💰 Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy from ₹600 per session</p>'}
+{"" if s["slug"] == "audiology" else '<p class="fee-line">💰 Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy starting from ₹600 per session</p>'}
 <ul class="trust" aria-label="Why families trust us">
 <li><span class="star" aria-hidden="true">★</span> 4.9 on Google · 130 reviews</li>
 <li>Led by Dr. Tanu Garg · 10+ years</li>
