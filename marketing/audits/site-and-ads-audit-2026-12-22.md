@@ -52,3 +52,16 @@ Issues found:
 3. Owner decision: upgrade Greater Noida page; add own content to special education page.
 4. ~5 Jan: re-check landing page experience + Quality Score after the new pages have been live 2 weeks; then decide any ad experiment.
 5. Check the "Speech Therapy Services" sitelink attachment.
+
+## Still open after the audit (on record, 22 Dec, so nothing comes as a surprise at the ~5 Jan re-check)
+Page side: all known basics done (speed, mobile, titles, schema, content, photos, trust, internal links, wording rules).
+Known levers still open:
+1. Owner: Cloudflare "Always Use HTTPS" = On.
+2. Low-QS keywords (OT near me QS1, speech therapy centre QS2, speech therapy near me QS3, speech therapist near me QS4): test tighter ad groups / ads after the map card test ends 10 Jan (one experiment at a time).
+3. 9 ads at AVERAGE ad strength: improve through a test after 10 Jan.
+4. Image assets from the clinic photos: images on/off test after 10 Jan.
+5. Clarity recordings / scroll depth on ad landing pages: watch where parents leave.
+6. Search Console not connected to Windsor: connect so indexing and search positions can be watched.
+7. Sitelink "Speech Therapy Services" → Greater Noida page: check where it is attached.
+Google search ranking (separate from the Ads rating): more Google reviews, Business Profile services/posts, matching directory listings (Justdial, Practo), links from other sites, and time (new pages usually 4–12 weeks).
+Outside our control: Google's own measurement and its lag, competitors' bids and pages, how parents behave on the page.
