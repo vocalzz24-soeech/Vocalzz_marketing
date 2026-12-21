@@ -39,7 +39,7 @@ Child faces checked on close crops: P17, P18, P19, P21, P22, P23 show only the b
 | P17 | Therapy in action, from above: therapist doing an oral-motor activity with a child in the therapy chair | Therapy in action | – | MAIN therapy photo |
 | P18 | Therapist smiling at a child (child seen from behind) | Therapy in action | – | MAIN therapy photo (warm, friendly) |
 | P19 | Near-duplicate of P18 | Therapy in action | – | Backup |
-| P20 | Side view: therapist with oral-motor tool; CHILD'S FACE VISIBLE (side view) | Therapy in action | Blur the child's face, or skip | Owner to decide: blur or don't use |
+| P20 | Side view: Dr. Tanu with oral-motor tool; CHILD'S FACE VISIBLE (side view) | Therapy in action | BLUR the child's face (owner decided 22 Dec) | Use after blur |
 | P21 | Therapist talking to a child; therapy-chair back fills the front | Therapy in action | – | Backup (chair blocks the view) |
 | P22 | From above, similar to P17 | Therapy in action | – | Backup |
 | P23 | Close-up: therapist focused on an oral-motor activity, child from behind | Therapy in action | – | Use (close-up) |
