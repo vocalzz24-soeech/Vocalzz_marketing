@@ -165,6 +165,7 @@ GAL = {  # which photos each page shows, in order (proposed 22 Dec 2026; the pag
     "ot": ["ot-balance-activity", "ot-room", "ot-room-session", "climbing-wall", "sensory-swings", "ot-session-wide", "ot-hands-on-guidance", "ot-reach-activity", "ot-room-swings", "bolster-swing", "ot-room-low-angle", "foam-ramp-steps", "fine-motor-materials", "balance-cones-domes", "stacking-rings", "weighted-vest", "rings-wall-rod-bright", "rings-wall-rod", "cctv-camera"],
     "sped": ["learning-charts-hindi-english", "fine-motor-materials", "consultation-room", "kids-corner-rainbow", "speech-therapy-room", "dr-tanu-speech-session", "reception", "dr-tanu-awards", "cctv-camera"],
     "home": ["dr-tanu-speech-session", "ot-balance-activity", "fine-motor-materials", "learning-charts-hindi-english", "speech-therapy-room", "ot-room", "reception", "dr-tanu-awards"],
+    "gn": ["reception", "speech-therapy-room", "dr-tanu-oral-motor-activity", "kids-corner-rainbow", "ot-room", "consultation-room", "dr-tanu-awards", "cctv-camera"],
     "autism": ["ot-room-session", "ot-balance-activity", "ot-room", "climbing-wall", "sensory-swings", "kids-corner-rainbow", "speech-therapy-room", "stacking-rings", "cctv-camera", "reception", "dr-tanu-awards"],
 }
 
@@ -511,6 +512,50 @@ VOICE_DEEP = """<section class="lp-sec"><h2>🗣️ Weak voice, vocal cord probl
 """
 DEEP = {"occupational-therapy": OT_DEEP, "speech-therapy-adults": ADULT_DEEP, "voice-therapy": VOICE_DEEP}
 
+# 22 Dec 2026 audit point 4: the special education page had only 29% text of its own. Behind OPT["sped_text"] until approved.
+SPED_TEXT = """<section class="lp-sec"><h2>📖 Learning difficulties, dyslexia and school support</h2><article class="kit-art">
+<p>Some children work hard but still find reading, spelling, writing or maths much harder than their classmates. This can be a learning difficulty such as dyslexia (reading and spelling), dysgraphia (handwriting and written work) or dyscalculia (numbers and maths). It is not about how clever or hardworking a child is; they simply need a different way in.</p>
+<p>A formal diagnosis of a specific learning difficulty is made by a qualified professional, such as a clinical psychologist, after detailed testing. You don't need a diagnosis to start learning support with us. We first see how your child reads, writes, counts and pays attention, then plan from there.</p>
+<h3>How our special educator helps</h3>
+<ul><li>One-on-one sessions at your child's pace, never a crowded class</li>
+<li>Multisensory learning: letters, sounds and numbers through seeing, hearing, touching and moving</li>
+<li>Reading, spelling, handwriting, early maths and study skills, broken into small steps</li>
+<li>Attention and organisation: starting work, staying on task and finishing it</li>
+<li>School readiness for younger children: sitting, listening, colours, shapes and early letters</li>
+<li>Planned with our speech therapist and occupational therapist when language, fine motor skills or attention also affect learning</li></ul>
+<h3>Special education or tuition?</h3>
+<p>Tuition helps a child finish school work. Special education works on the skills underneath, such as linking letters and sounds, memory and attention, using methods that suit how your child learns. Some children need both for a while.</p>
+<p>After every session we tell you what we worked on and give you simple activities for homework time, so practice carries on at home. Every child is different, so we set realistic goals and review them with you.</p>
+</article></section>
+"""
+SPED_FAQS = [("Do we need a dyslexia diagnosis before starting?",
+              "No. You can start learning support without a diagnosis. If testing would help, we can guide you on where to get it, and support can start alongside."),
+             ("Is special education only for children with special needs?",
+              "No. Children in regular schools who find reading, writing or maths harder than their classmates can benefit too. Support is one-on-one and at their pace.")]
+
+# 22 Dec 2026 audit point 3: Greater Noida page moves to the complete design, with "Greater Noida" in the heading. Behind OPT["gn_complete"].
+GN_TEXT = """<section class="lp-sec"><h2>🏙️ Speech therapy near Greater Noida</h2><article class="kit-art">
+<p>Many of our families come from Greater Noida and Greater Noida West (Noida Extension). Our clinic in Sector 137 sits right beside the Noida–Greater Noida Expressway, so you can reach us without driving through central Noida, and we can suggest session times that avoid the busiest traffic.</p>
+<p>Parents from Greater Noida most often come to us when:</p>
+<ul><li>their 2 or 3 year old is not talking yet, or their speech is hard to understand</li>
+<li>they have noticed signs of autism and want speech therapy, OT and special education planned together (autism support is one-to-one at our clinic)</li>
+<li>a child or teen stammers, or an adult has speech or voice difficulties</li>
+<li>a child needs help with handwriting, sensory needs or attention (occupational therapy)</li></ul>
+<p>Every child is different. After the first assessment we explain what we see in simple words and suggest a plan that fits your family's routine: at the clinic, at home in some areas, or online.</p>
+</article></section>
+"""
+GN_META = dict(lt._svc("speech-therapy-greater-noida"), h1="Speech Therapy for Greater Noida & Greater Noida West")
+
+
+def gn_complete():
+    body = lt.greater_noida()
+    old_h1 = '<span class="c1">Speech therapy</span> <span class="c2">that fits</span> <span class="c3">your family</span>'
+    assert old_h1 in body
+    body = body.replace(old_h1, '<span class="c1">Speech Therapy</span> <span class="c2">for Greater Noida</span> <span class="c3">&amp; Greater Noida West</span>', 1)
+    m = '<section class="lp-sec"><h2>📸 Inside our clinic</h2>'
+    body = body.replace(m, GN_TEXT + m, 1)
+    return _complete(body, "gn", faq_markers=FAQ_MARKERS)
+
 
 def generic_page(slug):
     s, g = lt._svc(slug), GENERIC[slug]
@@ -522,7 +567,7 @@ def generic_page(slug):
 <section class="lp-sec"><h2>Who it can help</h2><div class="kit-signs">{"".join(f"<div>✔️ {bp.esc(w)}</div>" for w in s["who"])}</div></section>
 <section class="lp-sec"><h2>What we work on</h2><div class="kit-signs">{"".join(f"<div>{bp.esc(w)}</div>" for w in s["work"])}</div></section>
 <section class="lp-sec"><div class="kit-honest"><b>{bp.esc(extra_h)}</b><br>{bp.esc(extra_p)}</div></section>
-{DEEP.get(slug, "")}{tips(slug)}
+{DEEP.get(slug, "") or (SPED_TEXT if slug == "special-education" and OPT["sped_text"] else "")}{tips(slug)}
 {lt.doc_card("Dr. Tanu Garg founded Vocalzz and leads a team that plans together, so " + ("adults get one clear plan for work and home." if g["adult"] else "every child gets one joined-up plan."))}
 {lt.steps([("Message us 👋", "Tell us the age and your main concern on WhatsApp, or ask for a call back."),
            ("Assessment 🎲", "We listen, observe and understand strengths and needs."),
@@ -532,7 +577,8 @@ def generic_page(slug):
 </div>"""
     if g["adult"]:  # a parent's quote about their child doesn't fit an adult page
         body = body.replace(bp.reviews_html(["lalit", "anjali"]), bp.reviews_html(["anjali", "murtaza"]))
-    return _complete(body, g["cur"], adult=g["adult"], faq_markers=FAQ_MARKERS)
+    return _complete(body, g["cur"], adult=g["adult"], faq_markers=FAQ_MARKERS,
+                     add_faqs=SPED_FAQS if slug == "special-education" and OPT["sped_text"] else None)
 
 
 # ------------------------------------------------------------------ build
@@ -548,6 +594,8 @@ def pages():
            ("stammering-therapy", None, stammer_complete(), None),
            ("therapy-at-home", None, home_complete(), None)]
     out += [(slug, None, generic_page(slug), None) for slug in GENERIC]
+    if OPT["gn_complete"]:
+        out.append(("speech-therapy-greater-noida", GN_META, gn_complete(), None))
     return out
 
 
@@ -567,7 +615,8 @@ CLINIC_FULL = dict(bp.CLINIC, email="contactus@vocalzz.com", image="https://voca
 
 
 # Owner decisions pending (21 Dec 2026 audit, points 1, 2, 3, 4, 5, 6). All False = the version the owner has seen.
-OPT = dict(merge_tanu=True, no_hero_chips=True, swipe_gallery=True, short_titles=True, dark_wa=True, reviewed_by=True)  # all approved by owner, 21 Dec 2026 (reviewed_by: Dr. Tanu checked the texts)
+OPT = dict(merge_tanu=True, no_hero_chips=True, swipe_gallery=True, short_titles=True, dark_wa=True, reviewed_by=True,
+           gn_complete=False, sped_text=False)  # 22 Dec audit points 3 + 4: preview only until the owner (and Dr. Tanu for the text) approve  # all approved by owner, 21 Dec 2026 (reviewed_by: Dr. Tanu checked the texts)
 SHORT = {  # titles <= 60 characters, descriptions <= 155 (point 4)
     "speech-language-therapy": ("Speech Therapy in Sector 137, Noida | Vocalzz Speech & Audio",
                                 "Speech therapy in Sector 137, Noida for late talkers, autism, stammering, unclear speech and adults after stroke, with home practice after every session."),
@@ -583,6 +632,8 @@ SHORT = {  # titles <= 60 characters, descriptions <= 155 (point 4)
                       "Voice therapy in Sector 137, Noida and online for a hoarse, tired or strained voice, with Dr. Tanu Garg, Speech-Language Therapist."),
     "occupational-therapy": ("Occupational Therapist in Noida, Sector 137 | Vocalzz",
                              "Occupational therapy in Sector 137, Noida for children and adults: sensory integration, fine motor skills, handwriting and daily living skills."),
+    "speech-therapy-greater-noida": ("Speech Therapy for Greater Noida Families | Vocalzz",
+                                     "Speech therapy for Greater Noida and Greater Noida West families: our Sector 137 clinic beside the Expressway, home sessions in some areas, or online."),
     "special-education": ("Special Education in Sector 137, Noida | Vocalzz",
                           "One-on-one special education in Sector 137, Noida for learning difficulties, dyslexia and school support, planned with speech therapy and OT."),
 }
@@ -621,6 +672,7 @@ HERO_SWAP = {
     "speech-language-therapy": ("play-room", "dr-tanu-speech-session", "Dr. Tanu Garg smiling during a one-to-one speech therapy session at Vocalzz, Sector 137, Noida"),
     "stammering-therapy": ("waiting-room", "consultation-room", "Dr. Tanu Garg's consultation room at Vocalzz, Sector 137, Noida"),
     "voice-therapy": ("waiting-room", "consultation-room", "Dr. Tanu Garg's consultation room at Vocalzz, Sector 137, Noida"),
+    "speech-therapy-greater-noida": ("sensory-room", "dr-tanu-speech-session", "Dr. Tanu Garg during a one-to-one speech therapy session at Vocalzz, Sector 137, beside the Noida–Greater Noida Expressway"),
     "autism-therapy": ("sensory-room", "dr-tanu-speech-session", "Dr. Tanu Garg during a one-to-one session at the Vocalzz clinic, Sector 137, Noida"),
 }
 OLD_PHOTO_BLOCK = re.compile(r'<section class="lp-sec">(?:(?!</section>).)*?class="(?:lp-room|clinic-photos)"(?:(?!</section>).)*?</section>\n?', re.S)
