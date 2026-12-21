@@ -146,3 +146,15 @@ Paperwork that makes it an Indian service:
   in-person care if online does not suit. Claude to draft; a lawyer to glance over once.
 - Honest limit: terms and positioning lower the risk a lot, but cannot fully override another country's law.
   Not soliciting in that country is the main protection.
+
+### Paid search ads shown abroad? (owner question, 21 Dec)
+- Technically possible: Google lets us show ads in any country on India-flavoured keywords ("Indian speech
+  therapist online", "Hindi speech therapist"). But choosing a foreign location IS advertising in that country;
+  the keyword or the "from India" wording doesn't change that.
+- UAE: health ads need regulator approval and patients there need UAE-licensed care (uae-online-therapy-roadmap.md)
+  → no direct ads; partner-clinic model only. US: strictest licensing, highest click prices → skip.
+  Australia: lighter licensing, but Google may ask telehealth advertisers there for LegitScript certification (check).
+- Recommendation: not now. Order: (1) organic / AI pages, (2) India-only ads (Presence) incl. a line for
+  "family abroad", plus ads aimed at relatives IN India ("grandchild abroad? online sessions in Hindi"),
+  (3) only if overseas enquiries arrive on their own: one country, lawyer check first, separate ₹300/day test
+  campaign with a stop rule (owner rule: test before changing; never touch the main campaign).
