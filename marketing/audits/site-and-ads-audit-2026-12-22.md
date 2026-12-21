@@ -31,7 +31,7 @@ Issues found:
 6. Home clinic structured data has no image, map coordinates or price range (recommended by Google for local businesses).
 7. Grey note text contrast on stammering, voice, adults pages (4.45 vs 4.5).
 8. Blog index title "Parent Tips on Speech, Learning & Behaviour": "Behaviour" could read as behaviour therapy (owner rule). Optional rename.
-9. Not checked: www.vocalzz.com (this session's network blocks that host).
+9. www.vocalzz.com: https www → 301 to https://vocalzz.com (same page) ✓. Plain http://www could not be tested from here (no response through the proxy); Always Use HTTPS covers it.
 
 ## Results: Google Ads
 - All 37 live ads APPROVED. Text follows the rules: ₹399 / ₹633, RCI, 4.9★ 130 reviews, ex-Fortis & BL Kapoor; no ₹600, behaviour, ABA, hearing promotion or cure promise. "Speech therapist & audiologist" (Dr. Tanu's credential) is fine.
