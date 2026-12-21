@@ -43,3 +43,29 @@ Child faces checked on close crops: P17, P18, P19, P21, P22, P23 show only the b
 | P21 | Therapist talking to a child; therapy-chair back fills the front | Therapy in action | – | Backup (chair blocks the view) |
 | P22 | From above, similar to P17 | Therapy in action | – | Backup |
 | P23 | Close-up: therapist focused on an oral-motor activity, child from behind | Therapy in action | – | Use (close-up) |
+
+## Batch 4 (22 Dec, 16 photos; owner: "OT room: therapist working with the child, and the things we keep in the OT room")
+Therapist in P24–P31: male therapist in a green hoodie. NAME TO CONFIRM with owner (not matched with confidence to the team chart).
+Child faces checked on close crops: P24, P26, P27, P28, P31 show only the back/top of the child's head. P25 (side view), P29 (side view, partly) and P30 (upside down, between the legs) show the child's face.
+No location (GPS) data in any file.
+
+| # | What it shows | Group | Fixes needed | Suggested use |
+|---|---|---|---|---|
+| P24 | Therapist kneeling, guiding a child who bends forward with feet on purple foam blocks; child's face hidden; "Dr. Tanu…" nameplate top left | Therapy in action (OT) | – | MAIN OT action photo |
+| P25 | Child standing on foam blocks, side view, room behind; CHILD'S FACE VISIBLE (side view) | Therapy in action (OT) | Blur face, or don't use | Suggest NOT used (P26 shows the same moment without the face) |
+| P26 | Child from behind on foam blocks, therapist behind him; wide view of the OT room: tyre swing, bolster swing, lycra hammock, wall ladder, red mats, tripod | Therapy in action (OT) + room | – | MAIN "OT room in use" photo |
+| P27 | Similar to P26, child turning slightly (back of head and ear only) | Therapy in action (OT) | – | Backup |
+| P28 | Wide: therapist squatting beside a child bending forward on blocks (head down); swing, hammock, blue ramp; black band bottom right | Therapy in action (OT) + room | Crop off the black band (bottom right) | Use |
+| P29 | Close: therapist guiding the child's hands on a block; CHILD'S FACE PARTLY VISIBLE (side view) | Therapy in action (OT) | BLUR the child's face | Use after blur (shows hands-on guidance) |
+| P30 | Child bending forward looking through his legs; CHILD'S FACE VISIBLE (upside down, centre of photo) | Therapy in action (OT) | Blur face, or don't use | Suggest NOT used (blur would sit in the middle of the photo; P24 shows the same activity) |
+| P31 | Therapist kneeling behind a child who reaches down to a block, blue/red ramp; child's face hidden; "Dr. Tanu Garg" nameplate top left | Therapy in action (OT) | – | Use |
+| P32 | Shelf close-up: sensory bin of dried chana, bean bags, wooden peg and shape sorters, shape puzzle, box labelled "FINE MOTOR MATERIAL" | Equipment & materials | – | Use (organised OT materials) |
+| P33 | Orange cones + purple and black spiky balance domes; part of a label at the top ("HEAVY ADHD MATERI…") | Equipment & materials | Crop off the label at the top | Use (balance equipment) |
+| P34 | Rainbow stacking-ring tower, blue cone, foam roller, orange cone; label "HEAVY ADHD MATERIAL" at the bottom (brighter copy) | Equipment & materials | Crop off the label | Use |
+| P35 | Same as P34, natural colours | Equipment & materials | Crop off the label | Backup |
+| P36 | Camouflage weighted vest on a hook, yellow hurdles | Equipment & materials | – | Backup (camouflage looks military without an explanation) |
+| P37 | Colourful rings on a wall rod, curtain and vest behind (natural colours) | Equipment & materials | – | Backup |
+| P38 | Same as P37, brighter copy | Equipment & materials | – | Use (colour detail) |
+| P39 | Two shelves of OT equipment (labelled boxes, cones, domes) with a Nescafé cup, cables, a massager, black clothes, curtain, treadmill edge | Not used | – | Suggest NOT used (cluttered; P32–P34 show the same items closer) |
+
+Running total P01–P39 (corrected count 22 Dec): 21 to use, 12 backups (P02 counted as backup), 6 not used (P25, P30 pending owner's blur-or-drop decision).
