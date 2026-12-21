@@ -382,13 +382,28 @@ ADULT_SIGNPOST = """<section class="lp-sec"><div class="kit-honest">👩‍💼 
 """
 
 
+TOTLA_TEXT = """<section class="lp-sec" id="totla"><h2>🗣️ Unclear speech or तुतलाना (totla bolna)</h2><article class="kit-art">
+<p>Some children talk a lot but are hard to understand. They may say "tat" for "cat", or replace sounds like r, s or sh. In Hindi we often call this tutlana or totlapan; speech therapists call it a speech sound difficulty (misarticulation). A lisp, where "s" sounds like "th", is one type.</p>
+<p><b>When to get it checked.</b> Many sounds settle with age. If by about 4 years people outside the family still find your child hard to understand, or a few sounds are still unclear after 5–6 years, an assessment can help.</p>
+<p><b>What therapy looks like.</b> Play-based practice of one sound at a time, first on its own, then in words, sentences and conversation, with a few minutes of home practice we show you after every session. Every child is different, so we start with an assessment.</p>
+<p><b>A tip for home.</b> Don't tease or make your child repeat again and again; just say the word back correctly, gently.</p>
+<p><b>Not the same as stammering.</b> तुतलाना is about how sounds are made; stammering is about the flow of speech (getting stuck, repeating or stretching). <a href="/stammering-therapy/">Stammering therapy →</a> Adults with a lisp: see <a href="/speech-therapy-adults/">speech therapy for adults →</a></p>
+</article></section>
+"""
+
+STAMMER_OR_TOTLA = """<section class="lp-sec"><div class="kit-honest"><b>🤔 Is it stammering or तुतलाना?</b><br>Stammering (हकलाना) is when speech gets stuck, or sounds repeat or stretch: "m-m-m-mummy". तुतलाना (totla bolna) is when sounds are said differently, like "tat" for "cat". Both can be helped by speech therapy. If the speech is unclear rather than stuck, see <a href="/speech-language-therapy/#totla">unclear speech in children →</a></div></section>
+"""
+
+
 def child_speech_complete():
     body = lt.child_speech().replace('("🧩 Autism or social communication"', '("🧩 Autism or social communication"')
     body = body.replace("Understanding, gestures, play, eye contact and back-and-forth conversation.",
                         'Understanding, gestures, play, eye contact and back-and-forth conversation. <a href="#autism">Read our autism guide ↓</a>')
+    body = body.replace('Mixing up sounds ("tat" for "cat"), or family needs to translate for others.',
+                        'Mixing up sounds ("tat" for "cat"), or family needs to translate for others. <a href="#totla">Read about तुतलाना ↓</a>', 1)
     # autism guide goes right after the "which sounds like your child" block
     k = body.index("</section>", body.index('class="lp-worry"')) + len("</section>")
-    body = body[:k] + autism_article() + body[k:]
+    body = body[:k] + TOTLA_TEXT + autism_article() + body[k:]
     m = '<section class="lp-sec"><h2>🏠 3 things to try at home this week</h2>'
     body = body.replace(m, SPEECH_CENTRE + m, 1)
     w = body.rfind("<section", 0, body.index('class="lp-worry"'))  # just after the hero
@@ -412,7 +427,7 @@ STAMMER_TEXT = '''<section class="lp-sec"><h2>Stammering, stuttering or हक�
 
 def stammer_complete():
     m = '<section class="lp-sec"><h2>Practice for real life</h2>'
-    return _complete(lt.stammering().replace(m, STAMMER_TEXT + m, 1), "stammer", adult=True, faq_markers=FAQ_MARKERS)
+    return _complete(lt.stammering().replace(m, STAMMER_TEXT + STAMMER_OR_TOTLA + m, 1), "stammer", adult=True, faq_markers=FAQ_MARKERS)
 
 
 HOME_TEXT = """<section class="lp-sec"><h2>🏠 Speech therapy at home and home occupational therapy</h2><article class="kit-art"><p>A speech therapist home visit, or occupational therapy at home, can suit children who settle better in their own space, families juggling a new baby or long work hours, and adults who find travelling hard after a stroke. The therapist brings activities, uses your child's own toys and daily routines, and shows you what to practise between visits. Home sessions are available in parts of Noida and Greater Noida, depending on your area and the therapist's timings, so send us your sector or society name and we'll tell you what's possible.</p></article></section>
@@ -478,6 +493,7 @@ OT_DEEP = """<section class="lp-sec"><h2>🧠 Occupational therapy for children 
 ADULT_DEEP = """<section class="lp-sec"><h2>🎤 Voice therapy, stammering and stroke support for adults</h2><article class="kit-art">
 <h3>Voice therapist in Noida</h3><p>If your voice is often hoarse, tired by evening or strained when you talk, our voice therapist can help you use your voice in a healthier way, with guided exercises and simple daily habits. It is often useful for teachers, singers, call-centre staff and anyone who talks all day. If hoarseness has lasted more than 2–3 weeks, we'll also suggest seeing an ENT doctor. <a href="/voice-therapy/">More about voice therapy →</a></p>
 <h3>Stammering in adults</h3><p>Practical techniques to speak more easily, practised for phone calls, meetings, interviews and introducing yourself, at the clinic or online. <a href="/stammering-therapy/">Stammering therapy →</a></p>
+<h3>Lisp or unclear sounds in adults</h3><p>A lisp or a few unclear sounds can stay from childhood. Adults can still work on them, with practice built around work, calls and daily conversation.</p>
 <h3>Speech therapy after a stroke (brain stroke or paralysis)</h3><p>After a brain stroke or a paralysis attack (लकवा), some people find it hard to find the right words, speak clearly, understand others, read, write or swallow. Speech therapy after a stroke works on these step by step, and family members learn how to help at home. It usually starts once the doctor says it's safe.</p>
 <p><b>Aphasia: when words won't come.</b> The person may know what they want to say but can't find the words, or finds it hard to understand, read or write. Aphasia therapy uses everyday words, pictures, gestures and conversation practice, so they can talk with family again in whatever way works best.</p>
 <p><b>Slurred speech (dysarthria).</b> If speech sounds slurred, slow or very soft after a stroke, the muscles used for speaking may be weak. Exercises for breathing, voice and clear speech can help, along with simple ways for family to understand better.</p>
@@ -485,7 +501,15 @@ ADULT_DEEP = """<section class="lp-sec"><h2>🎤 Voice therapy, stammering and s
 <p><b>Can't travel?</b> Speech therapy at home after a stroke is available in parts of Noida and Greater Noida, subject to therapist availability. <a href="/therapy-at-home/">Therapy at home →</a> Occupational therapy after a stroke, for hand use and daily activities, is also available. <a href="/occupational-therapy/">Occupational therapy →</a></p>
 </article></section>
 """
-DEEP = {"occupational-therapy": OT_DEEP, "speech-therapy-adults": ADULT_DEEP}
+VOICE_DEEP = """<section class="lp-sec"><h2>🗣️ Weak voice, vocal cord problems and nodules</h2><article class="kit-art">
+<h3>Weak, breathy or soft voice</h3><p>If your voice has become weak or breathy, runs out quickly, or you have to strain to be heard, voice therapy works on breathing, voice placement and healthy voice habits, so speaking takes less effort.</p>
+<h3>Vocal cord weakness or palsy</h3><p>If an ENT doctor has found that a vocal cord is weak or not moving well (vocal cord palsy or paralysis), voice therapy is often part of the plan. We choose exercises based on what the ENT has found and keep your doctor's advice at the centre.</p>
+<h3>Vocal nodules and voice strain</h3><p>Nodules and similar changes on the vocal cords are often linked to heavy voice use. Voice therapy teaches you to use your voice with less strain at work and at home, alongside your ENT doctor's treatment.</p>
+<h3>Vocal doctor or voice therapist?</h3><p>An ENT doctor examines the vocal cords and finds the cause. A voice therapist then helps you use your voice in a healthier way, and the two often work together.</p>
+<p>If speech, and not only the voice, has changed after a stroke, see <a href="/speech-therapy-adults/">speech therapy after a stroke →</a></p>
+</article></section>
+"""
+DEEP = {"occupational-therapy": OT_DEEP, "speech-therapy-adults": ADULT_DEEP, "voice-therapy": VOICE_DEEP}
 
 
 def generic_page(slug):

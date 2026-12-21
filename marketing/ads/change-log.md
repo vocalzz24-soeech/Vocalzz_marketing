@@ -179,3 +179,15 @@
 - Keywords (phrase, enabled) added to Adults in main (203056682820) and No-map (204505029562): dysphagia therapy, dysphagia treatment, aphasia speech therapy, aphasia treatment, speech therapist for stroke patients, post stroke speech therapy, brain stroke speech therapy, paralysis speech therapy, swallow therapist, speech and swallowing therapy. Source: Keyword Planner (Noida + Greater Noida), see stroke-keyword-library-2026-12-22.md.
 - Headlines: Adults ad 833898113905 (shared by both halves) 13 → 15: + "Speech Therapy After Stroke", + "Stroke Speech Therapist Noida". Backup: rsa-backup-adults-833898113905-2026-12-22.json. The other 2 Adults ads are full (15/15) and already have "Speech After a Stroke?".
 - Watch: "dysphagia treatment" search terms (may pull gastro searches); swallowing searches should now go to Adults, not Child Speech. Check search terms on 24 Dec.
+
+## 22 Dec 2026, ~00:57 IST: Voice items 1 and 2 (owner "do voice items 1 and 2"; test-rule exception approved, same in both map-test halves)
+- Website: /voice-therapy/ new section "Weak voice, vocal cord problems and nodules" (weak/breathy voice, vocal cord weakness or palsy after ENT diagnosis, nodules and strain, "vocal doctor or voice therapist?", link to stroke section on Adults page). Published. Dr. Tanu to read.
+- Ads: Voice ad groups ENABLED in main (204531028242, RSA 835492276991) and No-map (205729986609, RSA 835358620797), with keywords "voice therapist near me" (336471728050) and "voice therapy" (301627046113) enabled, phrase. Final URL /voice-therapy/.
+- Same 2 keywords PAUSED in Adults (203056682820 and 204505029562) so Adults and Voice don't compete.
+- Baseline (30 days, all via Adults page): voice searches ~36 impressions, 5 clicks, ₹98. QS before: "voice therapy" 4, "voice therapist near me" 7. Check 24–26 Dec: Voice ad approved, impressions flowing, search terms.
+- Undo: pause_ad_group 204531028242 / 205729986609 and re-enable the 2 keywords in Adults.
+
+## 22 Dec 2026, ~01:01 IST: unclear speech / तुतलाना update (owner "Yes, do that"; test-rule exception approved, same in both map-test halves)
+- Website: /speech-language-therapy/ new section "Unclear speech or तुतलाना (totla bolna)" (id #totla, linked from the "Speech is hard to understand" card); /stammering-therapy/ box "Is it stammering or तुतलाना?" linking to #totla; /speech-therapy-adults/ short "Lisp or unclear sounds in adults" line (so the adult-lisp link has a match). Published. Dr. Tanu to check the ages (about 4 years / 5–6 years).
+- Keywords (phrase, enabled) added to Child Speech in main (210752625548) and No-map (204505030042): speech therapist for lisp, lisp treatment, totlapan, tutlana, totla bolna, tutlane ka ilaj, तुतलाना, misarticulation therapy, articulation therapy, articulation disorder treatment. Source: totla-keyword-research-2026-12-22.md. No negatives (totla searches cost ₹0).
+- Check 24–26 Dec: totla searches now served by Child Speech, not Stammering.
