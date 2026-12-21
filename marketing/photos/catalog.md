@@ -113,5 +113,5 @@ Private preview: https://claude.ai/artifact/3Johy6Vn7kZH9HehyAmJX6
 3. Older "A peek inside" photo boxes removed on speech, late talkers, stammering, home therapy (the new gallery replaces them).
 4. "Inside our clinic" gallery on all 9 pages from the new set (lists in website/drafts/complete_pages.py GAL; each page's top photo left out of its own gallery).
 5. About: 9 new photos; hearing page: 3 new photos. Greater Noida page unchanged.
-Built on branch claude/sweet-faraday-fhhx8y only; goes live after owner approval.
+Owner approved all 5 parts (22 Dec); LIVE on vocalzz.com the same day. Green-hoodie therapist: captions stay "occupational therapist" (owner).
 

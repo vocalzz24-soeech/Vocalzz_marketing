@@ -191,3 +191,10 @@
 - Website: /speech-language-therapy/ new section "Unclear speech or तुतलाना (totla bolna)" (id #totla, linked from the "Speech is hard to understand" card); /stammering-therapy/ box "Is it stammering or तुतलाना?" linking to #totla; /speech-therapy-adults/ short "Lisp or unclear sounds in adults" line (so the adult-lisp link has a match). Published. Dr. Tanu to check the ages (about 4 years / 5–6 years).
 - Keywords (phrase, enabled) added to Child Speech in main (210752625548) and No-map (204505030042): speech therapist for lisp, lisp treatment, totlapan, tutlana, totla bolna, tutlane ka ilaj, तुतलाना, misarticulation therapy, articulation therapy, articulation disorder treatment. Source: totla-keyword-research-2026-12-22.md. No negatives (totla searches cost ₹0).
 - Check 24–26 Dec: totla searches now served by Child Speech, not Stammering.
+
+## 22 Dec 2026, ~01:17 IST: new clinic photos on the website (owner approved all 5 placement parts; test-rule exception, same pages in both map-test halves)
+- 31 approved owner photos (marketing/photos/catalog.md) as webp in /photos/clinic/; no child face visible; metadata removed.
+- Top photo changed: /speech-language-therapy/ + /autism-therapy/ → Dr. Tanu in a session; /stammering-therapy/ + /voice-therapy/ → consultation room.
+- "Inside our clinic" gallery on all 9 service pages rebuilt from the new set; older "A peek inside" photo boxes removed on speech, late talkers, stammering, home therapy.
+- Home slider +3 slides (OT room, climbing wall, reception); About 9 photos; hearing page 3 photos. Greater Noida page unchanged.
+- Text, prices, forms and tracking unchanged. When reading map-test results, note photos changed on 22 Dec.
