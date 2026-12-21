@@ -5,13 +5,17 @@ therapy, autism) should feel like a complete website on its own: team, photos, t
 FAQ, visit details, so nobody needs to open another page. Plus an autism guide on the speech page and a separate
 autism page.
 
-Rules kept: no behaviour therapist / ABA claims (owner, 21 Dec: team = speech, OT, special educator); no cure or timeline
+Rules kept: no behaviour therapist claims, and ABA is not mentioned at all, neither offered nor denied (owner, 21 Dec: team =
+speech, OT, special educator); no cure or timeline
 promises; no hearing in paid-ad pages; CCTV wording "CCTV-equipped clinic"; WhatsApp first, call second; only the 4
 owner-approved review quotes. Greater Noida page is left as it is (owner, 10 Dec).
 
 Going live = old-vs-new page test after the map card test ends (10 Jan), owner rule "test before changing".
+Exception (owner, 21 Dec): the NEW autism page is live now (it replaced the closed behavioural therapy page), built with
+--live-autism. Dr. Tanu checked all clinical texts on 21 Dec.
 
 Run:  python3 drafts/complete_pages.py <output_dir>     → preview site in <output_dir> (noindex, no Google tag)
+      python3 drafts/complete_pages.py --live-autism     → writes the live /autism-therapy/ page into public/
 """
 import re
 import shutil
@@ -227,8 +231,6 @@ AUTISM_FAQS = [
      "Late talking on its own doesn't mean autism. Our team looks at communication, play and social interaction during the assessment, and explains what we see in simple words. We don't diagnose on WhatsApp."),
     ("Can therapy cure autism?",
      "Autism isn't an illness to be cured, and we never promise results or timelines. Therapy may help a child communicate, understand others, manage sensory needs and become more independent. Every child is different."),
-    ("Do you offer ABA therapy?",
-     "We don't run an ABA programme. Our autism support is through speech therapy, occupational therapy and special education, planned together, with parent guidance after every session."),
     ("Which therapy will my child need?",
      "It depends on your child. Many autistic children work with our speech therapist and occupational therapist, and some also with our special educator. After the assessment we explain what we suggest and why."),
     ("Do you offer home or online sessions?",
@@ -468,7 +470,7 @@ CLINIC_FULL = dict(bp.CLINIC, email="contactus@vocalzz.com", image="https://voca
 
 
 # Owner decisions pending (21 Dec 2026 audit, points 1, 2, 3, 4, 5, 6). All False = the version the owner has seen.
-OPT = dict(merge_tanu=False, no_hero_chips=False, swipe_gallery=False, short_titles=False, dark_wa=False, reviewed_by=False)
+OPT = dict(merge_tanu=True, no_hero_chips=True, swipe_gallery=True, short_titles=True, dark_wa=True, reviewed_by=True)  # all approved by owner, 21 Dec 2026 (reviewed_by: Dr. Tanu checked the texts)
 SHORT = {  # titles <= 60 characters, descriptions <= 155 (point 4)
     "speech-language-therapy": ("Speech Therapy in Sector 137, Noida | Vocalzz Speech & Audio",
                                 "Speech therapy in Sector 137, Noida for late talkers, autism, stammering, unclear speech and adults after stroke, with home practice after every session."),
@@ -516,11 +518,13 @@ def apply_options(doc):
     return doc
 
 
-def write(out: Path, preview=True):
+def write(out: Path, preview=True, only=None):
     old = bp.ROOT
     bp.ROOT = out
     try:
         for slug, meta, body, faqs in pages():
+            if only and slug not in only:
+                continue
             s = dict(meta or lt._svc(slug))
             if OPT["short_titles"] and slug in SHORT:
                 s["title"], s["desc"] = SHORT[slug]
@@ -540,6 +544,8 @@ def write(out: Path, preview=True):
                 doc = re.sub(r"<!-- Google tag.*?</script>\n</script>\n|<!-- Google tag.*?gtag\('js', new Date\(\)\);\n</script>\n", "", doc, count=1, flags=re.S)
                 doc = doc.replace("<meta charset=\"utf-8\">", '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
                 doc = re.sub(r'<script src="/conversions.js"[^>]*></script>\n?', '', doc)
+            else:
+                doc = doc.replace(FLAG, "")
             f.write_text(apply_options(doc), encoding="utf-8")
     finally:
         bp.ROOT = old
@@ -570,6 +576,15 @@ def build_preview(out: Path):
 <ol>{links}</ol></main></body></html>""", encoding="utf-8")
 
 
+def build_live_autism():
+    """Owner, 21 Dec 2026: the autism page goes live now (the other 8 pages wait for the page test after 10 Jan)."""
+    write(bp.ROOT, preview=False, only={"autism-therapy"})
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--live-autism":
+        build_live_autism()
+        print("Live autism page written to", bp.ROOT / "autism-therapy")
+        sys.exit()
     build_preview(Path(sys.argv[1]))
     print("Preview built:", len(pages()), "pages →", sys.argv[1])

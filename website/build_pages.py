@@ -224,8 +224,8 @@ SERVICES = [
                  "Attention and organisation for learning",
                  "Daily living skills: dressing, eating and self-care",
                  "After a stroke: hand use, daily routines and independence, working alongside the patient's doctor"],
-        "extra": ("Working together with speech and behaviour therapy",
-                  "Many children need more than one kind of support. Our occupational therapists, speech therapist and behaviour therapist plan together, so your child works towards one shared set of goals."),
+        "extra": ("Working together with speech therapy and special education",
+                  "Many children need more than one kind of support. Our occupational therapists, speech therapist and special educator plan together, so your child works towards one shared set of goals."),
         "faqs": [("What is sensory integration therapy?",
                   "It uses play-based activities to help children respond more comfortably to sights, sounds, touch and movement. Your therapist will explain how it may help your child after the assessment."),
                  ("Is occupational therapy only for children with a diagnosis?",
@@ -235,32 +235,7 @@ SERVICES = [
                  ("What should my child wear?",
                   "Comfortable clothes they can move and play in.")],
     },
-    {
-        "slug": "behavioral-therapy", "name": "Behavioural Therapy", "short": "Behavioural therapy",
-        "title": "Behavioural Therapy for Children in Sector 137, Noida | ADHD & Autism | Vocalzz Speech & Audio",
-        "desc": "Behavioural therapy in Sector 137, Noida for ADHD, autism behaviour support, tantrums and emotional regulation. Calm, practical strategies for children and parents.",
-        "h1": "Behavioural Therapy in Sector 137, Noida",
-        "lead": "Calm, practical support for big feelings and behaviour that is hard to manage, for your child and for you as a parent.",
-        "wa": "Hi Vocalzz, I'd like to know about behavioural therapy for my child.",
-        "who": ["Children with frequent or intense tantrums or meltdowns",
-                "Children with ADHD, or who find it very hard to wait, sit or follow instructions",
-                "Autistic children who need support with routines, transitions or behaviour",
-                "Children who find it hard to manage emotions such as anger, worry or frustration",
-                "Parents who want consistent, positive strategies to use at home"],
-        "work": ["Understanding what a behaviour is communicating and what triggers it",
-                 "Building positive routines and clear, achievable expectations",
-                 "Teaching new skills to replace difficult behaviours",
-                 "Emotional regulation: recognising and calming big feelings",
-                 "Parent guidance so strategies are used consistently at home and school"],
-        "extra": ("Parents are part of the plan",
-                  "Behaviour changes best when home and clinic work the same way. We share simple strategies with you after sessions and review together what is working."),
-        "faqs": [("Is behavioural therapy the same as ABA?",
-                  "ABA (Applied Behaviour Analysis) is one approach used in behavioural therapy. Your therapist will explain which approaches suit your child after the assessment."),
-                 ("Do I need a diagnosis to start?",
-                  "No. If your child's behaviour is worrying you, you can book an assessment without a diagnosis."),
-                 ("Will I be involved in sessions?",
-                  "Yes. Parent involvement is an important part of behavioural therapy, and we guide you after every session.")],
-    },
+    # Behavioural therapy page closed 21 Dec 2026 (owner: no behaviour therapist; /behavioral-therapy/ redirects to /autism-therapy/).
     {
         "slug": "special-education", "name": "Special Education", "short": "Special education",
         "title": "Special Education & Learning Support in Sector 137, Noida | Vocalzz Speech & Audio",
@@ -520,8 +495,13 @@ def build_service(s):
     page(f'/{s["slug"]}/', s["title"], s["desc"], [("Home", "/"), ("Services", "/services/"), (s["name"], f'/{s["slug"]}/')], body, schema)
 
 
+AUTISM_CARD = ('<a class="service-link" href="/autism-therapy/"><strong>Autism Support</strong><span>Speech therapy, occupational therapy and special '
+               'education for autistic children, planned together, with guidance for parents.</span><em>Learn more →</em></a>')  # page built by drafts/complete_pages.py
+
+
 def build_services_index():
     cards = "".join(f"""<a class="service-link" href="/{s['slug']}/"><strong>{esc(s['name'])}</strong><span>{esc(s['lead'])}</span><em>Learn more →</em></a>""" for s in SERVICES)
+    cards += AUTISM_CARD
     body = f"""<header class="page-hero">
 <span class="eyebrow">Our services</span>
 <h1>Therapy services in Sector 137, Noida</h1>
@@ -537,7 +517,7 @@ def build_services_index():
     schema = [{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{s['slug']}/", "name": s["name"]} for i, s in enumerate(SERVICES)]}]
     page("/services/", "Therapy Services in Sector 137, Noida | Vocalzz Speech & Audio",
-         "Speech therapy, occupational therapy, behavioural therapy, special education and audiology in Sector 137, Noida, all under one roof.",
+         "Speech therapy, occupational therapy, special education and audiology in Sector 137, Noida, all under one roof.",
          [("Home", "/"), ("Services", "/services/")], body, schema)
 
 
@@ -568,7 +548,7 @@ def build_about():
 <figure class="team-photo team-chart" style="margin:0 auto 8px"><img src="/photos/team-chart-1080.webp?v=4" srcset="/photos/team-chart-540.webp?v=4 540w, /photos/team-chart-1080.webp?v=4 1080w" sizes="(min-width: 600px) 520px, 100vw" width="1080" height="1015" loading="lazy" decoding="async" alt="The Vocalzz team: Dr. Tanu Garg, founder, speech therapist and audiologist; Minhaj Hashmi, Tanishk Kaushik, Javed Raza, Manu Agrawal and Parikshit"><figcaption>Our team at Vocalzz, Sector 137, Noida</figcaption></figure>
 <h2>Why families choose Vocalzz</h2>
 <ul>
-<li><strong>Every therapy under one roof:</strong> speech, occupational and behavioural therapy, special education and audiology.</li>
+<li><strong>Every therapy under one roof:</strong> speech therapy, occupational therapy, special education and audiology.</li>
 <li><strong>One team, one plan:</strong> our therapists share notes and agree goals together, so nothing pulls in different directions.</li>
 <li><strong>Parents are part of therapy:</strong> after every session you get simple activities to practise at home.</li>
 <li><strong>Honest guidance:</strong> every person is different, so we set realistic goals and review progress with you, without promising fixed results or timelines.</li>
@@ -782,7 +762,7 @@ def build_blog_index():
 
 
 def build_sitemap():
-    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/about/", "/contact-us/", "/privacy.html"]
+    urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/autism-therapy/", "/about/", "/contact-us/", "/privacy.html"]
     if published_posts():
         urls += ["/blog/"] + [f"/blog/{p['slug']}/" for p in published_posts()]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

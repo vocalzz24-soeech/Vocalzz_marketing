@@ -16,7 +16,7 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 
 ## Owner answers
 - 21 Dec: **No behaviour therapist on the team.** Autism work is done by **speech therapy, occupational therapy and special education**. So:
-  - **No ABA** and no "behaviour therapy" in autism ads, posts or the autism page. Say "autism support through speech therapy, OT and special education".
+  - **Never mention ABA** in ads, posts or pages: don't claim it and don't deny it (owner, 21 Dec: "we just don't mention it"; if a parent asks, the clinic handles it). No "behaviour therapy" either. Say "autism support through speech therapy, OT and special education".
   - Behaviour / ADHD ad group stays paused.
   - ⚠️ The live website still says we have one: home page "Speech, OT and behaviour therapists agree on goals"; OT page "…speech therapist and behaviour therapist plan together"; /behavioral-therapy/ page (with ABA FAQ) and "every therapy under one roof: … behavioural therapy" on home. Live Google ads (30 Nov edit) say "Speech, OT, behaviour support & special education under one roof". Owner to decide fixes (proposed as a "fixing something wrong" exception).
 
@@ -27,7 +27,7 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 - Never promise cures, timelines or "recovery". Use "may help", "every child is different".
 - Never diagnose ("your child has autism"). Invite to an assessment. On Meta this is also a policy rule (no personal-attribute wording).
 - Respectful language: "autistic children" / "children on the autism spectrum"; no "suffering from", "normal child" or "fix".
-- No ABA and no behaviour therapy claims (owner, 21 Dec: no behaviour therapist on the team).
+- ABA is never mentioned, neither offered nor denied; no behaviour therapy claims (owner, 21 Dec: no behaviour therapist on the team).
 - Test before changing (owner rule, 12 Dec): a new autism campaign is its own experiment with its own budget and a stop rule; one experiment at a time per campaign.
 - WhatsApp first (wa.me/919910671188), call second.
 - No hearing/audiology in paid ads; never physiotherapy.
@@ -46,3 +46,9 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 4. Age range we take (e.g. 2–12)? Early intervention / group sessions for autistic children?
 5. Any parent review about autism progress we may quote (needs your approval)?
 6. Budget for the autism test: ~₹200/day separate, or wait until the map card test ends (10 Jan)?
+
+## 21 Dec 2026, evening: owner decisions on the 9 points (all approved)
+- Autism page **LIVE-READY** at /autism-therapy/ (built with `python3 website/drafts/complete_pages.py --live-autism`), with the approved options: Dr. Tanu once, no repeat badges, swipe photos, short title, darker WhatsApp button, "Reviewed by Dr. Tanu" line (Dr. Tanu checked all texts). The ABA question was REMOVED (owner: never mention ABA).
+- /behavioral-therapy/ closed → 301 to /autism-therapy/ (also /behavioural-therapy and the old /best-speech-therapy-for-autism-in-noida). Home, OT, About, Services, menus and footers: behaviour wording replaced; footer link is now "Autism support". Sitemap updated.
+- The other 8 complete pages stay PREVIEW until the old-vs-new page test after 10 Jan (with the options on).
+- Google Ads: 11 ads updated in place (₹600 → ₹633; "behaviour support" removed). Price asset still says ₹600: owner to edit by hand (Windsor can't edit price assets).
