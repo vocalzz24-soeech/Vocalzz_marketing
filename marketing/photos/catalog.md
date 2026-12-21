@@ -27,6 +27,7 @@ Originals: session uploads, copied to scratchpad photos/in/ as P01, P02, … (no
 | P12 | Same as P11, upright | Rooms: kids' corner | – | Backup (near-duplicate of P10/P11) |
 
 ## Batch 3 (22 Dec, 11 photos; owner: "speech therapy room")
+Therapist in P17–P23 = Dr. Tanu Garg (owner, 22 Dec). Captions e.g. "Dr. Tanu Garg during a speech therapy session".
 Child faces checked on close crops: P17, P18, P19, P21, P22, P23 show only the back/top of the child's head. P20 shows the child's face in side view.
 
 | # | What it shows | Group | Fixes needed | Suggested use |
