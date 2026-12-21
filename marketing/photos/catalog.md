@@ -39,7 +39,7 @@ Child faces checked on close crops: P17, P18, P19, P21, P22, P23 show only the b
 | P17 | Therapy in action, from above: therapist doing an oral-motor activity with a child in the therapy chair | Therapy in action | – | MAIN therapy photo |
 | P18 | Therapist smiling at a child (child seen from behind) | Therapy in action | – | MAIN therapy photo (warm, friendly) |
 | P19 | Near-duplicate of P18 | Therapy in action | – | Backup |
-| P20 | Side view: Dr. Tanu with oral-motor tool; CHILD'S FACE VISIBLE (side view) | Therapy in action | BLUR the child's face (owner decided 22 Dec) | Use after blur |
+| P20 | Side view: Dr. Tanu with oral-motor tool; CHILD'S FACE VISIBLE (side view) | Therapy in action | BLUR the child's face (owner decided 22 Dec) | Backup (owner moved it from Use, 22 Dec); blurred copy kept |
 | P21 | Therapist talking to a child; therapy-chair back fills the front | Therapy in action | – | Backup (chair blocks the view) |
 | P22 | From above, similar to P17 | Therapy in action | – | Backup |
 | P23 | Close-up: therapist focused on an oral-motor activity, child from behind | Therapy in action | – | Use (close-up) |
@@ -63,8 +63,8 @@ No location (GPS) data in any file.
 | P33 | Orange cones + purple and black spiky balance domes; part of a label at the top ("HEAVY ADHD MATERI…") | Equipment & materials | Crop off the label at the top | Use (balance equipment) |
 | P34 | Rainbow stacking-ring tower, blue cone, foam roller, orange cone; label "HEAVY ADHD MATERIAL" at the bottom (brighter copy) | Equipment & materials | Crop off the label | Use |
 | P35 | Same as P34, natural colours | Equipment & materials | Crop off the label | Backup |
-| P36 | Camouflage weighted vest on a hook, yellow hurdles | Equipment & materials | – | Backup (camouflage looks military without an explanation) |
-| P37 | Colourful rings on a wall rod, curtain and vest behind (natural colours) | Equipment & materials | – | Backup |
+| P36 | Camouflage weighted vest on a hook, yellow hurdles | Equipment & materials | – | Use (owner moved it from Backup, 22 Dec) |
+| P37 | Colourful rings on a wall rod, curtain and vest behind (natural colours) | Equipment & materials | – | Use (owner moved it from Backup, 22 Dec) |
 | P38 | Same as P37, brighter copy | Equipment & materials | – | Use (colour detail) |
 | P39 | Two shelves of OT equipment (labelled boxes, cones, domes) with a Nescafé cup, cables, a massager, black clothes, curtain, treadmill edge | Not used | – | Suggest NOT used (cluttered; P32–P34 show the same items closer) |
 
@@ -96,3 +96,22 @@ FINAL TOTAL P01–P53: 30 to use, 17 backups, 6 not used. Next: preview page for
 Private preview page "Clinic photo sorting": https://claude.ai/artifact/7Gsx3sPciTx9CFuNYPacwb
 All fixes already applied in the preview (blurs: P02 board, P04 Wi-Fi card, P20/P25/P29/P30 child faces; crops: P05, P08, P13, P15, P16, P28, P33, P34, P35; TV reflection darkened: P06, P07; all metadata stripped). Owner picks Use / Backup / Don't use per photo, answers 2 questions (green-hoodie therapist's name; kids' corner part of waiting area?) and pastes "Copy my answers" back.
 Processing script: kept in the session scratchpad (process.py); final web sizes (640/1200 webp) are made only after the owner's OK.
+
+## Owner decisions on the sorting (22 Dec)
+- P20 Use → Backup; P36 Backup → Use; P37 Backup → Use. FINAL: 31 use, 16 backup, 6 not used.
+- Kids' corner = part of the waiting area.
+- Green-hoodie OT therapist: name not given yet, so captions say "occupational therapist".
+
+## Web files (22 Dec)
+- 31 approved photos made into square webp (640 + 1200) in website/public/photos/clinic/, plus 4:3 versions of P07, P43, P44 for the home page slider. All metadata (incl. P46 GPS) removed.
+- Web names: P01 consultation-room, P05 consultation-room-doorway, P07 reception (+ reception-wide), P08 dr-tanu-awards, P10 kids-corner-rainbow, P11 kids-corner-wide, P13 learning-charts-hindi-english, P15 speech-therapy-room, P17 dr-tanu-oral-motor-activity, P18 dr-tanu-speech-session, P23 dr-tanu-speech-closeup, P24 ot-balance-activity, P26 ot-room-session, P28 ot-session-wide, P29 ot-hands-on-guidance, P31 ot-reach-activity, P32 fine-motor-materials, P33 balance-cones-domes, P34 stacking-rings, P36 weighted-vest, P37 rings-wall-rod, P38 rings-wall-rod-bright, P41 foam-ramp-steps, P42 ot-room-low-angle, P43 ot-room (+ ot-room-wide), P44 climbing-wall (+ climbing-wall-wide), P45 climbing-wall-gym-balls, P48 ot-room-swings, P49 sensory-swings, P51 cctv-camera, P52 bolster-swing.
+
+## Placement preview (22 Dec, NOT live)
+Private preview: https://claude.ai/artifact/3Johy6Vn7kZH9HehyAmJX6
+1. Home slider: +3 slides (OT room, climbing wall, reception) after the existing 5.
+2. New top photo: speech + autism → Dr. Tanu in session (P18); stammering + voice → consultation room (P01).
+3. Older "A peek inside" photo boxes removed on speech, late talkers, stammering, home therapy (the new gallery replaces them).
+4. "Inside our clinic" gallery on all 9 pages from the new set (lists in website/drafts/complete_pages.py GAL; each page's top photo left out of its own gallery).
+5. About: 9 new photos; hearing page: 3 new photos. Greater Noida page unchanged.
+Built on branch claude/sweet-faraday-fhhx8y only; goes live after owner approval.
+

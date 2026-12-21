@@ -435,14 +435,29 @@ CLINIC_PHOTOS = {
     "clinic-reception": ("The Vocalzz reception area in Logix Blossom County, Sector 137, Noida", "Reception"),
     "waiting-area": ("The Vocalzz waiting area with sofas", "Waiting area 🛋️"),
 }
+# 22 Dec 2026: the owner's full clinic photo set (53 photos sorted, 31 approved), in public/photos/clinic/.
+# No child's face is visible in any of them (owner rule: blur it or don't use the photo).
+CLINIC_PHOTOS_NEW = {
+    "consultation-room": ("Dr. Tanu Garg's consultation room at Vocalzz, Sector 137, Noida", "Consultation room"),
+    "consultation-room-doorway": ("The Vocalzz consultation room seen from the doorway", "Consultation room"),
+    "reception": ("Vocalzz reception with the clinic's glass door and awards shelf", "Reception"),
+    "kids-corner-wide": ("Children's corner with poufs in the Vocalzz waiting area", "Children's corner 🌈"),
+    "ot-room": ("The Vocalzz sensory and occupational therapy room, Sector 137, Noida", "Sensory &amp; OT room"),
+    "climbing-wall-gym-balls": ("Climbing wall, gym balls and ramp in the Vocalzz OT room", "Climbing wall"),
+    "speech-therapy-room": ("Speech therapy room at Vocalzz with play mats and a child-sized therapy chair", "Speech therapy room"),
+    "dr-tanu-awards": ("Awards received by Dr. Tanu Garg, on display at the Vocalzz clinic", "Dr. Tanu's awards 🏆"),
+    "cctv-camera": ("A CCTV camera in a Vocalzz therapy room", "CCTV-equipped clinic"),
+}
 ADULT_SLUGS = {"speech-therapy-adults", "voice-therapy", "audiology"}
 
 
 def clinic_gallery(names, title="📸 Inside our clinic"):
-    figs = "".join(
-        f'<figure><img src="/photos/lp/{n}-1200.webp" srcset="/photos/lp/{n}-640.webp 640w, /photos/lp/{n}-1200.webp 1200w" '
-        f'sizes="(min-width: 800px) 260px, 50vw" width="1200" height="1200" loading="lazy" decoding="async" alt="{esc(CLINIC_PHOTOS[n][0])}">'
-        f'<figcaption>{CLINIC_PHOTOS[n][1]}</figcaption></figure>' for n in names)
+    def fig(n):
+        folder, (alt, cap) = ("clinic", CLINIC_PHOTOS_NEW[n]) if n in CLINIC_PHOTOS_NEW else ("lp", CLINIC_PHOTOS[n])
+        return (f'<figure><img src="/photos/{folder}/{n}-1200.webp" srcset="/photos/{folder}/{n}-640.webp 640w, /photos/{folder}/{n}-1200.webp 1200w" '
+                f'sizes="(min-width: 800px) 260px, 50vw" width="1200" height="1200" loading="lazy" decoding="async" alt="{esc(alt)}">'
+                f'<figcaption>{cap}</figcaption></figure>')
+    figs = "".join(fig(n) for n in names)
     return f'<h2>{title}</h2>\n<div class="clinic-photos">{figs}</div>\n'
 
 
@@ -481,7 +496,7 @@ def build_service(s):
 <h2>How it works at Vocalzz</h2>
 {STEPS}
 <p class="callout">Every person is different, so we don't promise fixed results or timelines. We start with an assessment, set realistic goals with you and review progress regularly.</p>
-{"" if s["slug"] == "speech-therapy-greater-noida" else clinic_gallery(["clinic-reception", "waiting-area", "awards"] if s["slug"] in ADULT_SLUGS else ["kids-corner", "therapy-room", "awards"])}<h2>Frequently asked questions</h2>
+{"" if s["slug"] == "speech-therapy-greater-noida" else clinic_gallery(["reception", "consultation-room", "dr-tanu-awards"] if s["slug"] in ADULT_SLUGS else ["kids-corner-wide", "speech-therapy-room", "dr-tanu-awards"])}<h2>Frequently asked questions</h2>
 {faq_html(s["faqs"])}
 <h2>Other services at Vocalzz</h2>
 <div class="related">{related}</div>
@@ -554,7 +569,7 @@ def build_about():
 <li><strong>Honest guidance:</strong> every person is different, so we set realistic goals and review progress with you, without promising fixed results or timelines.</li>
 <li><strong>Flexible:</strong> one-on-one, group and online sessions, Monday to Saturday, 10 am to 8 pm, by appointment.</li>
 </ul>
-{clinic_gallery(["clinic-reception", "kids-corner", "awards"])}<h2>Visit us</h2>
+{clinic_gallery(["consultation-room", "reception", "kids-corner-wide", "speech-therapy-room", "ot-room", "climbing-wall-gym-balls", "consultation-room-doorway", "dr-tanu-awards", "cctv-camera"])}<h2>Visit us</h2>
 <p>{esc(ADDRESS)}. <a href="/contact-us/">Directions, hours and contact details →</a></p>
 <div class="cta-row" style="margin:18px 0 64px">
 <a class="btn btn-wa" href="{esc(wa("Hi Vocalzz, I'd like to book an assessment."))}" target="_blank" rel="noopener">Book an assessment</a>
