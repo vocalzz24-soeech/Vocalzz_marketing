@@ -616,7 +616,7 @@ CLINIC_FULL = dict(bp.CLINIC, email="contactus@vocalzz.com", image="https://voca
 
 # Owner decisions pending (21 Dec 2026 audit, points 1, 2, 3, 4, 5, 6). All False = the version the owner has seen.
 OPT = dict(merge_tanu=True, no_hero_chips=True, swipe_gallery=True, short_titles=True, dark_wa=True, reviewed_by=True,
-           gn_complete=False, sped_text=False)  # 22 Dec audit points 3 + 4: preview only until the owner (and Dr. Tanu for the text) approve  # all approved by owner, 21 Dec 2026 (reviewed_by: Dr. Tanu checked the texts)
+           gn_complete=True, sped_text=True)  # 22 Dec audit points 3 + 4: approved by owner ("update both"), live 22 Dec  # all approved by owner, 21 Dec 2026 (reviewed_by: Dr. Tanu checked the texts)
 SHORT = {  # titles <= 60 characters, descriptions <= 155 (point 4)
     "speech-language-therapy": ("Speech Therapy in Sector 137, Noida | Vocalzz Speech & Audio",
                                 "Speech therapy in Sector 137, Noida for late talkers, autism, stammering, unclear speech and adults after stroke, with home practice after every session."),

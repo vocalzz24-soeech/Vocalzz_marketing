@@ -205,3 +205,8 @@
 - Privacy: footer, contact page and sitemap now /privacy (was /privacy.html → 307); privacy page canonical fixed.
 - Grey note text darker (#5f637d, contrast 5.3 on the calm pages).
 - Blog index: "Parent Tips on Speech & Learning" (no "Behaviour").
+
+## 22 Dec 2026, ~02:30 IST: Greater Noida page upgrade + special education text LIVE (audit points 3 + 4; owner "update both also. I'm good with that"; exception to test rule)
+- /speech-therapy-greater-noida/: complete-page design like the other 8 service pages (trust boxes, Dr. Tanu card + team chart, swipe gallery of 8 clinic photos, reviews, fees, all therapies, FAQ, visit us). H1 "Speech Therapy for Greater Noida & Greater Noida West"; title "Speech Therapy for Greater Noida Families | Vocalzz"; new section "Speech therapy near Greater Noida"; top photo Dr. Tanu in a session. Note: the Greater Noida ad groups are PAUSED, so no ad traffic lands here now (sitelink "Speech Therapy Services" may still point to it).
+- /special-education/: new section "Learning difficulties, dyslexia and school support" (dyslexia, dysgraphia, dyscalculia; diagnosis by a qualified professional; how our special educator helps; special education vs tuition) + 2 FAQs. Unique text on both pages ~45% (was ~29%).
+- Checked before going live: 1 H1, valid schema (MedicalWebPage + FAQPage), Google tag + conversions present, no noindex, 1 share image, ₹633 only, no ABA/behaviour wording, phone test 0 broken images / no sideways scroll / no errors.
