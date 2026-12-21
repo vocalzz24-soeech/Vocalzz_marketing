@@ -2,6 +2,9 @@
 
 Status: DRAFT for owner approval. Nothing built in Google Ads yet.
 
+## Status
+- ✅ 21 Dec ~8:30 pm: owner approved all; campaign BUILT and PAUSED in Google Ads (id 24657650549). Full build list in marketing/ads/change-log.md. Next: owner tops up balance and switches the campaign on.
+
 ## Done
 - Research: Keyword Planner (Noida + Greater Noida ≈ 210 autism searches/month; top of page ₹44–93 on "autism therapy centre near me"), competitor check (Sunshine by Lissun, CureAble, ABA centres), search terms (autism ≈ 1% of current clicks). Files: auction-check-2026-12-21.md, autism-vs-low-conversion-check-2026-12-21.md.
 - Landing page LIVE: vocalzz.com/autism-therapy/ (Dr. Tanu checked texts; tracking on; indexing requested 21 Dec). Autism guide on the speech page; autism box on the late-talker page; "Autism support" first in every therapies list; old behavioural/autism addresses redirect here.

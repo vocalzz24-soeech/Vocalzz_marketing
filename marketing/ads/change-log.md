@@ -143,3 +143,14 @@
 - ✅ Verified on vocalzz.com ~7:10 pm 21 Dec: all 9 pages + home/services/about/Greater Noida show ₹633, no ₹600, no behaviour/ABA wording; new titles live; /behavioral-therapy/, /behavioural-therapy and /best-speech-therapy-for-autism-in-noida/ 301 → /autism-therapy/; sitemap lists /autism-therapy/.
 - ✅ 21 Dec ~7 pm: owner changed the account PRICE ASSET to ₹633 (Therapy Package, Speech Therapy); empty item slots deleted. Under Google review.
 - 21 Dec ~7:45 pm (owner): fees box 3rd block now "Home & online sessions · Available" on all 9 pages; "Autism support" is the FIRST block of "Every therapy under one roof" on all 9 pages (autism page included) and first card in the home page's services section.
+- ✅ 21 Dec ~8:30 pm (owner: "approve all, build the autism campaign paused"): **Search - Autism Noida** BUILT, campaign PAUSED (id 24657650549)
+  - Budget ₹150/day ("Autism Noida budget (150/day)"); Maximize clicks with ₹60 max CPC ceiling
+  - Location copied from main campaign: 15 km around 28.509216, 77.413537 (Sector 137); excluded Delhi (20456), Ghaziabad (1007820), Faridabad Division (9186271); Presence only
+  - Google Search only (Search Partners OFF, Display OFF); all languages (same as main); schedule 09:00–23:45 every day
+  - Ad group "Autism" (208664183408) ENABLED inside the paused campaign; 28 keywords enabled (14 phrases × phrase + exact)
+  - 19 campaign negatives: aba, applied behavior/behaviour analysis, free, pdf, youtube, job(s), salary, course, training, certification, online test, quiz, medicine, ayurvedic, homeopathy, stem cell, adult autism
+  - RSA "Autism RSA v1" (208664183408~835346381994) ENABLED inside the paused campaign: 15 headlines, 4 descriptions, final URL /autism-therapy/, path autism-therapy/noida
+  - Campaign callouts (6): Consultation ₹399 · RCI Registered Therapist · Hindi & English Sessions · Home & Online Sessions · CCTV-Equipped Clinic · No Diagnosis Needed
+  - Campaign sitelinks (4): Speech therapy for autism (/speech-language-therapy/#autism) · Occupational therapy · Special education · Meet Dr. Tanu & team (/about/)
+  - Nothing serves or spends until the CAMPAIGN is enabled (owner switches it on after topping up the balance). Main campaign and map card test untouched.
+  - Stop rule: pause if 0 real enquiries after ₹2,500 spend; full review after 4 weeks. Negatives only from the latest 2 days of search terms.
