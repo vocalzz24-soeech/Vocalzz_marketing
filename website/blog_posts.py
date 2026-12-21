@@ -158,4 +158,124 @@ POSTS = [
 <p>At our clinic in Sector 137, Noida, every session ends with a few minutes for the parent: what we worked on, and what to try at home this week. We start with an assessment, explain what we see in plain words, and set goals together. Every child is different, so we don't give fixed timelines; we review progress with you as we go.</p>
 """,
     },
+    {
+        "slug": "screen-time-and-speech-delay",
+        "status": "draft",
+        "date": "2026-12-21",
+        "reviewed_on": None,
+        "title": "Screen time and your child's speech: what parents can do (without guilt)",
+        "seo_title": "Screen Time and Speech Delay in Toddlers: Tips for Parents | Vocalzz Noida",
+        "description": "Does phone or TV time affect a toddler's talking? What the advice says, why talk-time matters, and simple swaps that help speech, from the Vocalzz team in Noida.",
+        "summary": "\"Phone dekh ke hi khana khata hai.\" Why screens make talking harder, and easy swaps that help.",
+        "service": ("Speech & Language Therapy", "/speech-language-therapy/"),
+        "wa": "Hi Vocalzz, I read your article on screen time and I'd like advice about my child's speech.",
+        "body": """
+<p>"Phone dekh ke hi khana khata hai." If that sounds like your home, you're not alone. Cartoons at mealtimes, a video to stop a tantrum, a tablet in the car: almost every family in Noida does some of this. This article isn't here to make you feel guilty. It's here to explain why screen time matters for talking, and what small changes may help.</p>
+<p>Screens on their own are not "the cause" of every speech delay. But for young children, time in front of a screen is usually time <strong>not</strong> spent in back-and-forth talk, and back-and-forth talk is how children learn to speak.</p>
+
+<h2>Why talking with a person is different from watching a screen</h2>
+<ul>
+<li><strong>A screen doesn't wait for your child.</strong> When you talk, you pause, your child babbles or points, and you answer. That turn-taking is the heart of learning to speak.</li>
+<li><strong>Children learn words from faces.</strong> They watch your mouth, your expressions and what you're looking at. A video can't follow what your child is interested in.</li>
+<li><strong>Background TV cuts down talk.</strong> Even when nobody is watching, a TV that's always on means fewer conversations at home.</li>
+</ul>
+
+<h2>What the general advice says</h2>
+<p>Child health bodies, including the World Health Organization, suggest avoiding screen time for children under 2 (video calls with family are the usual exception), and keeping it short and shared for 2 to 5 year olds. Real life isn't always that neat, so think of it as a direction to move in, not a test you pass or fail.</p>
+
+<h2>Simple swaps that help talking</h2>
+<ul>
+<li><strong>Mealtimes without screens:</strong> name the food, talk about colours and tastes ("garam hai!", "more roti?").</li>
+<li><strong>Swap one video for one song:</strong> action songs and rhymes, sung together, with pauses for your child to fill in.</li>
+<li><strong>Watch together, not alone:</strong> if there is screen time, sit with your child and talk about what you see.</li>
+<li><strong>A "talking walk":</strong> a short walk in the society park, naming what you see: dog, car, flower, uncle.</li>
+<li><strong>Keep the TV off in the background</strong> when nobody is watching.</li>
+<li><strong>Calm-down without a phone:</strong> try a favourite toy, a book or a cuddle first. It takes longer at the start, and gets easier.</li>
+</ul>
+
+<h2>When to get advice</h2>
+<p>Cutting down screens can help, but if your child is still talking much less than other children their age, it's worth checking rather than waiting. Signs worth asking about include very few words by 18 months, not joining two words by around 2 years, not responding to their name, or losing words they used to say.</p>
+<p>An assessment with a speech therapist gives you a clear picture and a plan. At Vocalzz in Sector 137, Noida, Dr. Tanu Garg (RCI registered) and our team also show you what to practise at home after every session. Every child is different, so we don't promise timelines; we review progress with you as we go.</p>
+""",
+    },
+    {
+        "slug": "signs-child-needs-occupational-therapy",
+        "status": "draft",
+        "date": "2026-12-21",
+        "reviewed_on": None,
+        "title": "Does my child need occupational therapy? 8 signs parents often notice",
+        "seo_title": "Does My Child Need Occupational Therapy? 8 Signs | Vocalzz Noida",
+        "description": "Messy handwriting, hating haircuts, always on the move? 8 everyday signs that occupational therapy may help your child, and what an OT assessment looks like in Noida.",
+        "summary": "Hates haircuts, holds the pencil tightly, can't sit still? Everyday signs that OT may help.",
+        "service": ("Occupational Therapy", "/occupational-therapy/"),
+        "wa": "Hi Vocalzz, I read your article on occupational therapy and I'd like advice about my child.",
+        "body": """
+<p>Many parents first hear the words "occupational therapy" from a school teacher: "Please get his handwriting checked" or "She can't sit in circle time." It can sound confusing, because OT has nothing to do with a job. For children, an "occupation" is everyday life: playing, eating, dressing, writing and learning.</p>
+<p>An occupational therapist (OT) helps children build the skills and body control they need for these daily activities. Here are some everyday signs that are worth discussing with an OT.</p>
+
+<h2>8 signs parents often notice</h2>
+<ul>
+<li><strong>Handwriting is very hard work:</strong> holds the pencil too tightly, presses hard, letters are very messy, or the hand tires quickly.</li>
+<li><strong>Fine motor tasks are a struggle:</strong> buttons, zips, using a spoon, cutting with scissors or opening a tiffin box.</li>
+<li><strong>Strong reactions to touch, sound or textures:</strong> hates haircuts, nail cutting, brushing teeth, certain clothes or messy hands.</li>
+<li><strong>Always on the move:</strong> keeps jumping, spinning or crashing into things, and finds it hard to sit for a meal or a class.</li>
+<li><strong>Or the opposite:</strong> seems tired or "floppy", avoids swings and climbing, or is very cautious on stairs.</li>
+<li><strong>Clumsiness:</strong> trips often, bumps into things, finds ball games or cycling hard compared with friends.</li>
+<li><strong>Attention and organisation:</strong> gets distracted easily, loses things, finds it hard to follow steps.</li>
+<li><strong>Very picky eating</strong> linked to textures, for example only eating smooth or only crunchy food.</li>
+</ul>
+<p>One sign on its own is common and may be nothing to worry about. It's worth getting advice when several of these show up together, or when they're getting in the way of school, meals or family life.</p>
+
+<h2>What happens in an OT assessment</h2>
+<p>The therapist watches your child play and try simple activities, asks you about daily routines, and looks at things like hand skills, balance, body awareness and how your child responds to touch, sound and movement. You then get a plan in plain words: what to work on, how often, and what you can do at home.</p>
+
+<h2>What OT sessions look like</h2>
+<p>Sessions usually look like play: swings, climbing, balance games, putty, beads, puzzles and drawing. Each activity has a purpose, such as building hand strength, helping the body feel calm and organised, or practising a daily skill step by step. Parents get simple activities to try at home between sessions.</p>
+
+<h2>OT at Vocalzz</h2>
+<p>At our clinic in Sector 137, Noida, our occupational therapist works in the same team as our speech therapists and special educator, so if your child needs more than one kind of support, everyone plans together. We also see adults, for example after a stroke. Every child is different, so we don't promise timelines; we review progress with you regularly.</p>
+""",
+    },
+    {
+        "slug": "online-speech-therapy-stammering-adults",
+        "status": "draft",
+        "date": "2026-12-21",
+        "reviewed_on": None,
+        "title": "Online speech therapy for stammering: how it works, and is it right for you?",
+        "seo_title": "Online Stammering Therapy for Adults in Hindi & English | Vocalzz",
+        "description": "Can stammering therapy work online? How online sessions work, who they suit, what you need, and how to start with an RCI-registered speech therapist, in Hindi or English.",
+        "summary": "Busy job, live far away, or just more comfortable at home? How online stammering therapy works.",
+        "service": ("Stammering Therapy", "/stammering-therapy/"),
+        "wa": "Hi Vocalzz, I read your article on online stammering therapy and I'd like to know more.",
+        "body": """
+<p>Many adults who stammer have thought about therapy for years, but never started. The clinic is too far, office hours are long, or walking into a clinic feels like a big step. Online speech therapy can make that first step easier: you work with a speech therapist on a video call, from home or a quiet room at work.</p>
+<p>Here's how it works, who it suits, and how to decide whether it's right for you.</p>
+
+<h2>Can stammering therapy work online?</h2>
+<p>For many adults, yes. A lot of stammering therapy is talking, listening, practising techniques and building confidence in real situations, and these can be done well on video. Online sessions also let you practise in the places where speaking matters to you, like your own desk before a meeting. It may not suit everyone, so your therapist will talk with you about whether online, clinic or a mix works best.</p>
+
+<h2>What online sessions usually include</h2>
+<ul>
+<li><strong>An assessment first:</strong> how and when you stammer, which situations are hardest (phone calls, interviews, introductions), and what you want to change.</li>
+<li><strong>Speaking techniques:</strong> ways to start words more gently and manage moments of getting stuck.</li>
+<li><strong>Real-life practice:</strong> role-plays for interviews, meetings, phone calls and saying your own name.</li>
+<li><strong>Confidence and reducing avoidance:</strong> working on the fear and the habit of avoiding words or situations, not only the speech itself.</li>
+<li><strong>Practice between sessions:</strong> short daily exercises you can fit around work.</li>
+</ul>
+
+<h2>Who online therapy suits</h2>
+<ul>
+<li>Working professionals with busy schedules or long commutes</li>
+<li>Students preparing for interviews, presentations or viva</li>
+<li>People living outside Noida, anywhere in India</li>
+<li>Anyone who finds it easier to begin from a familiar, private space</li>
+</ul>
+
+<h2>What you need</h2>
+<p>A phone or laptop with a camera, a stable internet connection, earphones, and a quiet place where you can speak freely for the session. Sessions are one-on-one and private, in Hindi or English.</p>
+
+<h2>How to start with Vocalzz</h2>
+<p>Dr. Tanu Garg is an RCI-registered speech-language therapist with over 10 years of experience, and our team works with teens and adults who stammer, at our clinic in Sector 137, Noida, and online. Start with a consultation (₹399): we'll understand your goals and suggest a plan. Stammering therapy may help you speak with more ease and confidence; everyone is different, so we don't promise "cures" or fixed timelines.</p>
+""",
+    },
 ]
