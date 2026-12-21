@@ -158,6 +158,49 @@ def end(title, line, wa_text, cb=None):
 <p class="lp-note" style="margin:12px 0 0">Tower E-004, Logix Blossom County, Sector 137, Noida · Clinic visits Mon–Sat, 10 am–8 pm</p></section>"""
 
 
+# 20 Dec 2026 (owner): make each ad landing page as complete as a home page — team, "every therapy under one roof",
+# more clinic photos. CSS sits inside each block so the Greater Noida page (left as it was) never changes.
+EXTRA_CSS = """<style>
+.lp-team{display:grid;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:18px}
+@media (min-width:760px){.lp-team{grid-template-columns:minmax(0,380px) 1fr}}
+.lp-team img{width:100%;height:auto;border-radius:18px;display:block}
+.lp-team ul{margin:.4em 0 0;padding-left:1.1em}.lp-team li{margin:.25em 0}
+.lp-roof{display:grid;gap:12px}@media (min-width:760px){.lp-roof{grid-template-columns:repeat(4,1fr)}}
+.lp-roof a{display:block;background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;color:var(--ink2);text-decoration:none}
+.lp-roof a:hover{border-color:#2f8fe8}.lp-roof b{display:block;font-size:1.05rem;margin-bottom:4px}
+.lp-roof span{display:block;color:#5a5f78;font-size:.95rem}.lp-roof em{display:block;margin-top:8px;font-style:normal;font-weight:800;color:#1e6fd9}
+</style>"""
+def team_block(line):
+    """The whole team (owner, 19 Dec: Javed Raza, Manu Agrawal, Parikshit by name only, no roles)."""
+    # team_block runs once on every page that uses these blocks, so it carries the shared CSS.
+    return f"""{EXTRA_CSS}<section class="lp-sec"><h2>👩‍⚕️ One team, one plan</h2><p class="lp-sub">{bp.esc(line)}</p>
+<div class="lp-team"><img src="/photos/team-chart-1080.webp?v=4" srcset="/photos/team-chart-540.webp?v=4 540w, /photos/team-chart-1080.webp?v=4 1080w" sizes="(min-width: 760px) 380px, 100vw" width="1080" height="1015" loading="lazy" decoding="async" alt="The Vocalzz team: Dr. Tanu Garg, founder, speech therapist and audiologist; Minhaj Hashmi, Tanishk Kaushik, Javed Raza, Manu Agrawal and Parikshit">
+<div><ul>
+<li><b>Dr. Tanu Garg</b>: founder, speech-language therapist, BASLP, RCI registered</li>
+<li><b>Tanishk Kaushik</b>: occupational therapist</li>
+<li><b>Minhaj Hashmi</b>: special educator &amp; communication therapist</li>
+<li>With <b>Javed Raza</b>, <b>Manu Agrawal</b> and <b>Parikshit</b></li></ul>
+<p style="margin:.6em 0 0">Our therapists share notes and agree goals together, and after every session you get simple activities to practise at home.</p>
+<p style="margin:.4em 0 0"><a href="/about/">Meet the team →</a></p></div></div></section>"""
+
+
+ROOF = {
+    "speech": ("🗣️ Speech therapy", "Late talking, unclear speech, autism, stammering.", "/speech-language-therapy/"),
+    "late": ("🧸 Late talkers", "Fewer words than other children, or not joining words yet.", "/child-not-talking/"),
+    "ot": ("🤸 Occupational therapy", "Sensory needs, fine motor skills, handwriting, attention.", "/occupational-therapy/"),
+    "behaviour": ("🌱 Behavioural therapy", "ADHD, tantrums, emotional regulation, autism support.", "/behavioral-therapy/"),
+    "sped": ("📚 Special education", "Learning difficulties, dyslexia, school support.", "/special-education/"),
+    "home": ("🏠 Therapy at home", "Speech and OT home visits in parts of Noida and Greater Noida.", "/therapy-at-home/"),
+    "adults": ("💬 Speech therapy for adults", "After a stroke, unclear speech, confidence at work.", "/speech-therapy-adults/"),
+    "voice": ("🎤 Voice therapy", "Hoarse, tired or strained voice: teachers, singers, professionals.", "/voice-therapy/"),
+}
+
+
+def roof_block(keys, title="🏠 Every therapy under one roof", sub="If your child needs more than one kind of support, it's all here, planned by one team."):
+    cards = "".join(f'<a href="{ROOF[k][2]}"><b>{ROOF[k][0]}</b><span>{ROOF[k][1]}</span><em>Learn more →</em></a>' for k in keys)
+    return f"""<section class="lp-sec"><h2>{title}</h2><p class="lp-sub">{bp.esc(sub)}</p><div class="lp-roof">{cards}</div></section>"""
+
+
 # ------------------------------------------------------------------ Late Talkers (playful)
 def late_talkers():
     wa_text = "Hi Vocalzz, my child isn't talking much yet. Child's age: "
@@ -192,6 +235,8 @@ def late_talkers():
 </div></section>
 
 {doc_card("Dr. Tanu has spent over 10 years helping little ones find their first words, with sessions built around play so children enjoy coming back.")}
+{team_block("Speech, occupational therapy and special education in one clinic, so your child gets one joined-up plan.")}
+{roof_block(["speech", "ot", "behaviour", "sped"])}
 {steps([("Say hello 👋", "Tell us your child's age and what you've noticed on WhatsApp. We'll find a time that suits you."),
         ("Play together 🎲", "Your child plays while our therapist gently observes how they understand and communicate."),
         ("Your play plan 🌱", "Simple goals in plain words, and fun activities to try at home from day one.")])}
@@ -241,6 +286,9 @@ def stammering():
 </div></section>
 
 {doc_card("Dr. Tanu works with children, teens and adults who stammer, using practical techniques and real-life practice. She doesn't promise a cure; she focuses on what helps you speak more easily in daily life.")}
+{team_block("A team that plans together, for children, teens and adults.")}
+<section class="lp-sec">{bp.clinic_gallery(["clinic-reception", "waiting-area", "therapy-room"], title="Inside our clinic")}</section>
+{roof_block(["speech", "adults", "voice", "home"], title="More support under one roof", sub="Speech, voice and occupational therapy in one clinic in Sector 137, Noida.")}
 {steps([("Message us", "Tell us the person's age and what feels hardest when speaking. Teens and adults can message for themselves."),
         ("Assessment", "A relaxed conversation to understand the stammer, the situations that are hardest, and your goals."),
         ("Your practice plan", "Techniques to practise between sessions, at the clinic or online, reviewed with you regularly.")])}
@@ -301,6 +349,8 @@ def child_speech():
 ])}</section>
 
 {doc_card("Dr. Tanu leads speech therapy at Vocalzz and has helped children talk more clearly for over 10 years, planning together with our occupational therapists and special educator when a child needs more than one kind of support.")}
+{team_block("Speech, occupational therapy and special education in one clinic, so your child gets one joined-up plan.")}
+{roof_block(["late", "ot", "behaviour", "sped"])}
 {steps([("Message us 👋", "Share your child's age and what you've noticed on WhatsApp."),
         ("Play-based assessment 🎲", "We play with your child to understand how they speak, understand and communicate."),
         ("Clear plan 🌱", "Goals in plain words, sessions that suit you, and home practice after every visit.")])}
@@ -375,11 +425,17 @@ def home_therapy():
 ])}</section>
 
 {doc_card("Home sessions are planned with Dr. Tanu, so goals stay the same whether your child is seen at home, at the clinic or online.")}
+{team_block("The same team plans home, clinic and online sessions, so goals stay the same wherever your child practises.")}
 <section class="lp-sec"><h2>📸 Our clinic, if you'd like to visit too</h2>{_room([
     ("play-room", "The Vocalzz play room", "Play room 🌈"),
     ("sensory-room", "The Vocalzz sensory room", "Sensory room 🤸"),
     ("waiting-room", "The Vocalzz waiting area", "Waiting area 🛋️"),
 ])}</section>
+
+{steps([("Tell us your area 👋", "Share your sector or society, your child's age and what you need on WhatsApp."),
+        ("Assessment 🎲", "At the clinic or at home, depending on therapist availability."),
+        ("Your home plan 🏠", "Clear goals, visits that suit your routine, and practice ideas after every visit.")])}
+{roof_block(["speech", "ot", "behaviour", "sped"])}
 
 <section class="lp-sec"><h2>🤔 Parents often ask</h2>{bp.faq_html(s["faqs"])}</section>
 {end("Let's bring therapy home 🏠", "Send us your area, your child's age and what you need. We reply on WhatsApp 7 days a week.", wa_text)}
