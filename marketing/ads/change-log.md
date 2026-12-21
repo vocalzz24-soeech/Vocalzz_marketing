@@ -141,3 +141,4 @@
 - Map card test note: both halves land on the same pages, so the change hits both equally; it happens on day 1 of the test (21 Dec evening). Read test results from 22 Dec onwards where possible.
 - Tracking checked before going live: Google tag, conversions.js, callback.js and call-back form present on every page; WhatsApp/call links all +91 99106 71188.
 - ✅ Verified on vocalzz.com ~7:10 pm 21 Dec: all 9 pages + home/services/about/Greater Noida show ₹633, no ₹600, no behaviour/ABA wording; new titles live; /behavioral-therapy/, /behavioural-therapy and /best-speech-therapy-for-autism-in-noida/ 301 → /autism-therapy/; sitemap lists /autism-therapy/.
+- ✅ 21 Dec ~7 pm: owner changed the account PRICE ASSET to ₹633 (Therapy Package, Speech Therapy); empty item slots deleted. Under Google review.
