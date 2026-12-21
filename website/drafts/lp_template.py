@@ -138,7 +138,7 @@ def steps(items):
         f'<div><i>{i + 1}</i><b>{bp.esc(t)}</b>{bp.esc(d)}</div>' for i, (t, d) in enumerate(items)) + "</div></section>"
 
 
-FEE = "Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy from ₹600 per session"  # owner, 7 Dec 2026: same for everyone
+FEE = "Consultation ₹399 (fully adjusted if you take a therapy package) · Therapy starting from ₹633 per session"  # owner, 7 Dec 2026: same for everyone
 HOME_FEE = "Consultation ₹399 (fully adjusted in your package) · Home visit fees shared on WhatsApp"
 
 
@@ -188,7 +188,7 @@ ROOF = {
     "speech": ("🗣️ Speech therapy", "Late talking, unclear speech, autism, stammering.", "/speech-language-therapy/"),
     "late": ("🧸 Late talkers", "Fewer words than other children, or not joining words yet.", "/child-not-talking/"),
     "ot": ("🤸 Occupational therapy", "Sensory needs, fine motor skills, handwriting, attention.", "/occupational-therapy/"),
-    "behaviour": ("🌱 Behavioural therapy", "ADHD, tantrums, emotional regulation, autism support.", "/behavioral-therapy/"),
+    "behaviour": ("🧩 Autism support", "Speech therapy, OT and special education, planned together.", "/autism-therapy/"),  # behavioural page closed 21 Dec 2026
     "sped": ("📚 Special education", "Learning difficulties, dyslexia, school support.", "/special-education/"),
     "home": ("🏠 Therapy at home", "Speech and OT home visits in parts of Noida and Greater Noida.", "/therapy-at-home/"),
     "adults": ("💬 Speech therapy for adults", "After a stroke, unclear speech, confidence at work.", "/speech-therapy-adults/"),

@@ -1,8 +1,11 @@
 # Old website addresses -> the matching page on the new site (permanent).
 /service /services/ 301
 /service/ /services/ 301
-/behavioural-therapy /behavioral-therapy/ 301
-/behavioural-therapy/ /behavioral-therapy/ 301
+/behavioural-therapy /autism-therapy/ 301
+/behavioural-therapy/ /autism-therapy/ 301
+# Behavioural therapy page closed 21 Dec 2026 (owner: no behaviour therapist on the team).
+/behavioral-therapy /autism-therapy/ 301
+/behavioral-therapy/ /autism-therapy/ 301
 /best-speech-therapist-in-noida-for-adults /speech-language-therapy/ 301
 /best-speech-therapist-in-noida-for-adults/ /speech-language-therapy/ 301
 /therapist /about/ 301
@@ -16,8 +19,8 @@
 /sitemap_index.xml /sitemap.xml 301
 /best-child-speech-therapist-in-noida /speech-language-therapy/ 301
 /best-child-speech-therapist-in-noida/ /speech-language-therapy/ 301
-/best-speech-therapy-for-autism-in-noida /speech-language-therapy/ 301
-/best-speech-therapy-for-autism-in-noida/ /speech-language-therapy/ 301
+/best-speech-therapy-for-autism-in-noida /autism-therapy/ 301
+/best-speech-therapy-for-autism-in-noida/ /autism-therapy/ 301
 /contact-form /contact-us/ 301
 /contact-form/ /contact-us/ 301
 /physiotherapy /occupational-therapy/ 301
