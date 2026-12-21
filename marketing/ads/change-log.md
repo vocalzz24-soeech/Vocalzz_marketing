@@ -154,3 +154,7 @@
   - Campaign sitelinks (4): Speech therapy for autism (/speech-language-therapy/#autism) · Occupational therapy · Special education · Meet Dr. Tanu & team (/about/)
   - Nothing serves or spends until the CAMPAIGN is enabled (owner switches it on after topping up the balance). Main campaign and map card test untouched.
   - Stop rule: pause if 0 real enquiries after ₹2,500 spend; full review after 4 weeks. Negatives only from the latest 2 days of search terms.
+- 21 Dec ~9 pm (owner: autism families need one-to-one sessions AT THE CLINIC, not home/online; clicks are costly, so only nearby people who can walk in): autism campaign (24657650549, still PAUSED)
+  - Radius 15 km → **6 km** around Sector 137 (same 3 exclusions; Presence only). Owner asked "5 to 6 km"; 6 chosen for a little more reach, can go to 5 in one step.
+  - Callout "Home & Online Sessions" (450290959193) PAUSED on this campaign; new callout "1-to-1 Sessions in Clinic" (450292223207) added.
+  - No test needed: campaign has never run (no data), owner's direct request.
