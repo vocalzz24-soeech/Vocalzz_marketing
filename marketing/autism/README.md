@@ -6,7 +6,7 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 ## Where things stand today (21 Dec 2026)
 | Area | Status |
 |---|---|
-| Autism / ABA Google ad group | PARKED since 23 Nov (clicks cost ₹30–60; funded chains bid there). Not built. |
+| Autism Google ad group (no ABA) | PARKED since 23 Nov (clicks cost ₹30–60; funded chains bid there). Not built. |
 | Behaviour / ADHD ad group | PAUSED and empty since 23 Nov (id 203852092002): no behaviour therapist on the team then. |
 | Main Google campaign | "Search - Speech Therapy Noida" (24534307196), ₹600/day, max CPC ₹40. **Map card test running 21 Dec – 10 Jan** (sync ON) → do NOT add autism to the main campaign before 10 Jan, or the test is spoiled. |
 | Website | No autism page. Autism is mentioned on speech, OT and behavioural therapy pages (behavioural page FAQ: "Is behavioural therapy the same as ABA?"). Old URL /best-speech-therapy-for-autism-in-noida/ redirects to /speech-language-therapy/ (move it to the autism page once built). |
@@ -14,25 +14,31 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 | Demand seen | Business Profile searches include "aba therapy near me" (Nov). Google Ads data on autism searches not pulled yet. |
 | Meta Click-to-WhatsApp test | OPEN item (20 Dec): ₹200/day for 2 weeks, Hinglish Dr. Tanu videos, 3–5 km. Not started. |
 
+## Owner answers
+- 21 Dec: **No behaviour therapist on the team.** Autism work is done by **speech therapy, occupational therapy and special education**. So:
+  - **No ABA** and no "behaviour therapy" in autism ads, posts or the autism page. Say "autism support through speech therapy, OT and special education".
+  - Behaviour / ADHD ad group stays paused.
+  - ⚠️ The live website still says we have one: home page "Speech, OT and behaviour therapists agree on goals"; OT page "…speech therapist and behaviour therapist plan together"; /behavioral-therapy/ page (with ABA FAQ) and "every therapy under one roof: … behavioural therapy" on home. Live Google ads (30 Nov edit) say "Speech, OT, behaviour support & special education under one roof". Owner to decide fixes (proposed as a "fixing something wrong" exception).
+
 ## Rules that apply to every autism ad and post
 - Never promise cures, timelines or "recovery". Use "may help", "every child is different".
 - Never diagnose ("your child has autism"). Invite to an assessment. On Meta this is also a policy rule (no personal-attribute wording).
 - Respectful language: "autistic children" / "children on the autism spectrum"; no "suffering from", "normal child" or "fix".
-- Don't advertise ABA as a service until the owner confirms who delivers it and how (see questions).
+- No ABA and no behaviour therapy claims (owner, 21 Dec: no behaviour therapist on the team).
 - Test before changing (owner rule, 12 Dec): a new autism campaign is its own experiment with its own budget and a stop rule; one experiment at a time per campaign.
 - WhatsApp first (wa.me/919910671188), call second.
 - No hearing/audiology in paid ads; never physiotherapy.
 
 ## Proposed plan (draft, for owner decision)
 1. **Facts first (owner):** answer the questions below.
-2. **Landing page "Autism support in Sector 137, Noida"** (/autism-therapy/): one team plan (speech + OT + behaviour support + special education), what the first assessment looks like, parent home guidance, fees (consultation ₹399), reviews, CCTV-equipped, WhatsApp/call/call-back. Preview first, Dr. Tanu checks facts, then live. Move the old autism URL redirect to it.
-3. **Separate Google campaign "Search - Autism Noida"** (so the map card test is untouched): ~₹200/day for 2–3 weeks, ~10 km around Sector 137, keywords like "autism therapy noida", "autism centre near me", "speech therapy for autism", "autism child speech therapy noida"; ABA keywords only if confirmed. Stop rule (suggested): 0 real enquiries after ₹2,500.
+2. **Landing page "Autism support in Sector 137, Noida"** (/autism-therapy/): one team plan (speech + OT + special education), what the first assessment looks like, parent home guidance, fees (consultation ₹399), reviews, CCTV-equipped, WhatsApp/call/call-back. Preview first, Dr. Tanu checks facts, then live. Move the old autism URL redirect to it.
+3. **Separate Google campaign "Search - Autism Noida"** (so the map card test is untouched): ~₹200/day for 2–3 weeks, ~10 km around Sector 137, keywords like "autism therapy noida", "autism centre near me", "speech therapy for autism", "occupational therapy for autism noida", "special education autism noida"; ABA keywords as NEGATIVES (we don't offer ABA). Stop rule (suggested): 0 real enquiries after ₹2,500.
 4. **Organic content (free, start now):** autism red-flag reel/carousel ("Speech delay ya autism? 5 signs to discuss with a therapist"), therapy-in-action clip (with written consent), team-plan explainer, Google Business Profile post.
 5. **Meta Click-to-WhatsApp:** fold an autism-signs video into the open Meta test, or run it after; decide with owner.
 
 ## Questions for the owner
-1. Who works with autistic children now (Dr. Tanu speech, Tanishk OT, Minhaj special educator/communication, Javed / Manu / Parikshit)? Is there a behaviour therapist now?
-2. Do we offer **ABA**? If yes: who delivers it, and is anyone a certified behaviour analyst? If no: we advertise "autism support / therapy", not "ABA".
+1. ✅ Answered 21 Dec: speech, OT, special educator; no behaviour therapist.
+2. ✅ No ABA (follows from 1).
 3. Is there an autism package or a combined plan (speech + OT + behaviour) with a price, or the usual ₹399 consultation + from ₹600/session?
 4. Age range we take (e.g. 2–12)? Early intervention / group sessions for autistic children?
 5. Any parent review about autism progress we may quote (needs your approval)?
