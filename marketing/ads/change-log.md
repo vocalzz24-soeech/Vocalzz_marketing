@@ -177,3 +177,10 @@
 - Keywords (phrase, enabled) added to Adults in main (203056682820) and No-map (204505029562): dysphagia therapy, dysphagia treatment, aphasia speech therapy, aphasia treatment, speech therapist for stroke patients, post stroke speech therapy, brain stroke speech therapy, paralysis speech therapy, swallow therapist, speech and swallowing therapy. Source: Keyword Planner (Noida + Greater Noida), see stroke-keyword-library-2026-12-22.md.
 - Headlines: Adults ad 833898113905 (shared by both halves) 13 → 15: + "Speech Therapy After Stroke", + "Stroke Speech Therapist Noida". Backup: rsa-backup-adults-833898113905-2026-12-22.json. The other 2 Adults ads are full (15/15) and already have "Speech After a Stroke?".
 - Watch: "dysphagia treatment" search terms (may pull gastro searches); swallowing searches should now go to Adults, not Child Speech. Check search terms on 24 Dec.
+
+## 22 Dec 2026, ~00:57 IST: Voice items 1 and 2 (owner "do voice items 1 and 2"; test-rule exception approved, same in both map-test halves)
+- Website: /voice-therapy/ new section "Weak voice, vocal cord problems and nodules" (weak/breathy voice, vocal cord weakness or palsy after ENT diagnosis, nodules and strain, "vocal doctor or voice therapist?", link to stroke section on Adults page). Published. Dr. Tanu to read.
+- Ads: Voice ad groups ENABLED in main (204531028242, RSA 835492276991) and No-map (205729986609, RSA 835358620797), with keywords "voice therapist near me" (336471728050) and "voice therapy" (301627046113) enabled, phrase. Final URL /voice-therapy/.
+- Same 2 keywords PAUSED in Adults (203056682820 and 204505029562) so Adults and Voice don't compete.
+- Baseline (30 days, all via Adults page): voice searches ~36 impressions, 5 clicks, ₹98. QS before: "voice therapy" 4, "voice therapist near me" 7. Check 24–26 Dec: Voice ad approved, impressions flowing, search terms.
+- Undo: pause_ad_group 204531028242 / 205729986609 and re-enable the 2 keywords in Adults.
