@@ -1,0 +1,119 @@
+# Getting Vocalzz recommended by AI assistants for ONLINE therapy (21 Dec 2026)
+
+Scope: online therapy only (stammering first, then voice and clear speech), India and Indian families abroad.
+Goal: when someone asks ChatGPT, Gemini, Claude, Perplexity or Copilot "best online stammering therapy in India" or
+"Hindi-speaking speech therapist online", Vocalzz is one of the names suggested.
+
+Honest expectation: nobody can guarantee a top spot. AI answers change from run to run, and results build over
+2–6 months. What we can control is (1) being findable, (2) being the clearest answer, and (3) being mentioned by
+sites the assistants trust.
+
+## 1. How the assistants pick names
+| Assistant | Main source it searches | What that means for us |
+|---|---|---|
+| ChatGPT (search) | Bing index + OpenAI's own crawler (OAI-SearchBot) | Must be in **Bing**; AI crawlers must not be blocked |
+| Gemini / Google AI Overviews | Google index + Google Business Profile / Maps | Search Console, Business Profile, YouTube |
+| Claude | Web search partner index (reportedly Brave) | Plain, crawlable pages |
+| Perplexity | Its own crawler + web index; quotes pages directly | Clear pages it can quote word for word |
+| Copilot | Bing | Same as ChatGPT |
+
+All of them lean heavily on **third-party pages** (directories like Practo / Apollo 24|7 / Lybrate / DocGenie,
+"best of" lists, Reddit / Quora, news articles, YouTube) more than on our own website, and on **consistent facts**
+(same name, credentials, prices, address everywhere) and **reviews**.
+
+## 2. Where we stand today (audit 21 Dec)
+- ❌ **No public online-therapy page.** The online pages (vocalzz.com/online-edf6b2/…) are hidden on purpose
+  (noindex, not linked). The main site mentions online therapy only in one FAQ line on the home and
+  stammering pages. An assistant has nothing to recommend for "online stammering therapy".
+- ✅ robots.txt in the repo allows all crawlers. ❓ Unknown: whether Cloudflare's "block AI bots" / managed
+  robots.txt setting is on for vocalzz.com (it can add blocks on top of our file). Must check the live file.
+- ❓ Bing Webmaster Tools: planned in the SEO plan (Nov), not confirmed done. Without Bing, ChatGPT and Copilot
+  barely see us.
+- ⚠️ Structured data: MedicalClinic + FAQ exist, but no Person data for Dr. Tanu (RCI, BASLP, 10+ yrs,
+  Hindi/English) and nothing saying sessions are available online across India.
+- ❌ No listing on the online-consult directories that the assistants quote for this topic (Apollo 24|7,
+  Lybrate, DocGenie, Practo online consult).
+- Competitor example: **Neurova** already has pages like "online speech therapy for NRI families abroad",
+  "online vs in-person speech therapy" and "stammering therapy India" with prices (₹800 / 45 min),
+  RCI wording and Hindi sessions. These pages show up in exactly the searches we want. Others that show up:
+  Stamurai, 1SpecialPlace, Apollo 24|7, Lybrate, Practo.
+
+## 3. Plan
+
+### Phase 0: make sure the assistants can see us (this week, free, ~1 hour of owner time)
+1. Cloudflare → vocalzz.com → AI Crawl Control / Bots: allow **search** crawlers (OAI-SearchBot, ChatGPT-User,
+   PerplexityBot, Claude-SearchBot / Claude-User, Googlebot, Bingbot). Blocking *training* bots (GPTBot,
+   Google-Extended) is optional and does not stop us being recommended.
+2. Bing Webmaster Tools: sign in → import from Google Search Console → submit sitemap. Turn on IndexNow
+   (Cloudflare has a one-click "Crawler Hints" switch) so new pages reach Bing fast.
+3. Add `llms.txt` (a short plain-text summary of who we are and our key pages). Cheap; benefit unproven.
+
+### Phase 1: publish real, findable online pages (2–3 weeks)
+Owner decision needed: on 14 Dec the owner wanted the online pages as a separate mini-site with no links to the
+main site. That is fine for **ads**, but for AI visibility the online pages need to be **indexable and linked from
+the main site** (the main site's reputation and Google reviews are what make the new pages trusted).
+Suggested: keep the fancy mini-site for ads, and publish plain, fast, indexable pages on the main site:
+- `/online-therapy/` (hub: what we offer online, who it suits, how a session works, languages, prices)
+- `/online-stammering-therapy/` (first; teens and adults, interviews and job confidence)
+- `/online-voice-therapy/` and `/online-speech-therapy-clear-sounds/` (later)
+- `/online-speech-therapy-for-indian-families-abroad/` (Hindi/English sessions, time zones, payment):
+  **only after** the owner's licence / payment check for other countries (OPEN-ITEMS idea 12, UAE roadmap).
+
+Write every page so an assistant can lift a sentence and quote it:
+- First 2 lines answer the question directly ("Vocalzz offers online stammering therapy for teens and adults across
+  India, in Hindi and English, led by Dr. Tanu Garg, RCI-registered speech-language therapist with 10+ years'
+  experience.")
+- Plain facts: programme = 15 one-to-one 30-min sessions in 3 months, price ₹15,000 (₹12,500 paid upfront),
+  practice handbook (PDF), up to 4 follow-up calls in 6 months, sessions in Hindi and English,
+  evening and weekend slots (owner to confirm).
+- "Who it suits / who should see someone in person first", how online sessions work (video call, practice tasks).
+- FAQ in the words people type or speak to an assistant: "Can stammering therapy work online?",
+  "Is there a Hindi-speaking speech therapist online?", "How much does online speech therapy cost in India?",
+  "How many sessions do adults need?" (answer: every person is different; no timelines or cures).
+- Credentials visible: RCI registration (owner: share the registration number to show it), BASLP, ex-Fortis Noida
+  and BL Kapoor, 4.9★ from 130 Google reviews; approved review quotes only.
+- Structured data: Person (Dr. Tanu: credentials, languages), Service with "available online, India",
+  FAQPage, links to Google profile, Instagram, LinkedIn, YouTube.
+- WhatsApp call to action (wa.me/919910671188), call as second option.
+- Links from the home page, the stammering page and the adults page; add to the sitemap.
+
+### Phase 2: become a recognised name outside our own site (month 1–3)
+1. **Directories with online consult** (the assistants quote these): Practo (enable online consultation),
+   Apollo 24|7, Lybrate, DocGenie, JustDial. Same name ("Vocalzz Speech & Audio"), same credentials, same
+   phone everywhere. Check each one's fees/commission before signing up.
+2. **YouTube channel** (Gemini and AI Overviews cite YouTube a lot): reuse the Hinglish reels plus 3–4 longer
+   videos by Dr. Tanu: "Does online stammering therapy work?", "5 techniques adults can practise",
+   "Interview tips if you stammer". Clear titles and descriptions, link to the online page.
+3. **Google Business Profile**: add the service "Online stammering therapy" / "Online speech therapy" and the
+   "Online appointments" attribute; one Google post a month about online sessions.
+4. **Community answers** (honest, signed as Dr. Tanu, no hard selling, no diagnosing): Quora (Hindi + English
+   stammering questions), Reddit r/Stutter and r/india, The Indian Stammering Association (TISA) community.
+   Assistants quote these threads.
+5. **Get onto "best of" lists and articles**: pitch Dr. Tanu as an expert to Indian health / lifestyle sites
+   and local papers (stammering awareness, voice care for teachers), and ask writers of "best online speech
+   therapy India" lists to consider Vocalzz. No paid "top 10" placements that are presented as independent.
+6. **Reviews that mention online**: after a good online programme, ask the client for a Google review in their
+   own words (we must not script reviews). Reviews that mention "online" help the assistants connect us to it.
+7. **LinkedIn profile for Dr. Tanu** (adult and professional audience; LinkedIn is often cited).
+
+### Phase 3: measure every month (20 min, with Claude)
+- A fixed list of ~15 prompts run in ChatGPT, Gemini, Claude, Perplexity and Copilot (logged out where possible).
+  Mix English, Hindi and Hinglish, India and "I live in Dubai", e.g.:
+  "best online stammering therapy in India", "Hindi speaking speech therapist online",
+  "online speech therapy for adults who stammer India price", "हकलाने का इलाज ऑनलाइन",
+  "speech therapist online for my child, we live in Dubai, Hindi speaking".
+  Log: Vocalzz mentioned yes/no, position, and which source the assistant cited. Baseline = January 2027.
+- Website: count visits from chatgpt.com, perplexity.ai, gemini.google.com, copilot (Clarity / GA4 referrers).
+- Every new online enquiry: ask "How did you find us?" and add "ChatGPT / AI app" as an option in the booking app.
+
+## 4. Owner decisions / inputs needed
+1. OK to publish indexable online-therapy pages on the main site (linked), while the mini-site stays for ads?
+2. Dr. Tanu's RCI registration number (to show on pages and directories).
+3. Confirm prices to publish (₹15,000 / ₹12,500; the ₹11,500 offer ends 5 Jan) and session timings.
+4. Cloudflare and Bing Webmaster Tools steps (Phase 0): owner logs in; Claude guides step by step.
+5. Which directories to join (fees vary).
+6. Abroad page: only after the licence / payment check.
+
+## Rules that still apply
+Never promise cures or timelines ("every person is different"); no diagnosing in Quora / Reddit answers or DMs;
+no hearing / audiology push; no fake or scripted reviews; WhatsApp call to action on everything.
