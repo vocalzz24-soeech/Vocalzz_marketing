@@ -158,3 +158,13 @@ Paperwork that makes it an Indian service:
   "family abroad", plus ads aimed at relatives IN India ("grandchild abroad? online sessions in Hindi"),
   (3) only if overseas enquiries arrive on their own: one country, lawyer check first, separate ₹300/day test
   campaign with a stop rule (owner rule: test before changing; never touch the main campaign).
+
+### Pricing for clients outside India (owner question, 21 Dec) — PROPOSAL, owner to decide
+- Keep prices VISIBLE (assistants quote prices; hidden prices lose careful buyers and bring time-wasting chats).
+- Two openly listed plans, chosen by where the client LIVES / pays from (not nationality):
+  India plan ₹15,000 (₹12,500 upfront) · International plan ~₹27,000–30,000 for the same 15 sessions,
+  shown as ₹ with an approximate $ / AED figure. Still far below private therapy prices abroad.
+- Call it "International plan", not "NRI price"; justify with real extras: early-morning / late-night IST
+  slots, flexible rescheduling across time zones, WhatsApp support, international payment fees covered.
+- Test: first ~10 overseas enquiries at the international price; if most drop at the price, lower it.
+- CA to confirm GST on overseas clients (export of services / LUT) and foreign receipts.
