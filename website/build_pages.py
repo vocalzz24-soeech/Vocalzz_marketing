@@ -775,7 +775,9 @@ if __name__ == "__main__":
     import sys as _sys  # new-design landing pages (drafts/lp_template.py) replace the plain versions at the same URLs
     _sys.path.insert(0, str(Path(__file__).resolve().parent / "drafts"))
     import lp_template
+    import complete_pages  # owner, 21 Dec 2026: the 9 "complete" pages (incl. /autism-therapy/) are live; importing it also drops lp_template's draft team/roof blocks
     lp_template.build_live()
+    complete_pages.write(ROOT, preview=False)
     build_services_index()
     build_about()
     build_contact()

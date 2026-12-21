@@ -134,3 +134,9 @@
 - Verified (Windsor, force refresh): main campaign and the [No map] half show no ₹600 and no "behaviour support"; ₹633 serving in both halves (sync worked). [Old pages] (ended 20 Dec, 0 impressions on 21 Dec) still holds old texts; not serving, left as is.
 - NOT done (Windsor can't edit price assets): account price asset items "Therapy Package ₹600" and "Speech Therapy ₹600" → owner to change to ₹633 by hand.
 - Note: vocalzz.com still says "from ₹600" until the website branch goes live (₹633 is on branch claude/sweet-faraday-fhhx8y).
+
+## 21 Dec 2026, ~7 pm: ALL 9 COMPLETE PAGES LIVE (owner: "make every single page go live today", apart from the online stammering campaign/page)
+- Owner-approved exception to "test before changing" (the planned old-vs-new page test after 10 Jan is dropped).
+- Live: new /autism-therapy/; complete versions of speech-language-therapy, child-not-talking, stammering-therapy, therapy-at-home, speech-therapy-adults, voice-therapy, occupational-therapy, special-education (trust strip, Dr. Tanu card + team chart, swipe photos, reviews, fees "from ₹633", all therapies, FAQ, visit block, "Reviewed by Dr. Tanu", short titles, darker WhatsApp button). /behavioral-therapy/ closed (301 → /autism-therapy/). Greater Noida page and /online-stammering-therapy/ (not live) untouched.
+- Map card test note: both halves land on the same pages, so the change hits both equally; it happens on day 1 of the test (21 Dec evening). Read test results from 22 Dec onwards where possible.
+- Tracking checked before going live: Google tag, conversions.js, callback.js and call-back form present on every page; WhatsApp/call links all +91 99106 71188.

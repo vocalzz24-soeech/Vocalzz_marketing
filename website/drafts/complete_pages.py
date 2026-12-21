@@ -1,4 +1,5 @@
-"""PREVIEW ONLY (not live): "complete" landing pages + new autism page (owner, 21 Dec 2026).
+"""LIVE since 21 Dec 2026 (owner: "make every single page go live today"): "complete" landing pages + new autism page.
+build_pages.py calls write(ROOT, preview=False) after lp_template.build_live(), so a normal rebuild keeps them.
 
 Owner's brief: every page people land on (speech, late talkers, stammering, voice, adults, OT, special education, home
 therapy, autism) should feel like a complete website on its own: team, photos, trust/RCI strip, reviews, fees, services,
@@ -10,7 +11,7 @@ speech, OT, special educator); no cure or timeline
 promises; no hearing in paid-ad pages; CCTV wording "CCTV-equipped clinic"; WhatsApp first, call second; only the 4
 owner-approved review quotes. Greater Noida page is left as it is (owner, 10 Dec).
 
-Going live = old-vs-new page test after the map card test ends (10 Jan), owner rule "test before changing".
+Was planned as an old-vs-new page test after 10 Jan; the owner chose to put all 9 pages live on 21 Dec instead.
 Exception (owner, 21 Dec): the NEW autism page is live now (it replaced the closed behavioural therapy page), built with
 --live-autism. Dr. Tanu checked all clinical texts on 21 Dec.
 

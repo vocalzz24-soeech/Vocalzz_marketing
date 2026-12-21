@@ -50,5 +50,5 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 ## 21 Dec 2026, evening: owner decisions on the 9 points (all approved)
 - Autism page **LIVE-READY** at /autism-therapy/ (built with `python3 website/drafts/complete_pages.py --live-autism`), with the approved options: Dr. Tanu once, no repeat badges, swipe photos, short title, darker WhatsApp button, "Reviewed by Dr. Tanu" line (Dr. Tanu checked all texts). The ABA question was REMOVED (owner: never mention ABA).
 - /behavioral-therapy/ closed → 301 to /autism-therapy/ (also /behavioural-therapy and the old /best-speech-therapy-for-autism-in-noida). Home, OT, About, Services, menus and footers: behaviour wording replaced; footer link is now "Autism support". Sitemap updated.
-- The other 8 complete pages stay PREVIEW until the old-vs-new page test after 10 Jan (with the options on).
+- UPDATE ~7 pm: owner put ALL 9 pages live today (no page test). The autism page and the 8 complete pages are live from the same builder.
 - Google Ads: 11 ads updated in place (₹600 → ₹633; "behaviour support" removed). Price asset still says ₹600: owner to edit by hand (Windsor can't edit price assets).
