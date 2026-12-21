@@ -26,7 +26,7 @@ import lp_template as lt  # noqa: E402
 
 lt.PREVIEW = False  # we add our own preview banner
 FLAG = '<p class="lp-flag">PREVIEW ONLY · complete page draft, 21 Dec 2026 · Not live. Dr. Tanu to check clinical text.</p>'
-PACKAGE = "Consultation ₹399 (fully adjusted if you take a package) · 15-session therapy package ₹9,500"  # owner, 21 Dec 2026
+PACKAGE = "Consultation ₹399 (fully adjusted if you take a therapy package)"  # owner, 21 Dec 2026: no session/package prices on any page
 
 # ------------------------------------------------------------------ shared CSS for the new blocks
 KIT_CSS = """<style>
@@ -39,9 +39,9 @@ KIT_CSS = """<style>
 .kit-why{display:grid;gap:12px}@media (min-width:800px){.kit-why{grid-template-columns:repeat(3,1fr)}}
 .kit-why div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
 .kit-why b{display:block;color:var(--ink2);margin-bottom:4px;font-size:1.05rem}
-.kit-team{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}@media (min-width:800px){.kit-team{grid-template-columns:repeat(3,1fr)}}
+.kit-team{display:grid;gap:12px;max-width:420px;margin:0 auto}
 .kit-team article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;text-align:center}
-.kit-team .av{width:96px;height:96px;border-radius:50%;margin:0 auto 8px;overflow:hidden;display:grid;place-items:center;background:#e9f4ff;font-weight:900;font-size:1.6rem;color:#1e6fd9}
+.kit-team .av{width:140px;height:140px;border-radius:50%;margin:0 auto 8px;overflow:hidden;display:grid;place-items:center;background:#e9f4ff;font-weight:900;font-size:1.6rem;color:#1e6fd9}
 .kit-team .av img{width:100%;height:100%;object-fit:cover}
 .kit-team h3{margin:.2em 0;font-size:1.05rem}.kit-team p{margin:0;font-size:.9rem;color:#5a5f78}
 .kit-chart{max-width:560px;margin:16px auto 0}.kit-chart img{width:100%;height:auto;border-radius:18px;display:block}
@@ -94,10 +94,8 @@ def jump_nav(extra=None):
 
 
 # ------------------------------------------------------------------ team
-TEAM = [("dr-tanu", "Dr. Tanu Garg", "Founder · Speech-Language Therapist &amp; Audiologist · BASLP · RCI registered"),
-        (None, "Tanishk Kaushik", "Occupational therapist"),
-        (None, "Minhaj Hashmi", "Special educator &amp; communication therapist"),
-        ("javed-raza", "Javed Raza", ""), ("manu-agrawal", "Manu Agrawal", ""), ("parikshit", "Parikshit", "")]
+# owner, 21 Dec 2026: individual card for Dr. Tanu only; the whole team stays in the team chart below it
+TEAM = [("dr-tanu", "Dr. Tanu Garg", "Founder · Speech-Language Therapist &amp; Audiologist · BASLP · RCI registered · 10+ years, previously at BL Kapoor Hospital &amp; Fortis Noida")]
 
 
 def team_full(line):
@@ -157,7 +155,7 @@ def fees(home=False):
     third = ("Home visits", "Fees shared on WhatsApp", "Depends on your area") if home else ("Online sessions", "Available", "Ask us on WhatsApp")
     return f"""<section class="lp-sec" id="fees"><h2>💰 Clear fees</h2><p class="lp-sub">No hidden charges. We tell you everything before you start.</p>
 <div class="kit-fees"><div><span>First consultation</span><strong>₹399</strong><span>Fully adjusted if you take a package</span></div>
-<div><span>15-session therapy package</span><strong>₹9,500</strong><span>About ₹633 per session</span></div>
+<div><span>Therapy plan</span><strong style="font-size:1.25rem">After the assessment</strong><span>We explain the plan and fees before you start</span></div>
 <div><span>{third[0]}</span><strong style="font-size:1.25rem">{third[1]}</strong><span>{third[2]}</span></div></div></section>"""
 
 
@@ -231,7 +229,7 @@ AUTISM_FAQS = [
     ("Do you offer home or online sessions?",
      "Yes: home sessions of speech therapy and OT in parts of Noida and Greater Noida (depending on therapist availability), and online sessions with a parent joining."),
     ("What are the fees?",
-     "The first consultation is ₹399, fully adjusted if you take a package. The 15-session therapy package is ₹9,500."),
+     "The first consultation is ₹399, fully adjusted if you take a therapy package. After the assessment we explain the suggested plan and its fees before you start."),
 ]
 
 
@@ -414,7 +412,7 @@ def write(out: Path, preview=True):
                       bp.faq_schema(faqs)]
             bp.page(f"/{slug}/", s["title"], s["desc"], [("Home", "/"), (s["name"], f"/{slug}/")], body, schema)
             f = out / slug / "index.html"
-            doc = f.read_text(encoding="utf-8")
+            doc = f.read_text(encoding="utf-8").replace(" · Therapy from ₹600 per session", "")
             doc = re.sub(r'<nav class="crumbs".*?</nav>\n', "", doc, count=1, flags=re.S)  # no "Home › Services ›" trail: page stands on its own
             if preview:
                 doc = re.sub(r"<!-- Google tag.*?</script>\n</script>\n|<!-- Google tag.*?gtag\('js', new Date\(\)\);\n</script>\n", "", doc, count=1, flags=re.S)
