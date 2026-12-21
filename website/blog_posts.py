@@ -69,8 +69,8 @@ POSTS = [
         "date": "2026-11-23",
         "reviewed_on": None,
         "title": "Stammering (हकलाना) at college or work: what helps, what doesn't, and when to see someone",
-        "seo_title": "Stammering (हकलाना) Tips for Teens & Adults | Vocalzz Noida",
-        "description": "Stammer in class, interviews or on the phone? Practical things that help teens and adults who stammer (हकलाना), habits that make it worse, and when speech therapy can help.",
+        "seo_title": "Stammering at College or Work? Tips from a Speech Therapist in Noida",
+        "description": "Get stuck on your own name, on phone calls or in interviews? Practical tips for teens and adults who stammer, and when it helps to see a speech therapist in Noida.",
         "summary": "Getting stuck on your own name, phone calls, interviews. What tends to help, what quietly makes it worse, and when therapy is worth it.",
         "service": ("Stammering Therapy", "/stammering-therapy/"),
         "wa": "Hi Vocalzz, I read your article on stammering and I'd like to know about therapy.",
@@ -160,7 +160,7 @@ POSTS = [
     },
     {
         "slug": "screen-time-and-speech-delay",
-        "status": "draft",
+        "status": "published",
         "date": "2026-12-21",
         "reviewed_on": None,
         "title": "Screen time and your child's speech: what parents can do (without guilt)",
@@ -200,7 +200,7 @@ POSTS = [
     },
     {
         "slug": "signs-child-needs-occupational-therapy",
-        "status": "draft",
+        "status": "published",
         "date": "2026-12-21",
         "reviewed_on": None,
         "title": "Does my child need occupational therapy? 8 signs parents often notice",
@@ -238,7 +238,7 @@ POSTS = [
     },
     {
         "slug": "online-speech-therapy-stammering-adults",
-        "status": "draft",
+        "status": "published",
         "date": "2026-12-21",
         "reviewed_on": None,
         "title": "Online speech therapy for stammering: how it works, and is it right for you?",
