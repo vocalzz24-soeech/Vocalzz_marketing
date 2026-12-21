@@ -91,3 +91,8 @@ No people in any photo. P46 carries GPS location data in the file: it is strippe
 | P53 | Climbing wall from above, more floor, tyre, ball, pink bag | Rooms: OT room | – | Backup (P44 is straighter) |
 
 FINAL TOTAL P01–P53: 30 to use, 17 backups, 6 not used. Next: preview page for owner approval of the sorting, before anything is processed or uploaded.
+
+## Preview for owner approval (22 Dec)
+Private preview page "Clinic photo sorting": https://claude.ai/artifact/7Gsx3sPciTx9CFuNYPacwb
+All fixes already applied in the preview (blurs: P02 board, P04 Wi-Fi card, P20/P25/P29/P30 child faces; crops: P05, P08, P13, P15, P16, P28, P33, P34, P35; TV reflection darkened: P06, P07; all metadata stripped). Owner picks Use / Backup / Don't use per photo, answers 2 questions (green-hoodie therapist's name; kids' corner part of waiting area?) and pastes "Copy my answers" back.
+Processing script: kept in the session scratchpad (process.py); final web sizes (640/1200 webp) are made only after the owner's OK.
