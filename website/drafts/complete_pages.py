@@ -157,7 +157,9 @@ def why_us(adult=False):
 
 
 def fees(home=False):
-    third = ("Home visits", "Fees shared on WhatsApp", "Depends on your area") if home else ("Online sessions", "Available", "Ask us on WhatsApp")
+    # owner, 21 Dec 2026: third box = home AND online sessions on every page
+    third = ("Home &amp; online sessions", "Available", "Home visit fees shared on WhatsApp; depends on your area") if home else \
+            ("Home &amp; online sessions", "Available", "Home visits in parts of Noida &amp; Greater Noida. Ask us on WhatsApp")
     return f"""<section class="lp-sec" id="fees"><h2>💰 Clear fees</h2><p class="lp-sub">No hidden charges. We tell you everything before you start.</p>
 <div class="kit-fees"><div><span>First consultation</span><strong>₹399</strong><span>Fully adjusted if you take a package</span></div>
 <div><span>Therapy sessions</span><strong>From ₹633</strong><span>Per session. We explain the plan and fees before you start</span></div>
@@ -186,9 +188,10 @@ SVC = {
 
 
 def services(current, adult=False):
-    order = ["adults", "voice", "stammer", "speech", "ot", "home", "autism", "late", "sped"] if adult else \
-            ["speech", "late", "autism", "stammer", "ot", "sped", "home", "adults", "voice"]
-    cards = "".join(f'<a href="{SVC[k][2]}"><b>{SVC[k][0]}</b><span>{SVC[k][1]}</span></a>' for k in order if k != current)
+    # owner, 21 Dec 2026: autism support is the FIRST block on every page, the autism page included
+    order = ["autism", "adults", "voice", "stammer", "speech", "ot", "home", "late", "sped"] if adult else \
+            ["autism", "speech", "late", "stammer", "ot", "sped", "home", "adults", "voice"]
+    cards = "".join(f'<a href="{SVC[k][2]}"><b>{SVC[k][0]}</b><span>{SVC[k][1]}</span></a>' for k in order if k == "autism" or k != current)
     return f"""<section class="lp-sec" id="services"><h2>🏠 Every therapy under one roof</h2><p class="lp-sub">If more than one kind of support is needed, it's all here, planned by one team.</p><div class="kit-svc">{cards}</div></section>"""
 
 

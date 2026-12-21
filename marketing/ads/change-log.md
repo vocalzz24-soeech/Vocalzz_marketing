@@ -142,3 +142,4 @@
 - Tracking checked before going live: Google tag, conversions.js, callback.js and call-back form present on every page; WhatsApp/call links all +91 99106 71188.
 - ✅ Verified on vocalzz.com ~7:10 pm 21 Dec: all 9 pages + home/services/about/Greater Noida show ₹633, no ₹600, no behaviour/ABA wording; new titles live; /behavioral-therapy/, /behavioural-therapy and /best-speech-therapy-for-autism-in-noida/ 301 → /autism-therapy/; sitemap lists /autism-therapy/.
 - ✅ 21 Dec ~7 pm: owner changed the account PRICE ASSET to ₹633 (Therapy Package, Speech Therapy); empty item slots deleted. Under Google review.
+- 21 Dec ~7:45 pm (owner): fees box 3rd block now "Home & online sessions · Available" on all 9 pages; "Autism support" is the FIRST block of "Every therapy under one roof" on all 9 pages (autism page included) and first card in the home page's services section.
