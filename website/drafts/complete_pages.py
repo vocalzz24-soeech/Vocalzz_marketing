@@ -248,6 +248,7 @@ def autism_article(standalone=False):
     """Parent guide: speech therapy for autistic children (on the speech page; shorter intro on the autism page)."""
     head = "" if standalone else '<section class="lp-sec" id="autism"><h2>🧩 Speech therapy for autistic children: a guide for parents</h2><p class="lp-sub">If you are searching for speech therapy for an autistic child, start here.</p>'
     tail = "" if standalone else "</section>"
+    tips_h = "3 things you can try at home this week" if standalone else "Home tips for autistic children"  # speech page already has its own "3 things to try at home" section
     return f"""{head}<article class="kit-art"><p class="by">By the Vocalzz therapy team, led by Dr. Tanu Garg (BASLP, RCI registered)</p>
 <p>Many autistic children find communication hard in their own way. Some speak very few words, some talk a lot but find conversation difficult, and some repeat lines from videos. Speech therapy looks at how your child understands, communicates and plays, and builds from what they can already do.</p>
 <h3>What speech therapy works on</h3><ul>
@@ -261,7 +262,7 @@ def autism_article(standalone=False):
 <p>Sessions are built around play and your child's interests: toys, songs, picture cards, everyday routines. You are part of it. At the end of every session we show you one or two simple things to practise at home, at mealtime, bath time or play.</p>
 <h3>Why the whole team matters</h3>
 <p>Communication is easier when a child feels calm and regulated. Our <b>occupational therapist</b> works on sensory needs, attention and daily skills, and our <b>special educator</b> on learning readiness, routines and school skills. They plan together with the speech therapist, so your child works towards one shared set of goals.</p>
-<h3>3 things you can try at home this week</h3><ul>
+<h3>{tips_h}</h3><ul>
 <li><b>Follow their lead:</b> join the play your child chooses, and name what they are doing in 1–2 words.</li>
 <li><b>Pause and wait:</b> hold a favourite toy and wait a few seconds, giving your child a reason to look, point or say a word.</li>
 <li><b>Show and say:</b> use a gesture or picture together with the word ("more", "open", "finished").</li></ul>
