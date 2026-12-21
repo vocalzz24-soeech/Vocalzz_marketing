@@ -776,12 +776,33 @@ def build_blog_index():
          [("Home", "/"), ("Parent tips", "/blog/")], body, [])
 
 
+def _lastmod(u):
+    """Date the page's file last changed (IST): today if it has uncommitted edits, else its last git commit.
+    Owner, 22 Dec 2026: lastmod helps Google notice updated pages sooner. Returns "" if git isn't available."""
+    import datetime
+    import os
+    import subprocess
+    f = ROOT / ("privacy.html" if u == "/privacy.html" else (u.strip("/") + "/index.html").lstrip("/"))
+    env = dict(os.environ, TZ="Asia/Kolkata")
+    try:
+        if subprocess.run(["git", "status", "--porcelain", "--", str(f)], cwd=ROOT, capture_output=True, text=True, env=env).stdout.strip():
+            return (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")
+        return subprocess.run(["git", "log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%d", "--", str(f)],
+                              cwd=ROOT, capture_output=True, text=True, env=env).stdout.strip()
+    except OSError:
+        return ""
+
+
 def build_sitemap():
     urls = ["/", "/services/"] + [f"/{s['slug']}/" for s in SERVICES] + ["/autism-therapy/", "/about/", "/contact-us/", "/privacy.html"]
     if published_posts():
         urls += ["/blog/"] + [f"/blog/{p['slug']}/" for p in published_posts()]
+
+    def entry(u):
+        d = _lastmod(u)
+        return f"  <url><loc>{SITE}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>\n"
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+                                      + "".join(entry(u) for u in urls) + "</urlset>\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
