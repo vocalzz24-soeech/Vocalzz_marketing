@@ -40,3 +40,20 @@
 | All "...noida", "...greater noida", autism doctor/test/assessment/school, child development centre | "–" (too few searches to report, even India-wide) | | |
 
 Reading (estimates): people don't type "Noida" for autism; demand is "near me" / "for autism" searches. Top-of-page high end ₹60–105 India-wide; NCR usually at or above that. A ₹45 cap would show ads but often below the top bidders. Local volumes still unknown → rerun with location Noida + Greater Noida.
+
+## Keyword Planner result 2 (owner screenshot 21 Dec, 5:31 pm) — LOCATION Noida + Greater Noida, all languages, Dec 2025–Nov 2026
+| Keyword | Avg monthly searches (local) | Competition | Top of page bid low–high |
+|---|---|---|---|
+| early intervention for autism | 50 | – | – |
+| speech therapy for autism | 40 | Medium | – |
+| autism therapy centre near me | 30 | Medium | ₹43.56–93.40 |
+| occupational therapy for autism | 20 | Medium | – |
+| aba therapy near me (block) | 20 | Low | ₹25.78–124.71 |
+| aba therapy noida (block) | 20 | Medium | ₹32.17–73.03 |
+| autism centre near me, autism (and) speech delay, autism ka ilaj, autism treatment (1 variant), sensory integration for autism, special education for autism | 10 each | | – |
+| all others | "–" (under 10) | | |
+
+Totals (estimate): usable autism keywords ≈ 210 searches/month ≈ 7 a day in Noida + Greater Noida (chart: ~100/month in Nov, peak ~550 in Jul). Planner undercounts long/odd wordings; phrase match may reach ~2× → maybe 10–15 a day.
+Expected (estimate, 10% click rate): ~1–1.5 clicks a day → spend ₹50–90/day, NOT ₹200; maybe 1–3 enquiries a month.
+Local top-of-page bid ₹44–93 → ₹45 cap too low; suggest ₹60 cap.
+Revised suggestion: separate campaign stays (map test untouched, clean numbers), budget cap ₹150/day (will likely spend less), max CPC ₹60, run 4 weeks, stop rule 0 enquiries after ₹2,500. Organic (autism page, Business Profile service + posts, reels) matters more than ads for autism here.
