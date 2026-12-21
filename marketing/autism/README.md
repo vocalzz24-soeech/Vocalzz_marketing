@@ -52,3 +52,4 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 - /behavioral-therapy/ closed → 301 to /autism-therapy/ (also /behavioural-therapy and the old /best-speech-therapy-for-autism-in-noida). Home, OT, About, Services, menus and footers: behaviour wording replaced; footer link is now "Autism support". Sitemap updated.
 - UPDATE ~7 pm: owner put ALL 9 pages live today (no page test). The autism page and the 8 complete pages are live from the same builder.
 - Google Ads: 11 ads updated in place (₹600 → ₹633; "behaviour support" removed). Price asset still says ₹600: owner to edit by hand (Windsor can't edit price assets).
+- 21 Dec ~9 pm (owner): autism support is ONE-TO-ONE sessions AT THE CLINIC, not home or online therapy. Don't promote home/online for autism in ads or autism posts. Autism ads target 6 km around Sector 137 only (walk-in distance).

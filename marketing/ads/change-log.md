@@ -144,3 +144,19 @@
 - ✅ 21 Dec ~7 pm: owner changed the account PRICE ASSET to ₹633 (Therapy Package, Speech Therapy); empty item slots deleted. Under Google review.
 - 21 Dec ~7:45 pm (owner): fees box 3rd block now "Home & online sessions · Available" on all 9 pages; "Autism support" is the FIRST block of "Every therapy under one roof" on all 9 pages (autism page included) and first card in the home page's services section.
 - 21 Dec ~8:50 pm pull (part-cached): map half 100 impr / 6 clicks (2 web, 4 map) / ₹199 / 0 leads, IS 54% top 44% abs-top 10%; no-map half 64 impr / 5 web clicks / ₹195 / 1 WhatsApp, IS 50% top 50% abs-top 10%. Total ₹395, 11 clicks, 1 lead. Final day numbers in 22 Dec daily check.
+- ✅ 21 Dec ~8:30 pm (owner: "approve all, build the autism campaign paused"): **Search - Autism Noida** BUILT, campaign PAUSED (id 24657650549)
+  - Budget ₹150/day ("Autism Noida budget (150/day)"); Maximize clicks with ₹60 max CPC ceiling
+  - Location copied from main campaign: 15 km around 28.509216, 77.413537 (Sector 137); excluded Delhi (20456), Ghaziabad (1007820), Faridabad Division (9186271); Presence only
+  - Google Search only (Search Partners OFF, Display OFF); all languages (same as main); schedule 09:00–23:45 every day
+  - Ad group "Autism" (208664183408) ENABLED inside the paused campaign; 28 keywords enabled (14 phrases × phrase + exact)
+  - 19 campaign negatives: aba, applied behavior/behaviour analysis, free, pdf, youtube, job(s), salary, course, training, certification, online test, quiz, medicine, ayurvedic, homeopathy, stem cell, adult autism
+  - RSA "Autism RSA v1" (208664183408~835346381994) ENABLED inside the paused campaign: 15 headlines, 4 descriptions, final URL /autism-therapy/, path autism-therapy/noida
+  - Campaign callouts (6): Consultation ₹399 · RCI Registered Therapist · Hindi & English Sessions · Home & Online Sessions · CCTV-Equipped Clinic · No Diagnosis Needed
+  - Campaign sitelinks (4): Speech therapy for autism (/speech-language-therapy/#autism) · Occupational therapy · Special education · Meet Dr. Tanu & team (/about/)
+  - Nothing serves or spends until the CAMPAIGN is enabled (owner switches it on after topping up the balance). Main campaign and map card test untouched.
+  - Stop rule: pause if 0 real enquiries after ₹2,500 spend; full review after 4 weeks. Negatives only from the latest 2 days of search terms.
+- 21 Dec ~9 pm (owner: autism families need one-to-one sessions AT THE CLINIC, not home/online; clicks are costly, so only nearby people who can walk in): autism campaign (24657650549, still PAUSED)
+  - Radius 15 km → **6 km** around Sector 137 (same 3 exclusions; Presence only). Owner asked "5 to 6 km"; 6 chosen for a little more reach, can go to 5 in one step.
+  - Callout "Home & Online Sessions" (450290959193) PAUSED on this campaign; new callout "1-to-1 Sessions in Clinic" (450292223207) added.
+  - No test needed: campaign has never run (no data), owner's direct request.
+- 21 Dec ~9:30 pm (owner: "we are targeting clinic sessions now, I want people to come to the clinic"): AUTISM PAGE ONLY made clinic-only. 5 places changed: trust box "One-to-one sessions · Face to face at our Sector 137 clinic"; why-us card "🏥 One-to-one at our clinic"; fees 3rd box "One-to-one sessions · At our clinic"; FAQ "Are sessions at the clinic, at home or online?" → one-to-one at the clinic; centre paragraph (no home/online). All other pages keep home & online. Builder: complete_pages.py clinic_only option.

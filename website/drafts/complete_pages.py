@@ -80,13 +80,14 @@ def pic(folder, name, alt, sizes="(min-width:800px) 25vw, 50vw"):
 
 
 # ------------------------------------------------------------------ trust / credentials strip
-def cred_strip(adult=False):
+def cred_strip(adult=False, clinic_only=False):
     items = [("RCI registered", "Dr. Tanu Garg, BASLP"),
              ("10+ years", "Previously at BL Kapoor Hospital &amp; Fortis Noida"),
              ("★ 4.9 on Google", "From 130 family reviews"),
              ("📹 CCTV-equipped clinic", "Logix Blossom County, Sector 137"),
              ("One team, one plan", "Speech, OT &amp; special education" if not adult else "Speech, voice &amp; OT"),
              ("Home guidance", "Practice ideas after every session"),
+             ("One-to-one sessions", "Face to face at our Sector 137 clinic") if clinic_only else
              ("Clinic, home or online", "Home visits in parts of Noida &amp; Greater Noida"),
              ("Hindi &amp; English", "WhatsApp us 7 days a week")]
     return '<ul class="kit-cred" aria-label="Why families trust Vocalzz">' + "".join(f"<li><b>{t}</b>{d}</li>" for t, d in items) + "</ul>"
@@ -144,22 +145,25 @@ def gallery(adult=False):
 
 
 # ------------------------------------------------------------------ why us, fees, reviews, services, visit
-def why_us(adult=False):
+def why_us(adult=False, clinic_only=False):
     who = "you" if adult else "your child"
     items = [("🤝 One team, one plan", f"Speech therapy, occupational therapy and special education in one clinic. Therapists plan together around {who}."),
              ("🏠 Practice for home", "After every session you get simple activities to practise at home, because practice between visits matters."),
              ("🎓 Qualified lead therapist", "Dr. Tanu Garg: BASLP, RCI registered, 10+ years, previously at BL Kapoor Hospital and Fortis Noida."),
              ("📍 Easy to reach", "Inside Logix Blossom County, Sector 137, beside the Noida–Greater Noida Expressway."),
+             ("🏥 One-to-one at our clinic", "Autism support works best face to face, so every session is one-to-one at our clinic in Sector 137, with our sensory room and therapy rooms.") if clinic_only else
              ("💻 Clinic, home or online", "Clinic sessions, home sessions of speech and OT in parts of Noida and Greater Noida, or online."),
              ("🙏 Honest advice", "Every person is different. We don't promise cures or timelines; we set realistic goals and review them with you.")]
     return '<section class="lp-sec"><h2>💛 Why families choose Vocalzz</h2><div class="kit-why">' + "".join(
         f"<div><b>{t}</b>{d}</div>" for t, d in items) + "</div></section>"
 
 
-def fees(home=False):
+def fees(home=False, clinic_only=False):
     # owner, 21 Dec 2026: third box = home AND online sessions on every page
     third = ("Home &amp; online sessions", "Available", "Home visit fees shared on WhatsApp; depends on your area") if home else \
             ("Home &amp; online sessions", "Available", "Home visits in parts of Noida &amp; Greater Noida. Ask us on WhatsApp")
+    if clinic_only:  # owner, 21 Dec 2026: autism = one-to-one sessions at the clinic, never home/online
+        third = ("One-to-one sessions", "At our clinic", "Face to face in Sector 137, Noida. Ask us on WhatsApp for times")
     return f"""<section class="lp-sec" id="fees"><h2>💰 Clear fees</h2><p class="lp-sub">No hidden charges. We tell you everything before you start.</p>
 <div class="kit-fees"><div><span>First consultation</span><strong>₹399</strong><span>Fully adjusted if you take a package</span></div>
 <div><span>Therapy sessions</span><strong>From ₹633</strong><span>Per session. We explain the plan and fees before you start</span></div>
@@ -208,8 +212,8 @@ def visit():
 <a class="btn btn-ghost" href="{bp.GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">🗺️ Directions</a></div></div></div></section>"""
 
 
-def kit_tail(current, adult=False, home=False, team_line="Speech therapy, occupational therapy and special education in one clinic, so your child gets one joined-up plan.", shown=()):
-    return why_us(adult) + team_full(team_line) + gallery(adult) + reviews(adult, shown) + fees(home) + services(current, adult)
+def kit_tail(current, adult=False, home=False, clinic_only=False, team_line="Speech therapy, occupational therapy and special education in one clinic, so your child gets one joined-up plan.", shown=()):
+    return why_us(adult, clinic_only) + team_full(team_line) + gallery(adult) + reviews(adult, shown) + fees(home, clinic_only) + services(current, adult)
 
 
 def _shown(body):
@@ -237,8 +241,8 @@ AUTISM_FAQS = [
      "Autism isn't an illness to be cured, and we never promise results or timelines. Therapy may help a child communicate, understand others, manage sensory needs and become more independent. Every child is different."),
     ("Which therapy will my child need?",
      "It depends on your child. Many autistic children work with our speech therapist and occupational therapist, and some also with our special educator. After the assessment we explain what we suggest and why."),
-    ("Do you offer home or online sessions?",
-     "Yes: home sessions of speech therapy and OT in parts of Noida and Greater Noida (depending on therapist availability), and online sessions with a parent joining."),
+    ("Are sessions at the clinic, at home or online?",
+     "Autism support works best face to face, so sessions are one-to-one at our clinic in Sector 137, Noida. After every session you get simple activities to practise at home."),
     ("What are the fees?",
      "The first consultation is ₹399, fully adjusted if you take a therapy package. Therapy starts from ₹633 per session; after the assessment we explain the suggested plan and its fees before you start."),
 ]
@@ -278,7 +282,7 @@ def autism_page():
 {lt.hero("🧩 Every child communicates in their own way", '<span class="c1">Autism Therapy</span> <span class="c2">&amp; Early Support</span> <span class="c3">in Noida</span>',
          "An autism therapy centre in Sector 137, Noida: speech therapy, occupational therapy and special education for autistic children, under one roof. One team plans together around your child, and you get simple ideas to practise at home after every session. No diagnosis needed to book an assessment.",
          wa_text, "sensory-room", "The Vocalzz sensory room, Sector 137, Noida", fee=PACKAGE, cb="speech")}
-{cred_strip()}
+{cred_strip(clinic_only=True)}
 {jump_nav([("#signs", "Signs"), ("#how", "How we help"), ("#early", "Early support")])}
 
 <section class="lp-sec" id="signs"><h2>👀 Signs parents often notice</h2><p class="lp-sub">These can have many reasons. They are not a diagnosis; they are a good reason to get advice.</p>
@@ -303,12 +307,12 @@ def autism_page():
 <li><b>Choices with pictures:</b> hold up two options ("juice or milk?") and let your child point or reach, then say the word.</li></ul></article></section>
 
 <section class="lp-sec" id="centre"><h2>📍 An autism therapy centre near you in Sector 137</h2>
-<article class="kit-art"><p>Vocalzz is a therapy centre inside Logix Blossom County, Sector 137, Noida, beside the Noida–Greater Noida Expressway. Families come to us from across Noida, Greater Noida and Greater Noida West. Speech therapy, occupational therapy and special education for autistic children happen in one clinic, with home sessions of speech therapy and OT in parts of Noida and Greater Noida, and online sessions with a parent joining.</p></article></section>
+<article class="kit-art"><p>Vocalzz is a therapy centre inside Logix Blossom County, Sector 137, Noida, beside the Noida–Greater Noida Expressway. Families come to us from across Noida, Greater Noida and Greater Noida West. Speech therapy, occupational therapy and special education for autistic children happen in one clinic, in one-to-one sessions, face to face.</p></article></section>
 
 {lt.steps([("Say hello 👋", "Tell us your child's age and what you've noticed on WhatsApp. No diagnosis needed."),
            ("Play-based assessment 🎲", "Our team watches how your child plays, communicates, moves and responds, and listens to you."),
            ("One plan 🌱", "We suggest which therapies will help most, set realistic goals and show you what to practise at home.")])}
-{kit_tail("autism", shown={"lalit", "anjali"})}
+{kit_tail("autism", clinic_only=True, shown={"lalit", "anjali"})}
 {faq_sec(AUTISM_FAQS)}
 {visit()}
 {lt.end("Let's understand your child together 🌈", "Send us your child's age and what you've noticed. We reply on WhatsApp 7 days a week.", wa_text, cb="speech")}
