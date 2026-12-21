@@ -101,3 +101,32 @@ Website (item W4): add dysarthria, slurred speech, paralysis / लकवा word
 
 ## Keyword Planner paste list (22 Dec, sent to owner for volumes)
 Two blocks: 56 English/Hinglish terms (incl. 2 OT-after-stroke) and 6 Hindi terms. Steps: Keyword Planner → Get search volume and forecasts → paste → Historical metrics tab; run once with Noida and once with India, last 12 months.
+
+## Keyword Planner result (owner screenshots, 22 Dec 12:35 am)
+Settings: Noida + Greater Noida, all languages, Google, Dec 2025 – Nov 2026. List 1 only (Hindi list and India run not done; not needed).
+- Chart total for all 56 terms: ~200–360 searches/month (avg ~250). Every single term is 30 or less; Google rounds small numbers, so "10" can mean roughly 1–15.
+- Top-of-page bid: "–" for every term (too small for Google to show bids). Competition: blank or Low, Medium only on 3 terms.
+- Already showing: "how to regain speech after stroke" ad impression share 50%; "speech and swallow…" 10%; "swallowing specialist near me" 10%.
+
+| Term | Avg/month | Note |
+|---|---|---|
+| dysphagia therapy | 30 | Low comp; trend -75% |
+| dysphagia treatment | 30 | Low comp; may also pull gastro (food-pipe) searches, watch |
+| broca's aphasia | 30 | mostly students: don't add |
+| expressive aphasia | 30 | mostly students: don't add |
+| aphasia speech therapy | 20 | |
+| aphasia therapy (in account), aphasia treatment, global aphasia, apraxia of speech adults | 10 each | |
+| speech therapist for stroke patients / … near me | 10 / 10 | |
+| speech therapy after stroke (in account), stroke speech therapy near me (in account), speech therapy for elderly (in account, Medium) | 10 each | |
+| post stroke, brain stroke, paralysis speech therapy, stroke rehabilitation speech therapy (rising) | 10 each | |
+| swallowing therapy (in account), swallow therapist, swallowing specialist, swallowing therapy after stroke, speech and swallow… ×2 | 10 each | |
+| speech therapy at home after stroke, difficulty speaking after stroke, slurred speech after stroke, speech problem after stroke, how to get speech back | 10 each | |
+| dysarthria therapy / treatment | 10 | -100% last 3 months: no recent searches |
+| occupational therapy after stroke / for stroke patients | 10 / 10 (rising, Low) | OT page has 11 stroke mentions |
+| can't speak after stroke, unable to speak after stroke | 0 | |
+| all lakwa terms, lost voice after stroke, vocal cord paralysis, brain attack, brain hemorrhage, speech exercises, stroke patient home visit, adult speech therapy after stroke, aphasia therapist near me, speech therapy after paralysis attack, speech therapist for elderly near me, stroke speech therapy noida, speech therapy after stroke noida | – (no data) | don't add |
+
+### Revised proposal (replaces the 10 above; needs owner OK)
+Adults ad group, both test halves, phrase: dysphagia therapy, dysphagia treatment (watch), aphasia speech therapy, aphasia treatment, speech therapist for stroke patients, post stroke speech therapy, brain stroke speech therapy, paralysis speech therapy, swallow therapist, speech and swallowing therapy. Optional: "occupational therapy for stroke patients" in the OT ad group.
+Estimate (not fact): ~100–150 extra searches/month we could appear for; ~4–8 clicks/month; ~₹150–300/month.
+Adults page gaps: "dysphagia" 0, "paralysis" 0, "brain stroke" 0, "aphasia" 1 → add to website item W4.
