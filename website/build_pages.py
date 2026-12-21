@@ -661,6 +661,12 @@ BLOG_MID = {
                           ("See how we help late talkers", "/child-not-talking/"), "late_talker"),
     "stammering-tips-teens-adults": ("The habits that quietly make it worse", "Would you like to work on this with a therapist?",
                           ("See our stammering therapy", "/stammering-therapy/"), "stammering"),
+    "screen-time-and-speech-delay": ("Simple swaps that help talking", "Worried your child isn't talking much yet?",
+                          ("See how we help late talkers", "/child-not-talking/"), "late_talker"),
+    "signs-child-needs-occupational-therapy": ("What OT sessions look like", "Noticing a few of these signs?",
+                          ("See our occupational therapy", "/occupational-therapy/"), "ot"),
+    "online-speech-therapy-stammering-adults": ("Who online therapy suits", "Would you like to try online sessions?",
+                          ("See our stammering therapy", "/stammering-therapy/"), "stammering"),
 }
 
 
@@ -670,6 +676,9 @@ BLOG_TOP = {
     "late-talker-signs": (1, "Worried your child isn't talking yet?", "WhatsApp Dr. Tanu's team and tell us your child's age. Consultation ₹399.", "late_talker"),
     "speech-therapy-mistakes-parents-make": (2, "Worried about your child's speech?", "WhatsApp Dr. Tanu's team and tell us your child's age. Consultation ₹399.", "late_talker"),
     "stammering-tips-teens-adults": (2, "Want to work on your stammer with a therapist?", "WhatsApp us, at our Sector 137 clinic or online. Consultation ₹399.", "stammering"),
+    "screen-time-and-speech-delay": (2, "Worried about your child's talking?", "WhatsApp Dr. Tanu's team and tell us your child's age. Consultation ₹399.", "late_talker"),
+    "signs-child-needs-occupational-therapy": (2, "Wondering if your child needs OT?", "WhatsApp our team and tell us what you've noticed. Consultation ₹399.", "ot"),
+    "online-speech-therapy-stammering-adults": (2, "Want to start stammering therapy online?", "WhatsApp us: sessions in Hindi or English, online or at our Sector 137 clinic. Consultation ₹399.", "stammering"),
 }
 
 
