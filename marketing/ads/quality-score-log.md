@@ -50,3 +50,31 @@ No change since 10 Dec. Landing page still Below average on every keyword (pages
 - NO CHANGE vs 16 Dec on any keyword. Scores: GN in 7, stammering/adults/voice near me 7, speech therapist greater noida 6, best…GN 6 (blocked), speech therapist noida 5, speech therapy noida 5, OT noida 5, speech therapy at home 5, speech therapist near me 4, voice therapy 4, speech therapy near me 3, sensory 3, centre 2, OT near me 1, brand 7.
 - Landing page still "Below average" on every non-brand keyword, 9 days after the 10 Dec page changes (Google usually re-rates in 1–2 weeks → watch 22 Dec check).
 - 7-day spend on score 1–3 keywords: speech therapy near me ₹174, OT near me ₹83, centre ₹83 (= ₹340).
+
+## 22 Dec 2026 (last 7 days 15–21 Dec, main campaign, Windsor cache; no changes made)
+| Keyword | 19 Dec → 22 Dec | Expected CTR | Ad relevance | Landing page | Avg CPC (7d) | Lost to rank |
+|---|---|---|---|---|---|---|
+| speech therapy in greater noida (paused 19 Dec) | 7 → 7 | Above | Above | Below | ₹7 | 0% |
+| stammering treatment | 7 → 7 | Above | Above | Below | – | 60% |
+| speech therapy for adults | 7 → 7 | Above | Above | Below | ₹40 | 0% |
+| voice therapist near me | 7 → 7 | Above | Above | Below | ₹31 | 33% |
+| vocalzz (brand) | 7 → 7 | Below | Above | **Above** | – | 0% |
+| speech therapist greater noida (paused) | 6 → 6 | Above | Avg | Below | ₹31 | 40% |
+| best speech therapist in greater noida (blocked 15 Dec) | 6 → 6 | Above | Avg | Below | ₹13 | 17% |
+| speech therapist noida | 5 → 5 | Avg | Above | Below | ₹29 | 39% |
+| speech therapy noida | 5 → 5 | Avg | Above | Below | ₹30 | 21% |
+| occupational therapy noida | 5 → 5 | Avg | Above | Below | ₹27 | 38% |
+| speech therapy at home | 5 → 5 | Avg | Above | Below | ₹22 | 42% |
+| speech therapy greater noida (paused) | 5 → 5 | Avg | Above | Below | ₹6 | 36% |
+| speech therapist near me | 4 → 4 | Avg | Avg | Below | ₹33 | 41% |
+| voice therapy | 4 → 4 | Avg | Avg | Below | – | 55% |
+| speech therapy near me | 3 → 3 | Avg | Below | Below | ₹24 | 46% |
+| sensory integration therapy | 3 → 3 | Below | Above | Below | – | 64% |
+| speech therapy centre | 2 → 2 | Below | Avg | Below | ₹33 | 53% |
+| occupational therapist near me | 1 → 1 | Below | Below | Below | ₹16 | 50% |
+- NO CHANGE vs 19 Dec on any keyword. Landing page still "Below average" on every non-brand keyword, 12 days after the 10 Dec page changes.
+- Pages changed again 21 Dec ~7 pm (complete pages) and 22 Dec ~1 am (stroke, voice, तुतलाना sections); headlines added to low-score keywords 21–22 Dec. Google re-rates in about 1–2 weeks, so the fair read is the 28 Dec – 4 Jan reports.
+- Spend-weighted score (rated keywords, 7d): about 4.7 overall; about 4.4 without the paused Greater Noida keywords (plan baseline ~4, target 7.5+ by end Feb).
+- 7-day spend on score 1–3 keywords: speech therapy centre ₹200, speech therapy near me ₹95, OT near me ₹33 (= ₹328; was ₹340).
+- Not on track for end-Jan targets yet (speech therapist noida 5 vs 7; OT noida 5 vs 7; near me 3 vs 6). Stammering treatment already at its end-Jan target (7).
+- New keywords from 22 Dec (stroke, totla, voice ad groups) have no score yet.
