@@ -27,3 +27,20 @@
 - FACT (7 Dec asset report): only 2 of the Nov call taps came from the call button → most Nov calls came through the map card's own call option.
 - ESTIMATE (not proven): something around 29–30 Nov stopped the map card producing calls. Candidates: business name/logo assets added 30 Nov (ad layout); Business Profile phone appeal under review/rejected 30 Nov–1 Dec (phone shown on the card); Hearing pause (only 2 of 11 calls). The current map on/off test cannot separate these.
 - Owner check proposed: search on phone, open our ad's map card, screenshot whether it shows a Call button and which number.
+
+## Click types: 24–30 Nov vs 1–7 Dec (main campaign, Windsor; owner asked 23 Dec)
+| Click type | 24–30 Nov | 1–7 Dec | Change |
+|---|---|---|---|
+| Times shown | 2,153 | 1,444 | −33% |
+| Website (headline) | 75 | 52 | −31% |
+| Website (sitelinks) | 4 | 6 | +2 |
+| Map card | 76 | 47 | −38% |
+| Directions | 11 | 14 | +27% |
+| Calls | 11 | 2 | −82% |
+| All clicks | 177 | 121 | −32% |
+| Click rate | 8.2% | 8.4% | same |
+| Spend | ₹3,117 | ₹2,580 | −17% |
+| Cost per click | ₹17.6 | ₹21.3 | +21% |
+Share of the 56 lost clicks: map card 29 (52%), website 21 (38%), calls 9 (16%), directions +3.
+Daily views: 24–26 Nov 323/424/336, then 27–29 Nov 225/242/202 (step down on 27 Nov = Delhi/Faridabad/Ghaziabad exclusions + 9:00–23:45 schedule), 30 Nov 401, 1–7 Dec 141–236. Calls: 3,4,0,2,2 (24–28 Nov) then 0 from 29 Nov to 6 Dec, 2 on 7 Dec.
+Reading: website and map clicks fell in line with views (click rate unchanged) → fewer people seeing ads, mostly from the 27 Nov exclusions. Calls are the only click type that fell far more than views, and they kept coming after 27 Nov and stopped from 29 Nov.
