@@ -225,3 +225,4 @@
   - Autism searches answered by main halves ~5 views vs Autism campaign 2.
   - New content matching: "who treats swallowing disorders" (2), "voice therapy for vocal cord palsy" (2).
   - Junk at ₹0 (syrup, ayurvedic remedies): no block (2-day rule: only searches that cost money).
+- Daily check 23 Dec (for 22 Dec): 198 impr, 17 clicks, ₹635, CPC ₹37.3, 1 lead (call, No-map, OT) — same as 21 Dec (202/17/₹627/1 WhatsApp). IS map 42% / no-map 51% (21 Dec 56%/58%), lost to rank 58%/49%, budget 0%. Fee ads 36 impr/5 clicks/₹195/1 lead vs older ads 151/11/₹401/0. Flags: speech therapy near me QS 3 (lost 73%), speech therapy centre QS 2, child not talking lost 67%. No block suggestions (paid terms all relevant; Greater Noida ₹43 for 26 Dec decision). Autism 2 impr, ₹0, 80% lost to budget (funds low). No changes made.
