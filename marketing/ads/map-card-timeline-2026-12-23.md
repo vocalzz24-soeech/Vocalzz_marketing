@@ -1,0 +1,29 @@
+# Map card (location asset) timeline vs the 30 Nov lead drop (23 Dec 2026)
+
+## Timeline (facts)
+- 22–23 Nov: campaign launched. Map card = account-level Business Profile location asset, linked from day 1 (23 Nov check: main listing got all 12 impressions; Google asset report 23–28 Nov: 1,622 views, 140 clicks).
+- 24–29 Nov: 11 call taps (Child Speech 5, Adults 3, Hearing 2, Greater Noida 1). Last call tap 28 Nov.
+- 29 Nov 11:07 pm: CPC ceiling ₹60.
+- 30 Nov: new landing pages (~noon); Hearing paused; 4 ads edited; 9 negatives; snippet; account assets added (WhatsApp messages, business logo, business name); sitelinks changed. Map card NOT changed. Same days (30 Nov–1 Dec): Business Profile phone-change appeal Under review → Rejected.
+- 30 Nov–20 Dec: map card still running; call taps 2 (both 7 Dec).
+- 20 Dec 5:35–5:42 pm: map card accidentally off on main for ~7 min.
+- 21 Dec: map card test starts; card removed only in the [No map] half.
+
+## Before vs after (Windsor, main campaign; free plan only reaches back to 24 Nov)
+| | 24–29 Nov (6 days) | 30 Nov–20 Dec (21 days) |
+|---|---|---|
+| Map card in the ads | Yes | Yes |
+| Views per day | 292 | 178 (−39%) |
+| Map card clicks per day | 11.0 | 6.2 (−44%) |
+| Map card clicks per 100 views | 3.8 | 3.5 (same) |
+| Call taps | 11 (1.8/day) | 2 (0.1/day, −95%) |
+| Call button shown (% of views) | 1.3% (22) | 3.5% (129) |
+| Directions taps per day | 1.2 | 1.4 |
+| Website clicks per day | 10.2 | 8.3 |
+
+## Reading
+- FACT: the map card was not added around 30 Nov; it ran before and after. The timeline does not support "map card added → leads dropped".
+- FACT: what collapsed after 28 Nov is call taps (−95%), far more than views (−39%); map card tap rate unchanged; the ad's call button was shown MORE often.
+- FACT (7 Dec asset report): only 2 of the Nov call taps came from the call button → most Nov calls came through the map card's own call option.
+- ESTIMATE (not proven): something around 29–30 Nov stopped the map card producing calls. Candidates: business name/logo assets added 30 Nov (ad layout); Business Profile phone appeal under review/rejected 30 Nov–1 Dec (phone shown on the card); Hearing pause (only 2 of 11 calls). The current map on/off test cannot separate these.
+- Owner check proposed: search on phone, open our ad's map card, screenshot whether it shows a Call button and which number.
