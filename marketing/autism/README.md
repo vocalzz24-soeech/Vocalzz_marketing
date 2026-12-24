@@ -53,3 +53,10 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 - UPDATE ~7 pm: owner put ALL 9 pages live today (no page test). The autism page and the 8 complete pages are live from the same builder.
 - Google Ads: 11 ads updated in place (₹600 → ₹633; "behaviour support" removed). Price asset still says ₹600: owner to edit by hand (Windsor can't edit price assets).
 - 21 Dec ~9 pm (owner): autism support is ONE-TO-ONE sessions AT THE CLINIC, not home or online therapy. Don't promote home/online for autism in ads or autism posts. Autism ads target 6 km around Sector 137 only (walk-in distance).
+
+## Review 24 Dec 2026 (day 3; owner added funds this morning)
+- Facts (Windsor, 22–23 Dec): ENABLED, primary status LEARNING (bid strategy), budget ₹150/day. 5 impressions (2 + 3), 0 clicks, ₹0 spent. Impression share 20% → 50%; lost to BUDGET 80% → 50%; lost to rank 0%.
+- All 28 keywords ENABLED and ELIGIBLE (no "low search volume"). Shown: autism treatment noida (2), autism therapy greater noida (2), early intervention for autism (1).
+- Search terms answered by the Autism campaign: best autism doctor in noida (2), early intervention of autism (1). Answered by the main halves instead: occupational therapy for child with autism (Map, OT, 1), speech therapy for autism at home (No-map, Child Speech, 2), speech therapy for autistic child near me (No-map, Child Speech, 2). All ₹0.
+- Reading: budget-limited while spending ₹0 → most likely the low prepaid funds (estimate; funds added 24 Dec). Volume is small: ~2.5 autism searches/day reach us inside 6 km, in line with Keyword Planner (~210/month across Noida + Greater Noida, estimate).
+- Decision proposed: no change; recheck 27 Dec (learning ends ~27 Dec, funds fixed). If still under ~2 impressions/day with 0% lost to budget, owner decides on widening 6 km → 10 km. No autism negatives in the main halves during the map test (to 10 Jan). Stop rule unchanged (₹2,500, 0 enquiries).
