@@ -44,3 +44,20 @@
 Share of the 56 lost clicks: map card 29 (52%), website 21 (38%), calls 9 (16%), directions +3.
 Daily views: 24–26 Nov 323/424/336, then 27–29 Nov 225/242/202 (step down on 27 Nov = Delhi/Faridabad/Ghaziabad exclusions + 9:00–23:45 schedule), 30 Nov 401, 1–7 Dec 141–236. Calls: 3,4,0,2,2 (24–28 Nov) then 0 from 29 Nov to 6 Dec, 2 on 7 Dec.
 Reading: website and map clicks fell in line with views (click rate unchanged) → fewer people seeing ads, mostly from the 27 Nov exclusions. Calls are the only click type that fell far more than views, and they kept coming after 27 Nov and stopped from 29 Nov.
+
+## 25 Dec: CORRECTION, call taps did not stop (found via Google email "Set up call conversions")
+Conversion actions, 25 Nov–24 Dec (all campaigns; "counted" = Primary, shows in Conversions):
+| Action | Counted as lead? | 30 days |
+|---|---|---|
+| WhatsApp click (website) | Yes | 23.3 |
+| Click to call (tel: tap on website) | Yes | 7.1 |
+| Clicks to call (Call button in ad / map card) | NO (secondary, All conversions only) | 20 |
+| Local actions - Directions | No | 90 |
+| Local actions - Other engagements | No | 199 |
+| Local actions - Website visits | No | 15 |
+| Calls from ads (call reporting, phone_calls) | not set up | 0 (292 phone impressions) |
+
+"Clicks to call" by day: 25 Nov 4, 27 Nov 3, 28 Nov 2 | 29 Nov–1 Dec 0 | 2 Dec 1, 3 Dec 1, 7 Dec 4, 16 Dec 2 (1 main + 1 Old pages), 17 Dec 1 (Old), 19 Dec 1 (Old), 20 Dec 1, 21–24 Dec 0.
+- 25–28 Nov: 9 in 4 days (2.3/day) → 2–24 Dec: 11 in 23 days (0.5/day) = about −79%, not zero. Earlier "calls stopped from 29 Nov" (from click_type CALLS) was too strong: that report missed taps the secondary action caught (e.g. 2, 3, 16, 17, 19, 20 Dec).
+- Website "Click to call": 29 Nov 1, 30 Nov 2, 1 Dec 1, 14 Dec 1, 22 Dec 1 (No-map), 23 Dec 1.
+- Owner suggestion pending: set "Clicks to call" to Primary (measurement only; Maximize clicks bidding doesn't use conversions); try "Calls from ads" set-up (needs Google call reporting/forwarding numbers; availability for India NOT verified, support.google.com blocked here).
