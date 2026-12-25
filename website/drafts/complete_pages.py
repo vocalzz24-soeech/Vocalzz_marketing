@@ -237,7 +237,7 @@ def visit():
 <li>Tower E-004, Logix Blossom County, Sector 137, Noida, Uttar Pradesh 201304</li>
 <li>Clinic visits Monday to Saturday, 10 am to 8 pm, by appointment</li>
 <li>WhatsApp and calls answered 7 days a week</li>
-<li>Email: contactus@vocalzz.com</li></ul></div>
+<li>Email: <a href="mailto:contactus@vocalzz.com">contactus@vocalzz.com</a></li></ul></div>
 <div><p style="margin-top:0">Right beside the Noida–Greater Noida Expressway, easy to reach from Noida, Greater Noida and Greater Noida West.</p>
 <div class="cta-row"><a class="btn btn-wa" href="{bp.esc(bp.wa('Hi Vocalzz, I would like to book a consultation.'))}" target="_blank" rel="noopener">💬 WhatsApp us</a>
 <a class="btn btn-ghost" href="{bp.TEL}">📞 Call +91 99106 71188</a>
