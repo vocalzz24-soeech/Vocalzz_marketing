@@ -1,3 +1,17 @@
+// Google Analytics 4 (owner, 25 Dec 2026): property "Vocalzz website", Measurement ID G-MDXNVY3DVZ.
+// Loaded from here so every page that has this file gets it (same way as Clarity below). No personal data is sent.
+(function () {
+  var GA4 = "G-MDXNVY3DVZ";
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== "function") window.gtag = function () { window.dataLayer.push(arguments); };
+  var hasJs = false;
+  for (var i = 0; i < window.dataLayer.length; i++) { var e = window.dataLayer[i]; if (e && e[0] === "js") { hasJs = true; break; } }
+  if (!hasJs) window.gtag("js", new Date());
+  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4;
+  document.head.appendChild(s);
+  window.gtag("config", GA4);
+})();
+
 // Google Ads conversion tracking: counts a conversion when someone taps a WhatsApp link or a phone number.
 // The Google tag (GTM-KSX477XK) is loaded in <head>; this only sends the conversion event.
 (function () {
@@ -9,9 +23,14 @@
   }
   // Clarity labels (owner, 25 Dec 2026): name each tap so Clarity counts WhatsApp, Call, Directions and Reviews
   // separately (Filters → Custom events) instead of one "Outbound click". No personal data is sent.
+  // Same names also go to Google Analytics 4 (owner, 25 Dec 2026; property "Vocalzz website", G-MDXNVY3DVZ,
+  // added as a destination of the existing Google tag). Event name only: no personal data.
+  var GA4 = "G-MDXNVY3DVZ";
   function tag(name) {
     try { if (typeof window.clarity === "function") window.clarity("event", name); } catch (err) {}
+    try { if (typeof window.gtag === "function") window.gtag("event", name, { send_to: GA4 }); } catch (err) {}
   }
+  window.vzTrack = tag; // used by callback.js
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;

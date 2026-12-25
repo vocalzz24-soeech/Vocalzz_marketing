@@ -30,10 +30,13 @@
   }
 
   var sheet, lastBtn;
+  function track(n) { // Clarity + Google Analytics label (see conversions.js); no personal data
+    try { if (window.vzTrack) window.vzTrack(n); else if (window.clarity) window.clarity("event", n); } catch (e) {}
+  }
   function close() { if (!sheet) return; sheet.remove(); sheet = null; document.body.classList.remove("cb-open"); if (lastBtn) lastBtn.focus(); }
   function open(topic, btn) {
     lastBtn = btn; close();
-    try { if (window.clarity) window.clarity("event", "callback_open"); } catch (e) {}
+    track("callback_open");
     var when = inHours() ? "Usually within 15 minutes · Mon–Sat, 10 am–8 pm" : "We're closed now: we'll call first thing next morning (Mon–Sat, 10 am–8 pm)";
     sheet = el("div", { class: "cb-wrap", role: "dialog", "aria-modal": "true", "aria-labelledby": "cb-title" },
       '<div class="cb-dim" data-close></div><form class="cb-sheet" novalidate>' +
@@ -71,7 +74,7 @@
         done(f, digits, topic, best);
       })
       .catch(function (x) {
-        try { if (window.clarity) window.clarity("event", "callback_error"); } catch (e) {}
+        track("callback_error");
         go.disabled = false; go.textContent = "Call me back";
         err.innerHTML = (x && x.message && x.message !== "failed" && x.message !== "Failed to fetch" ? x.message : "Sorry, that didn't go through.") +
           ' <a href="' + WA + '" target="_blank" rel="noopener">Please WhatsApp us instead</a>.';
@@ -81,7 +84,7 @@
   function label(list, k) { for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i][1]; return "Not given"; }
   function done(f, digits, topic, best) {
     try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "callback_request" }); } catch (e) {}
-    try { if (window.clarity) window.clarity("event", "callback_request"); } catch (e) {}
+    track("callback_request");
     var when = inHours() ? "within about <b>15 minutes</b> (Mon–Sat, 10 am–8 pm)" : "<b>first thing next morning</b> (Mon–Sat, 10 am–8 pm)";
     f.innerHTML = '<button type="button" class="cb-x" data-close aria-label="Close">✕</button><div class="cb-done"><div class="cb-tick">✓</div>' +
       "<h2>Thank you! We'll call you shortly</h2><p>Our team will call <b>+91 " + digits.slice(0, 5) + " " + digits.slice(5) + "</b> " + when + ".</p>" +
