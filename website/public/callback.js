@@ -33,6 +33,7 @@
   function close() { if (!sheet) return; sheet.remove(); sheet = null; document.body.classList.remove("cb-open"); if (lastBtn) lastBtn.focus(); }
   function open(topic, btn) {
     lastBtn = btn; close();
+    try { if (window.clarity) window.clarity("event", "callback_open"); } catch (e) {}
     var when = inHours() ? "Usually within 15 minutes · Mon–Sat, 10 am–8 pm" : "We're closed now: we'll call first thing next morning (Mon–Sat, 10 am–8 pm)";
     sheet = el("div", { class: "cb-wrap", role: "dialog", "aria-modal": "true", "aria-labelledby": "cb-title" },
       '<div class="cb-dim" data-close></div><form class="cb-sheet" novalidate>' +
@@ -70,6 +71,7 @@
         done(f, digits, topic, best);
       })
       .catch(function (x) {
+        try { if (window.clarity) window.clarity("event", "callback_error"); } catch (e) {}
         go.disabled = false; go.textContent = "Call me back";
         err.innerHTML = (x && x.message && x.message !== "failed" && x.message !== "Failed to fetch" ? x.message : "Sorry, that didn't go through.") +
           ' <a href="' + WA + '" target="_blank" rel="noopener">Please WhatsApp us instead</a>.';

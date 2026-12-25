@@ -7,12 +7,23 @@
     if (typeof window.gtag !== "function") return;
     window.gtag("event", "conversion", { send_to: sendTo, transport_type: "beacon" });
   }
+  // Clarity labels (owner, 25 Dec 2026): name each tap so Clarity counts WhatsApp, Call, Directions and Reviews
+  // separately (Filters → Custom events) instead of one "Outbound click". No personal data is sent.
+  function tag(name) {
+    try { if (typeof window.clarity === "function") window.clarity("event", name); } catch (err) {}
+  }
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var href = a.getAttribute("href") || "";
-    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) send(WHATSAPP_CLICK);
-    else if (/^tel:/i.test(href)) send(PHONE_CLICK);
+    var text = (a.textContent || "").toLowerCase();
+    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) { send(WHATSAPP_CLICK); tag(a.classList.contains("wa-float") ? "tap_whatsapp_floating" : "tap_whatsapp"); }
+    else if (/^tel:/i.test(href)) { send(PHONE_CLICK); tag("tap_call"); }
+    else if (/^mailto:/i.test(href)) tag("tap_email");
+    else if (/google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl|g\.page/.test(href)) tag(/review/.test(text) ? "tap_reviews" : "tap_directions");
+    else if (/^https:\/\/book\.vocalzz\.com/.test(href)) tag("tap_staff_login");
+    else if (/instagram\.com|facebook\.com/.test(href)) tag("tap_social");
+    else if (/^https?:\/\//.test(href) && a.host !== location.host) tag("tap_other_link");
   }, true);
 })();
 
