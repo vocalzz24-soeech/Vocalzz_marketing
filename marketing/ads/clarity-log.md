@@ -50,3 +50,4 @@ Review: 13–14 Dec (call-back requests in booking app, outbound-click % vs 16% 
 - Google Ads conversion tags unchanged (same WhatsApp / call triggers). No personal data sent. Tested locally on / and /speech-language-therapy/: all labels fire.
 - How to read (owner): Clarity → Filters → Custom events (or dashboard "Smart events"/custom events) → pick e.g. tap_whatsapp → count + recordings of only those visits. Labels count from 25 Dec night only; first useful read ~28–29 Dec.
 - Leak check formula: tap_whatsapp + tap_whatsapp_floating (people who opened WhatsApp) vs real new WhatsApp chats the owner received, same days.
+- 25 Dec ~10:30 pm: owner switched Clarity masking Strict → BALANCED (page text visible in recordings; typed input such as phone numbers stays hidden; matches the privacy notice line). Applies to new recordings only.
