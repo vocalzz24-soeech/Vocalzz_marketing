@@ -26,3 +26,13 @@ Review: 13–14 Dec (call-back requests in booking app, outbound-click % vs 16% 
 - Note: /lab-1d1a72/ "Page not found" = 39 visits in 3 days (hidden preview page from another session; not patients; inflates totals).
 - 15 Dec scroll map /speech-therapy-greater-noida/ (17 views): 100% see top; 35% leave by 15% (first screen: heading, 'Come to our Sector 137 clinic', WhatsApp/Call buttons; fold sits at the trust chips); 47% reach 50%; 24% (4) read to 75–95%; 0 reach 100%. 4 deep readers still tapped nothing. Page has no call-back button (kept untouched by design).
 - 15 Dec Google Ads user-location (PIN) for Greater Noida ad group (PIN known for only part of clicks): 22–30 Nov 13 clicks: Greater Noida PINs (201310, 201306) 7, Noida PINs (201301/03/04) 4, Delhi 1. 1–15 Dec 30 clicks: Noida PINs (201301/03/04/05/07/09) 19 (201304 alone 9 clicks ₹208), Greater Noida PINs (201310/06/12, Dadri 203207) 11. → Dec clickers on GN ads are mostly located in Noida near the clinic, NOT far away: "too far" theory NOT supported (Google location is approximate).
+
+## 25 Dec 2026 (last 3 days ≈ 23–25 Dec, all traffic; owner screenshots 9:33 pm)
+- Sessions 46 (4 bots excluded), unique users 32 (new 30 / returning 16 sessions). Top user = 7 sessions, India, mobile: probably the owner on mobile data (only clinic + home Wi-Fi IPs are excluded) → real ≈ 39.
+- Pages/session 1.43 (15 Dec 2.43, inflated by the hidden lab page; 9 Dec 1.36); scroll 48.6% (61.6% / 49.7%); active 51 s of 1.9 min (41 s / 37 s).
+- Rage 0; dead clicks 4.35% (2 sessions; was 9.8%); excessive scrolling 0; quick backs 6.52% (3; was 13.7%).
+- Smart events: outbound click 12 sessions = 26% (15 Dec 18%, 9 Dec 16%); contact us 1. NOTE outbound = any tap leaving the site (WhatsApp, call, Maps/directions, Google reviews link), not only enquiries.
+- Referrers: google.com 35, vocalzz.com 6, Google app 1, l.wl.co 1 (a vocalzz link opened from inside WhatsApp), bing 1. Chrome Mobile 78%, desktop Chrome 15%.
+- Top pages: /speech-language-therapy/ 17, / 16, /speech-therapy-adults/ 6, /blog/late-talker-signs/ 4, /child-not-talking/ 3, /about/ 1.
+- Performance 74/100 from only 4 page views: LCP 5 s (poor), INP 210 ms, CLS 0.004 (15 Dec: 85/100, LCP 2.9 s from 8 views). Claude lab check 25 Dec (Pixel 5 emulation, 1.6 Mbps / 150 ms, 4× CPU, third-party tags blocked): LCP /speech-language-therapy/ 1.3 s (lead paragraph), / 1.5 s (slider photo; page 678 KB), /speech-therapy-adults/ 0.9 s. → lab says fast; field sample too small; recheck ~1 Jan before any change.
+- Next (owner, 5 min): Smart events → Outbound click → recordings: note what each of the 12 tapped (WhatsApp / Call / Map / reviews) and compare with real enquiries 23–25 Dec → shows whether WhatsApp taps are lost before sending.
