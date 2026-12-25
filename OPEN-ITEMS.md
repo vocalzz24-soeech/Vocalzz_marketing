@@ -156,7 +156,7 @@ Also open: ✅ funds added 1 Dec (owner) and new Available funds entered in the 
 - [ ] Instagram @vocalzz_4u contact number; Facebook page contact number
 - [ ] Justdial, Practo, Sulekha numbers
 - [ ] Message existing patients about the new number (text in chat, 20 Nov)
-- [ ] Meta portfolio → Messaging accounts: remove the old "Vocalzz" (88002 30240) WhatsApp account once 99106 71188 shows there
+- [x] (25 Dec, owner screenshots: nothing to remove) WhatsApp Manager has exactly 3 accounts: Meta "Test Messaging Account" (+1 555 test number, harmless), "Vocalzz Speech & Audio" with API number 88263 34323, and "Vocalzz Speech & Audio" with +91 99106 71188 (status "Offline" = it runs on the WhatsApp Business app, normal; never remove it, it is the main/ads number). No 88002 30240 account exists any more (the number change on the app carried the account over). Was: Meta portfolio → Messaging accounts: remove the old "Vocalzz" (88002 30240) WhatsApp account once 99106 71188 shows there
 
 ### Paid ads launch
 - [ ] 28 Nov early read of 27 Nov changes (only ~1.5 days, partial): CTR up (6–8% on 25–26 Nov → 11% on 27–28 Nov); clicks now only Noida + Greater Noida; no competitor/brand searches; "lost to budget" 80% → 6% (27 Nov) but "lost to rank" 72%. Re-check ~2 Dec with 5 full days + booking-app leads before raising budget (₹400 → ₹600)
