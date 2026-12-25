@@ -1,0 +1,69 @@
+diff --git a/website/public/callback.js b/website/public/callback.js
+index 1f99e78..8f74775 100644
+--- a/website/public/callback.js
++++ b/website/public/callback.js
+@@ -30,10 +30,13 @@
+   }
+ 
+   var sheet, lastBtn;
++  function track(n) { // Clarity + Google Analytics label (see conversions.js); no personal data
++    try { if (window.vzTrack) window.vzTrack(n); else if (window.clarity) window.clarity("event", n); } catch (e) {}
++  }
+   function close() { if (!sheet) return; sheet.remove(); sheet = null; document.body.classList.remove("cb-open"); if (lastBtn) lastBtn.focus(); }
+   function open(topic, btn) {
+     lastBtn = btn; close();
+-    try { if (window.clarity) window.clarity("event", "callback_open"); } catch (e) {}
++    track("callback_open");
+     var when = inHours() ? "Usually within 15 minutes · Mon–Sat, 10 am–8 pm" : "We're closed now: we'll call first thing next morning (Mon–Sat, 10 am–8 pm)";
+     sheet = el("div", { class: "cb-wrap", role: "dialog", "aria-modal": "true", "aria-labelledby": "cb-title" },
+       '<div class="cb-dim" data-close></div><form class="cb-sheet" novalidate>' +
+@@ -71,7 +74,7 @@
+         done(f, digits, topic, best);
+       })
+       .catch(function (x) {
+-        try { if (window.clarity) window.clarity("event", "callback_error"); } catch (e) {}
++        track("callback_error");
+         go.disabled = false; go.textContent = "Call me back";
+         err.innerHTML = (x && x.message && x.message !== "failed" && x.message !== "Failed to fetch" ? x.message : "Sorry, that didn't go through.") +
+           ' <a href="' + WA + '" target="_blank" rel="noopener">Please WhatsApp us instead</a>.';
+@@ -81,7 +84,7 @@
+   function label(list, k) { for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i][1]; return "Not given"; }
+   function done(f, digits, topic, best) {
+     try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "callback_request" }); } catch (e) {}
+-    try { if (window.clarity) window.clarity("event", "callback_request"); } catch (e) {}
++    track("callback_request");
+     var when = inHours() ? "within about <b>15 minutes</b> (Mon–Sat, 10 am–8 pm)" : "<b>first thing next morning</b> (Mon–Sat, 10 am–8 pm)";
+     f.innerHTML = '<button type="button" class="cb-x" data-close aria-label="Close">✕</button><div class="cb-done"><div class="cb-tick">✓</div>' +
+       "<h2>Thank you! We'll call you shortly</h2><p>Our team will call <b>+91 " + digits.slice(0, 5) + " " + digits.slice(5) + "</b> " + when + ".</p>" +
+diff --git a/website/public/conversions.js b/website/public/conversions.js
+index 2eef0f0..bea8a54 100644
+--- a/website/public/conversions.js
++++ b/website/public/conversions.js
+@@ -9,9 +9,14 @@
+   }
+   // Clarity labels (owner, 25 Dec 2026): name each tap so Clarity counts WhatsApp, Call, Directions and Reviews
+   // separately (Filters → Custom events) instead of one "Outbound click". No personal data is sent.
++  // Same names also go to Google Analytics 4 (owner, 25 Dec 2026; property "Vocalzz website", G-MDXNVY3DVZ,
++  // added as a destination of the existing Google tag). Event name only: no personal data.
++  var GA4 = "G-MDXNVY3DVZ";
+   function tag(name) {
+     try { if (typeof window.clarity === "function") window.clarity("event", name); } catch (err) {}
++    try { if (typeof window.gtag === "function") window.gtag("event", name, { send_to: GA4 }); } catch (err) {}
+   }
++  window.vzTrack = tag; // used by callback.js
+   document.addEventListener("click", function (e) {
+     var a = e.target.closest ? e.target.closest("a[href]") : null;
+     if (!a) return;
+diff --git a/website/public/privacy.html b/website/public/privacy.html
+index 541307f..402f158 100644
+--- a/website/public/privacy.html
++++ b/website/public/privacy.html
+@@ -69,7 +69,7 @@
+ <h2>WhatsApp messages</h2>
+ <p>With your consent, we send appointment confirmations, reminders and changes on WhatsApp from +91 99106 71188. You can ask us to stop at any time by replying to any message.</p>
+ <h2>This website</h2>
+-<p>This website uses a Google tag to measure whether people who reach us from our Google ads go on to tap Call or WhatsApp. Google may set cookies for this. We do not use it to collect names, phone numbers or health information. The map on our contact section is provided by Google Maps, which may also set its own cookies when it loads. You can manage Google ad settings at adssettings.google.com.</p>
++<p>This website uses a Google tag to measure whether people who reach us from our Google ads go on to tap Call or WhatsApp. We also use Google Analytics to count visits and see which pages and buttons are used (for example how many visitors tap WhatsApp, Call or "Request a call back"), so we can make the website easier to use. It records things like the pages you view, your device type and approximate location, not your name, phone number or anything you type. Google may set cookies for this. We do not use it to collect names, phone numbers or health information. The map on our contact section is provided by Google Maps, which may also set its own cookies when it loads. You can manage Google ad settings at adssettings.google.com.</p>
+ <p><strong>Call-back requests.</strong> If you use "Request a call back" on our website, we save your mobile number, the topic and best time you chose, the page you were on, and whether you came from one of our Google ads. We use these only to call or WhatsApp you about your enquiry, keep them in our clinic booking system, and never sell or share them. To have them deleted, write to contactus@vocalzz.com.</p>
+ <p>We also use Microsoft Clarity to understand how visitors use our website, for example which sections are read and where people tap, so we can make it easier to use. Clarity records anonymous visits and heatmaps; text you type and personal details are hidden from recordings, and we do not use it to identify anyone. Microsoft may set cookies for this. More information: privacy.microsoft.com.</p>
+ <h2>How long we keep it</h2>
