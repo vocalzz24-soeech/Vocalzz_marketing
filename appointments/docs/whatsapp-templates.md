@@ -28,7 +28,7 @@ Sample values:
 - {{1}}: Priya
 - {{2}}: Speech therapy
 - {{3}}: Aarav
-- {{4}}: Dr. Samriddhi
+- {{4}}: Dr. Tanu
 - {{5}}: Fri, 20 Nov 2026, 5:00 PM
 
 ## vocalzz_appt_reminder
@@ -44,7 +44,7 @@ Sample values:
 - {{1}}: Priya
 - {{2}}: Speech therapy
 - {{3}}: Aarav
-- {{4}}: Dr. Samriddhi
+- {{4}}: Dr. Tanu
 - {{5}}: tomorrow, Fri, 20 Nov 2026, 5:00 PM
 
 ## vocalzz_appt_rescheduled
@@ -60,7 +60,7 @@ Sample values:
 - {{1}}: Priya
 - {{2}}: Speech therapy
 - {{3}}: Aarav
-- {{4}}: Dr. Samriddhi
+- {{4}}: Dr. Tanu
 - {{5}}: Sat, 21 Nov 2026, 4:00 PM
 
 ## vocalzz_appt_cancelled
@@ -131,7 +131,7 @@ Sample values:
 - {{1}}: Priya
 - {{2}}: Speech therapy
 - {{3}}: Aarav
-- {{4}}: Dr. Samriddhi
+- {{4}}: Dr. Tanu
 - {{5}}: 5:00 PM
 - {{6}}: Mon 16 Nov, Thu 19 Nov, Mon 23 Nov, Thu 26 Nov
 
@@ -188,7 +188,7 @@ Sample values:
 - {{1}}: Priya
 - {{2}}: Speech therapy
 - {{3}}: Aarav
-- {{4}}: Dr. Samriddhi
+- {{4}}: Dr. Tanu
 - {{5}}: Mon 7 Dec 4:00 PM, Mon 14 Dec 4:00 PM, Mon 21 Dec 4:00 PM
 
 ## vocalzz_therapist_series_moved

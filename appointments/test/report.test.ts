@@ -39,11 +39,11 @@ test("report counts by status, day, therapist and patient", () => {
     ({ patient_id, patient_name, therapist_id, therapist_name, status, start_utc: at(start), service });
   const rows = [
     row(1, "Aarav", 1, "Tanu", "completed", "2026-11-16T10:00"),
-    row(1, "Aarav", 2, "Samriddhi", "no_show", "2026-11-17T11:00"),
+    row(1, "Aarav", 2, "Minhaj", "no_show", "2026-11-17T11:00"),
     row(1, "Aarav", 1, "Tanu", "booked", "2026-11-19T10:00"),
     row(2, "Diya", 1, "Tanu", "booked", "2026-11-18T09:00"),
     row(2, "Diya", 1, "Tanu", "cancelled", "2026-11-20T10:00"),
-    row(3, "Kabir", 2, "Samriddhi", "completed", "2026-11-16T00:10", "Consultation"), // just after midnight IST
+    row(3, "Kabir", 2, "Minhaj", "completed", "2026-11-16T00:10", "Consultation"), // just after midnight IST
   ];
   const r = aggregate(periodFor("this_week", "2026-11-18"), rows, now);
   assert.deepEqual(r.totals, { completed: 2, no_show: 1, upcoming: 1, unmarked: 1, cancelled: 1 });
@@ -51,8 +51,8 @@ test("report counts by status, day, therapist and patient", () => {
   assert.equal(attendance(r.totals), 67);
   assert.equal(r.byDay.length, 7);
   assert.deepEqual(r.byDay[0], { day: "2026-11-16", counts: { completed: 2, no_show: 0, upcoming: 0, unmarked: 0, cancelled: 0 } });
-  assert.deepEqual(r.byTherapist.map((t) => [t.name, scheduled(t.counts)]), [["Tanu", 3], ["Samriddhi", 2]]);
-  assert.deepEqual(r.byPatient.map((p) => [p.name, scheduled(p.counts), p.therapists.join("+")]), [["Aarav", 3, "Samriddhi+Tanu"], ["Diya", 1, "Tanu"], ["Kabir", 1, "Samriddhi"]]);
+  assert.deepEqual(r.byTherapist.map((t) => [t.name, scheduled(t.counts)]), [["Tanu", 3], ["Minhaj", 2]]);
+  assert.deepEqual(r.byPatient.map((p) => [p.name, scheduled(p.counts), p.therapists.join("+")]), [["Aarav", 3, "Minhaj+Tanu"], ["Diya", 1, "Tanu"], ["Kabir", 1, "Minhaj"]]);
   assert.equal(r.newConsultations, 1);
   assert.equal(attendance({ completed: 0, no_show: 0, upcoming: 3, unmarked: 0, cancelled: 0 }), null);
 });

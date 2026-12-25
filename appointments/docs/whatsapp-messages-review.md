@@ -13,7 +13,7 @@ for approval (usually minutes), so it's best to finalise the wording now, before
 ### 1. Booking confirmation
 **Sent to:** Parent / patient · **Template name:** `vocalzz_appt_confirmed`
 
-> Hello Mrs. Sharma, the Speech therapy session for Aarav with Dr. Samriddhi at Vocalzz Speech & Audio is confirmed for Fri, 27 Nov 2026, 5:00 PM.
+> Hello Mrs. Sharma, the Speech therapy session for Aarav with Dr. Tanu at Vocalzz Speech & Audio is confirmed for Fri, 27 Nov 2026, 5:00 PM.
 > 
 > Address: Tower E-004, Logix Blossom County, Sector 137, Noida 201304.
 > To cancel or change the time, please WhatsApp us on +91 99106 71188.
@@ -31,21 +31,21 @@ for approval (usually minutes), so it's best to finalise the wording now, before
 ### 3. Reminder: day before (~24 h)
 **Sent to:** Parent / patient · **Template name:** `vocalzz_appt_reminder`
 
-> Hello Mrs. Sharma, a reminder that the Speech therapy session for Aarav with Dr. Samriddhi at Vocalzz Speech & Audio is tomorrow, Fri, 27 Nov 2026, 5:00 PM.
+> Hello Mrs. Sharma, a reminder that the Speech therapy session for Aarav with Dr. Tanu at Vocalzz Speech & Audio is tomorrow, Fri, 27 Nov 2026, 5:00 PM.
 > 
 > To cancel or change the time, please WhatsApp us on +91 99106 71188.
 
 ### 4. Reminder: same day (~2 h before)
 **Sent to:** Parent / patient · **Template name:** `vocalzz_appt_reminder`
 
-> Hello Mrs. Sharma, a reminder that the Speech therapy session for Aarav with Dr. Samriddhi at Vocalzz Speech & Audio is today at 5:00 PM.
+> Hello Mrs. Sharma, a reminder that the Speech therapy session for Aarav with Dr. Tanu at Vocalzz Speech & Audio is today at 5:00 PM.
 > 
 > To cancel or change the time, please WhatsApp us on +91 99106 71188.
 
 ### 5. Session moved (new time)
 **Sent to:** Parent / patient · **Template name:** `vocalzz_appt_rescheduled`
 
-> Hello Mrs. Sharma, the Speech therapy session for Aarav with Dr. Samriddhi at Vocalzz Speech & Audio has been moved to Sat, 28 Nov 2026, 4:00 PM.
+> Hello Mrs. Sharma, the Speech therapy session for Aarav with Dr. Tanu at Vocalzz Speech & Audio has been moved to Sat, 28 Nov 2026, 4:00 PM.
 > 
 > To cancel or change the time, please WhatsApp us on +91 99106 71188.
 
@@ -59,7 +59,7 @@ for approval (usually minutes), so it's best to finalise the wording now, before
 ### 7. Weekly sessions booked
 **Sent to:** Parent / patient · **Template name:** `vocalzz_series_confirmed`
 
-> Hello Mrs. Sharma, the weekly Speech therapy sessions for Aarav with Dr. Samriddhi at Vocalzz Speech & Audio are booked for 5:00 PM on these dates: Mon 30 Nov, Mon 7 Dec, Mon 14 Dec.
+> Hello Mrs. Sharma, the weekly Speech therapy sessions for Aarav with Dr. Tanu at Vocalzz Speech & Audio are booked for 5:00 PM on these dates: Mon 30 Nov, Mon 7 Dec, Mon 14 Dec.
 > 
 > Address: Tower E-004, Logix Blossom County, Sector 137, Noida 201304.
 > To cancel or change a session, please WhatsApp us on +91 99106 71188.
@@ -67,7 +67,7 @@ for approval (usually minutes), so it's best to finalise the wording now, before
 ### 8. Weekly sessions moved
 **Sent to:** Parent / patient · **Template name:** `vocalzz_series_moved`
 
-> Hello Mrs. Sharma, the weekly Speech therapy sessions for Aarav at Vocalzz Speech & Audio have new times. They are now with Dr. Samriddhi on: Tue 1 Dec 4:00 PM, Tue 8 Dec 4:00 PM.
+> Hello Mrs. Sharma, the weekly Speech therapy sessions for Aarav at Vocalzz Speech & Audio have new times. They are now with Dr. Tanu on: Tue 1 Dec 4:00 PM, Tue 8 Dec 4:00 PM.
 > 
 > To cancel or change a session, please WhatsApp us on +91 99106 71188.
 
