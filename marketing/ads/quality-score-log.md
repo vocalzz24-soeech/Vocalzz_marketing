@@ -78,3 +78,30 @@ No change since 10 Dec. Landing page still Below average on every keyword (pages
 - 7-day spend on score 1–3 keywords: speech therapy centre ₹200, speech therapy near me ₹95, OT near me ₹33 (= ₹328; was ₹340).
 - Not on track for end-Jan targets yet (speech therapist noida 5 vs 7; OT noida 5 vs 7; near me 3 vs 6). Stammering treatment already at its end-Jan target (7).
 - New keywords from 22 Dec (stroke, totla, voice ad groups) have no score yet.
+
+## 25 Dec 2026 (last 7 days 18–24 Dec, main campaign, Windsor cache; no changes made)
+| Keyword | 22 Dec → 25 Dec | Expected CTR | Ad relevance | Landing page | Avg CPC (7d) | Lost to rank |
+|---|---|---|---|---|---|---|
+| **speech therapy centre** | **2 → 6** | **Above (was Below)** | Avg | Below | ₹32 | 52% |
+| speech therapy in greater noida (paused) | 7 → 7 | Above | Above | Below | ₹9 | 0% |
+| stammering treatment | 7 → 7 | Above | Above | Below | – | 17% |
+| speech therapy for adults | 7 → 7 | Above | Above | Below | ₹40 | 0% |
+| voice therapist near me (Adults) | 7 → 7 | Above | Above | Below | ₹32 | 44% |
+| vocalzz (brand) | 7 → 7 | Below | Above | Above | – | 0% |
+| speech therapist noida | 5 → 5 | Avg | Above | Below | ₹28 | 27% |
+| speech therapy noida | 5 → 5 | Avg | Above | Below | ₹25 | 41% |
+| occupational therapy noida | 5 → 5 | Avg | Above | Below | ₹25 | 34% |
+| speech therapy at home | 5 → 5 | Avg | Above | Below | – | 23% |
+| occupational therapy at home (new) | – → 5 | Avg | Above | Below | – | 0% |
+| speech therapist near me | 4 → 4 | Avg | Avg | Below | ₹33 | 28% |
+| voice therapy (Adults) | 4 → 4 | Avg | Avg | Below | – | 83% |
+| voice therapy (new Voice ad group) | – → 3 | Below | Above | Below | – | 0% |
+| speech therapy near me | 3 → 3 | Avg | Below | Below | ₹39 | 50% |
+| sensory integration therapy | 3 → 3 | Below | Above | Below | – | 30% |
+| occupational therapist near me | 1 → 1 | Below | Below | Below | ₹0 | 59% |
+- IMPROVED: speech therapy centre 2 → 6 (expected click rate Below → Above). Verified as a single keyword row (ID 324433055897, phrase), not summed rows. Windsor shows today's score on every date, so the jump happened between the 23 Dec and 25 Dec pulls; likely from the headlines added for low-score keywords on 21–22 Dec (estimate). This also corrects the 25 Dec daily check, which still called it a "2".
+- Landing page still "Below average" on every non-brand keyword, 15 days after the 10 Dec changes and 3 days after the 21–22 Dec complete pages. Fair read of the 21–22 Dec changes: 28 Dec – 4 Jan.
+- Spend-weighted score (rated keywords, 7d, ₹1,807): about 5.2 (22 Dec: 4.7). Plan baseline ~4, target 7.5+ by end Feb.
+- 7-day spend on score 1–3 keywords: ₹77 (speech therapy near me only; was ₹328).
+- End-Jan targets: stammering treatment 7 (met). Not yet: speech therapist noida 5 vs 7, OT noida 5 vs 7, speech therapy near me 3 vs 6, voice therapy 4/3 vs 6, OT near me 1 vs 4, brand 7 vs 9–10. All need the landing page part to move from Below to Average or better.
+- New keywords without a score yet (too few views): child not talking, speech therapy for child, stuttering treatment, adult speech therapist, OT for child, child speech therapist, haklana ka ilaj, dysphagia therapy.
