@@ -40,3 +40,4 @@ Review: 13–14 Dec (call-back requests in booking app, outbound-click % vs 16% 
 - #2 from Google, /speech-therapy-adults/ viewed several times; outbound tap at 16:01, page hidden, came back at 32:33 briefly (long research visit; could be the same person as #1 or the owner — check date/time/gclid).
 - #3 from Google → /speech-language-therapy/; outbound tap 0:52, came back; opened /speech-therapy-adults/ at 1:28, back after 6 s (1:34); back on speech page 1:51, ended (tap-out then return = checked something, did not leave to contact).
 - #4 from Google → /about/ 6 s → homepage 0:07 → outbound tap 0:10, session ended (About as entry page = likely a name search, e.g. Vocalzz / Dr. Tanu; quick decisive tap).
+- #5 from Google → /speech-language-therapy/ ~1 min; taps on masked elements 0:19 and 0:24 (Strict masking hides all text, so this may be any text/button, possibly the call-back form); outbound tap 0:32, page hidden, came back 1:02.
