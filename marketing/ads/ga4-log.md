@@ -8,3 +8,4 @@
 - Activity: ~midnight, ~10–11 am, ~12–2 pm; nothing after ~2 pm to 4:35 pm.
 - Reading: ~1.3 pages per visitor (most see one page). The "+175%" is not real growth (GA4 started late on 25 Dec). First fair day-vs-day = 27 vs 26 Dec; weekly from 1 Jan.
 - 26 Dec Ads vs GA4 cross-check (Windsor today, partial): website clicks 11 (main 3 ₹68, No-map 8 ₹244) vs GA4 google/cpc sessions 8 by 4:35 pm = ~73% match (normal; no big leak). Map card still served today: 11 map-card clicks ₹216 = 76% of main campaign's ₹284. Today total so far ₹528 (+GST ≈ ₹623).
+- 26 Dec events to 4:39 pm: page_view 14, session_start 11, first_visit 10, user_engagement 8, scroll (90% depth) 1, callback_open 1 → callback_request 1 (+ form_start 1), tap_whatsapp 0, tap_call 0, tap_directions 0, outbound click 0. = 1 website lead (call-back form) from 11 visitors. Owner asked to call back + say if the WhatsApp alert arrived (template vocalzz_callback_alert was In review).
