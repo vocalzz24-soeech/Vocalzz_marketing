@@ -36,3 +36,17 @@ A (recommended): test the new ad inside the existing child ad groups (Late Talke
 B: separate small campaign "Search - School Admission Speech" (own ₹100/day) with the keywords above. Main campaign untouched, but
   likely very few searches (like autism: ~8 views in 5 days).
 Landing page: a school-worry section or page (H1 like "Worried about school admission because of speech?"), so the ad and page match.
+
+## Test plan (option A), proposed 27 Dec
+Data 13–26 Dec (both halves): Child Speech 147 clicks / ₹4,003 / 5.5 leads (57% of spend); Late Talkers 19 clicks / ₹623 / 0 leads.
+Together ≈ 66% of spend, ≈ 5.5 leads per 2 weeks → ≈ 4 leads per arm over 3 weeks: indicative, not statistically strong.
+Current ads: Late Talkers 2 RSAs → /child-not-talking/; Child Speech 3 RSAs → /speech-language-therapy/.
+1. Claude: build school landing page preview (own URL, e.g. /speech-delay-school-admission/, not in menus; only the trial ad uses it,
+   so the control arm stays clean) + final ad (3 school headlines pinned to position 1). Owner reviews.
+2. Claude, after OK: publish page.
+3. Owner (Google Ads UI): Experiments → + → Custom experiment → base "Search - Speech Therapy Noida", suffix "[School ad]", 50/50 cookie-based,
+   sync ON, auto-apply OFF, metric Conversions, 28 Dec – 17 Jan. Change nothing in the draft screen (20 Dec lesson).
+4. Claude, after OK (Windsor create_responsive_search_ad / pause_ad): in the TRIAL campaign only, add the school ad to Child Speech and
+   Late Talkers and pause the current ads there. Control keeps today's ads. Verify by data that only the trial changed.
+5. Daily checks. Decision 17 Jan: trial more leads at same or lower cost per lead → Apply; otherwise End (no change).
+   Early stop: after 2 weeks, trial 0 leads while control ≥3.
