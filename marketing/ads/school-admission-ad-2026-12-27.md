@@ -1,0 +1,38 @@
+# School admission / promotion speech ad — DRAFT (owner request 27 Dec 2026)
+
+Owner idea: parents whose child is refused nursery/school admission or not promoted (March–April) because of speech delay,
+few words or no sentences look for speech therapy. Nothing is live; owner reviews every item first.
+
+## Facts (Windsor, our own searches 27 Nov–26 Dec)
+- 0 searches with "admission", "nursery" or "sentence" reached our ads in 30 days.
+- Only school-related: "school for speech delay child near me" (2 impressions, 1 click ₹40), "best school for speech delay child near me" (1),
+  "speech therapy school for kids near me" (3), a long "child development centre … special school" search (32 impressions, 0 clicks).
+- Reading: parents with this worry search the usual words ("speech therapist near me", "child not talking"), not "school admission".
+  So the school angle works best as AD TEXT on our existing child searches; school keywords alone will get very few searches (estimate;
+  Keyword Planner volumes below will confirm).
+
+## Ad (responsive search ad), all within Google limits
+Headlines (≤30): School Admission Coming Up? · Nursery Admission Worries? · Child Not Speaking Sentences? · Speech Delay Before School? ·
+School Says Speech Is Behind? · Not Promoted Due to Speech? · Support for Late Talkers · Speech Therapy in Sector 137 · RCI-Registered Therapist ·
+Consultation ₹399 · Rated 4.9 on Google · Dr. Tanu, Ex-BL Kapoor · Start Early, Before Admissions · Parent Guidance Every Session · Bachcha Sentence Nahi Bolta?
+Descriptions (≤90):
+1. Admission or promotion worry because of speech? Start early. Consultation ₹399.
+2. Help with words, sentences and clear speech. Every child is different. WhatsApp us.
+3. RCI-registered Dr. Tanu Garg, 10+ years, ex-BL Kapoor. Practice tips after every visit.
+4. Assessment and a clear plan. Hindi & English sessions in Sector 137, Noida.
+Rules kept: no promise of admission/promotion, no timelines, no "best", no "free".
+
+## Keywords (phrase) for Keyword Planner / a small ad group
+speech therapy for school admission · speech delay school admission · nursery admission speech delay · child not talking school admission ·
+school readiness speech therapy · speech therapy before school · child not speaking sentences · 3 year old not speaking sentences ·
+4 year old not speaking sentences · child not making sentences · school says child needs speech therapy · teacher says speech delay ·
+school recommended speech therapy · child not promoted speech delay · school for speech delay child · speech delay school problems ·
+bachcha sentence nahi bolta · bachcha school me nahi bolta
+Negatives to add with it: interview questions, interview preparation, coaching, admission form, fees, result.
+
+## Options for the owner
+A (recommended): test the new ad inside the existing child ad groups (Late Talkers + Child Speech) as a 50/50 experiment once the map
+  test is ended (one experiment per campaign). Measures whether the school message brings more WhatsApp/calls than today's ads.
+B: separate small campaign "Search - School Admission Speech" (own ₹100/day) with the keywords above. Main campaign untouched, but
+  likely very few searches (like autism: ~8 views in 5 days).
+Landing page: a school-worry section or page (H1 like "Worried about school admission because of speech?"), so the ad and page match.
