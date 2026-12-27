@@ -57,3 +57,14 @@ Current ads: Late Talkers 2 RSAs → /child-not-talking/; Child Speech 3 RSAs �
 - Conclusion: people with this worry don't search in these words, so a Google "School & Sentences" ad group would barely ever show.
   Better routes for the school message: Instagram/Facebook ads to parents of 1–5-year-olds near Sector 137 (Jan–Mar admission season;
   parked Meta item), and organic content (reel + blog + Google post on "speech signs to check before nursery admission").
+
+## Keyword Planner "Discover new keywords" (owner CSV, 27 Dec 8:06 pm; India, English, Dec 2025–Nov 2026)
+Seeds: speech delay, nursery admission, speech therapy for kids, late talker. 1,230 ideas.
+- 537 ideas mention school/nursery/admission words, but nearly all are general admissions (school names, EWS, edudel, KV).
+- Only 8 combine school words with speech: "speech therapy preschoolers" 20/month (all India), 4 more at 10/month, 3 at 0.
+  None combine "admission" with speech. → Google search route for the school message confirmed NOT viable.
+- Seasonality "nursery admission" (India): Dec25 2,400 · Jan 1,300 · Feb 1,000 · Mar 1,300 · Apr 880 · May 390 · Jun–Sep ~480–590 · Oct 1,000 · Nov 2,900.
+  Admission worry peaks Oct–Jan, stays raised to March → school message window = now to March.
+- "speech delay" (India): ~880–1,300/month most of the year, 1,600 in Oct and Nov 2026 (rise coincides with admission season; correlation only).
+- Other high-volume speech ideas worth checking vs our keywords later: delay in speaking / delay in talking 1,000; childhood speech delays 1,600;
+  speech therapy for 5 year olds 140; speech delay doctor near me 90 (+80%).
