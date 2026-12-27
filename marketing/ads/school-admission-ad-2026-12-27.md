@@ -50,3 +50,10 @@ Current ads: Late Talkers 2 RSAs → /child-not-talking/; Child Speech 3 RSAs �
    Late Talkers and pause the current ads there. Control keeps today's ads. Verify by data that only the trial changed.
 5. Daily checks. Decision 17 Jan: trial more leads at same or lower cost per lead → Apply; otherwise End (no change).
    Early stop: after 2 weeks, trial 0 leads while control ≥3.
+
+## Keyword Planner result (owner screenshot, 27 Dec 7:48 pm)
+- Location India, all languages, Dec 2025 – Nov 2026: ALL 18 school/sentence keywords show "–" (no measurable monthly searches,
+  no competition, no bids); chart "No data". Same as our own ads data (0 such searches in 30 days).
+- Conclusion: people with this worry don't search in these words, so a Google "School & Sentences" ad group would barely ever show.
+  Better routes for the school message: Instagram/Facebook ads to parents of 1–5-year-olds near Sector 137 (Jan–Mar admission season;
+  parked Meta item), and organic content (reel + blog + Google post on "speech signs to check before nursery admission").
