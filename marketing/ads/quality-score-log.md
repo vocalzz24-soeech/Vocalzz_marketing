@@ -105,3 +105,29 @@ No change since 10 Dec. Landing page still Below average on every keyword (pages
 - 7-day spend on score 1–3 keywords: ₹77 (speech therapy near me only; was ₹328).
 - End-Jan targets: stammering treatment 7 (met). Not yet: speech therapist noida 5 vs 7, OT noida 5 vs 7, speech therapy near me 3 vs 6, voice therapy 4/3 vs 6, OT near me 1 vs 4, brand 7 vs 9–10. All need the landing page part to move from Below to Average or better.
 - New keywords without a score yet (too few views): child not talking, speech therapy for child, stuttering treatment, adult speech therapist, OT for child, child speech therapist, haklana ka ilaj, dysphagia therapy.
+
+## 28 Dec 2026 (last 7 days 21–27 Dec, main campaign, Windsor cache; no changes made)
+| Keyword | 25 Dec → 28 Dec | Expected CTR | Ad relevance | Landing page | Avg CPC (7d) | Lost to rank |
+|---|---|---|---|---|---|---|
+| **vocalzz (brand)** | **7 → 8** | **Avg (was Below)** | Above | Above | ₹14 | 0% |
+| vocalzz noida (brand) | – → 8 | Avg | Above | Above | ₹7 | 0% |
+| stammering treatment | 7 → 7 | Above | Above | Below | – | 56% |
+| voice therapist near me (Adults) | 7 → 7 | Above | Above | Below | ₹40 | 50% |
+| speech therapy centre | 6 → 6 | Above | Avg | Below | ₹31 | 46% |
+| speech therapist noida | 5 → 5 | Avg | Above | Below | ₹23 | 18% |
+| speech therapy noida | 5 → 5 | Avg | Above | Below | ₹17 | 59% |
+| occupational therapy noida | 5 → 5 | Avg | Above | Below | ₹24 | 37% |
+| speech therapy at home | 5 → 5 | Avg | Above | Below | ₹22 | 31% |
+| occupational therapy at home | 5 → 5 | Avg | Above | Below | – | 0% |
+| speech therapist near me | 4 → 4 | Avg | Avg | Below | ₹24 | 42% |
+| voice therapy (Voice) | 3 → 3 | Below | Above | Below | – | 0% |
+| speech therapy near me | 3 → 3 | Avg | Below | Below | ₹39 | 45% |
+| sensory integration therapy | 3 → 3 | Below | Above | Below | – | 75% |
+| occupational therapist near me | 1 → 1 | Below | Below | Below | ₹17 | 48% |
+- IMPROVED: brand "vocalzz" 7 → 8 (expected click rate Below → Average). No keyword dropped.
+- Landing page still "Below average" on every non-brand keyword: 18 days after the 10 Dec changes, 6 days after the 21–22 Dec complete pages. Fair read window for the 21–22 Dec pages: 28 Dec – 4 Jan.
+- Spend-weighted score (rated keywords, 7d, ₹1,650 of ₹2,019): about 5.1 (25 Dec: 5.2, 22 Dec: 4.7). Flat.
+- 7-day spend on score 1–3 keywords: ₹126 (OT near me ₹87, speech therapy near me ₹39); was ₹77.
+- Avg CPC (7d, all keywords): ₹22.9 (88 clicks, ₹2,019). Plan target about ₹15 by end Feb.
+- End-Jan targets: met: stammering treatment 7. Close: brand 8 vs 9–10. Behind: speech therapist noida 5 vs 7, OT noida 5 vs 7, speech therapy near me 3 vs 6, voice therapy 3 vs 6, OT near me 1 vs 4. All need the landing page part to move off "Below".
+- Unrated (too few views): child not talking (₹119, 7d), speech delay treatment, 2 year old not talking, child speech therapist, speech therapy for child, adult speech therapist, speech therapy for elderly, speech and swallowing therapy, dysphagia therapy, home speech therapy, haklana ka ilaj, stuttering treatment.
