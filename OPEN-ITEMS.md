@@ -329,3 +329,10 @@ Also open: ✅ funds added 1 Dec (owner) and new Available funds entered in the 
 - Later ideas: UPI QR on bills and dues tracking, home-practice card for parents, website enquiry form → inbox,
   review-request messages, a listings copy-paste sheet
 - [x] 2 Jan 2027 page UX audit (marketing/ads/page-ux-audit-2027-01-02.md): ✅ header fit fix + 16px reading text LIVE 2 Jan (owner OK); first-screen ideas folded into the Child Speech first-screen test after 4 Jan.
+- [ ] 2 Jan 2027 (owner: "add these in open items") KEYWORD WORDING FIX on landing pages, not done yet (details: marketing/ads/seo-lpe-audit-2027-01-02.md). Add the searched words to title / heading / first paragraph:
+  Child Speech: "speech therapist", "speech therapy centre"; OT: "occupational therapy" (title says "therapist"); Late Talkers: "speech delay treatment";
+  Adults: "adult speech therapist", "speech and swallowing therapy"; Autism: "autism treatment" (no cure wording). Also update sitemap lastmod dates.
+  Needs owner go-ahead (test-rule exception or part of the Child Speech test). Reason: landing page experience "Below average" on every non-brand keyword since 10 Dec; brand (home page) "Above average".
+- [ ] 2 Jan 2027 OWNER TO SEND (for the ranking check): (1) Search Console → Pages (indexed / not indexed + reasons); (2) Search Console → Performance, last 3 months, Queries + Pages tabs;
+  (3) Search Console → Core Web Vitals (mobile), Manual actions, Security issues; (4) Google Ads → Insights and reports → Landing pages (Mobile speed score);
+  (5) Clarity custom events since 25 Dec (tap_whatsapp, tap_call, callback_open). Optional: connect Search Console + GA4 in Windsor for daily pulls.
