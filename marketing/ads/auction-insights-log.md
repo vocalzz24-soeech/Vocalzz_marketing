@@ -50,3 +50,17 @@
   Typical page for a Noida parent: Sunshine 1st, Vocalzz 2nd/3rd (we're in the top ads 87% of the time), SoftHear/MomsBelief below.
   Cureable and Continua were absent 27 Dec–2 Jan. Our share rose 39% → 54% (map off + fewer rivals) but first position fell 39% → 32%.
   Child Speech converts poorly (₹704/lead, 29–31 Dec): parents see Sunshine first and compare; our page must win the comparison (estimate).
+
+## 2 Jan 2027, 12:50 am: Search - Autism Noida campaign (started 22 Dec; max click ₹60 → ₹90 and budget ₹150 → ₹200 on 26 Dec)
+| Site | Shown for 20–26 Dec | Shown for 27 Dec–2 Jan | Overlap with us | Above us when both show | First-position rate | We outrank them |
+|---|---|---|---|---|---|---|
+| **You (Vocalzz)** | **10.3%** | **48.2%** | – | – | 33% → **54%** (top of page 100% → 79%) | – |
+| **sunshinebylissun.com** | 27.6% | 19.8% | **100%** → 38% | 67% → 67% | 38% → 44% | **3%** → **36%** |
+| listeningears.in | 13.8% | <10% | 33% → 13% | 100% → 40% | 50% → 20% | 7% → 46% |
+| autismtreatmentindia.com | <10% | not listed | 33% | 0% | 50% | 10% |
+| functionalmedicineclinic.in | <10% | not listed | 0% | – | 0% | 10% |
+| practo.com | <10% | not listed | 33% | 0% | 0% | 10% |
+| autismayurvedam.com | – | <10% | 13% | 40% | 0% | 46% |
+- Reading: the 26 Dec bid raise worked for visibility: our share 10% → 48%, first position 33% → 54%, and we now beat Sunshine in 36% of autism auctions (was 3%).
+  Before the raise Sunshine was in EVERY auction we entered and almost always above us.
+  Visibility is no longer the autism problem; the open question is whether the ~₹80 clicks turn into WhatsApp messages (0 leads so far).
