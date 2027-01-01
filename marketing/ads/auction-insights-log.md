@@ -33,3 +33,20 @@
   Cureable, Continua Kids and Child Development Centre dropped below the reporting threshold in 27 Dec–2 Jan (holiday budgets? unknown) — part of why our share rose 44→49%.
   SoftHear (hearing aids) overlaps more but is usually below us. Listening Ears is new and above us 60% of shared auctions. MomsBelief is almost never above us.
   ~51% of searches we miss; Sunshine shows in ~24% of them, the rest is our own ad rank below Google's threshold (₹40 cap × score 4–5) or many small advertisers.
+
+## 2 Jan 2027, 12:49 am: Child Speech ad group (main campaign)
+| Site | Shown for 21–26 Dec | Shown for 27 Dec–2 Jan | Overlap with us | Above us when both show | First-position rate | We outrank them |
+|---|---|---|---|---|---|---|
+| **You (Vocalzz)** | 39.3% | **54.4%** | – | – | 39% → **32%** (top of page 85% → 87%) | – |
+| **sunshinebylissun.com** | 24.6% | **34.2%** | 37% → **58%** | 73% → **70%** | 61% → **65%** | 29% → 32% |
+| softhear.com | 13.6% | **27.3%** | 25% → 47% | 19% → 24% | 11% → 11% | 38% → 48% |
+| listeningears.in | <10% | **15.8%** | 6% → 24% | 43% → **64%** | 19% → 20% | 38% → 46% |
+| momsbelief.com | 10.0% | 10.9% | 24% → 20% | 8% → 3% | 0% → 3% | 39% → 54% |
+| childdevelopmentcentre.in | 12.9% | <10% | 26% → 9% | 55% → 53% | 39% → 35% | 34% → 52% |
+| practo.com | – | <10% | 11% | 16% | 0% | 53% |
+| continuakids.com | <10% | not listed | 19% | 57% | 22% | 35% |
+| cureable.in | <10% | not listed | 9% | 90% | 41% | 36% |
+- Reading: on Child Speech, Sunshine now appears alongside us in 58% of our auctions and is above us 70% of the time, first 65%.
+  Typical page for a Noida parent: Sunshine 1st, Vocalzz 2nd/3rd (we're in the top ads 87% of the time), SoftHear/MomsBelief below.
+  Cureable and Continua were absent 27 Dec–2 Jan. Our share rose 39% → 54% (map off + fewer rivals) but first position fell 39% → 32%.
+  Child Speech converts poorly (₹704/lead, 29–31 Dec): parents see Sunshine first and compare; our page must win the comparison (estimate).
