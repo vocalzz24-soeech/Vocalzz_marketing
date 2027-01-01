@@ -64,3 +64,7 @@
 - Reading: the 26 Dec bid raise worked for visibility: our share 10% → 48%, first position 33% → 54%, and we now beat Sunshine in 36% of autism auctions (was 3%).
   Before the raise Sunshine was in EVERY auction we entered and almost always above us.
   Visibility is no longer the autism problem; the open question is whether the ~₹80 clicks turn into WhatsApp messages (0 leads so far).
+- Autism results 22 Dec–1 Jan (Windsor): 95 views / 6 clicks / ₹415 / 0 WhatsApp-call leads (1 other action on 30 Dec, likely directions).
+  Before the raise (22–26 Dec): 8 views, 0 clicks. After (27 Dec–1 Jan): 87 views (~15/day), 6 clicks, ~₹69/click. ₹172 of it was the 2 "nurturers" clicks (blocked 1 Jan).
+  Spend is far below the ₹200/day budget → the campaign is limited by how few autism searches happen within 6 km, not by money.
+  Reading: 6 clicks is too few to judge; at a typical ~10% lead rate we'd expect ~1 lead per 10 clicks. Fair read at ~20 clicks (about 2–3 weeks at this pace).
