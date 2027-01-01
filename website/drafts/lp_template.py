@@ -52,10 +52,10 @@ BASE = """
 THEMES = {
     "playful": """
 .lp-hero{background:radial-gradient(circle at 12% 18%,#fff6c9 0 17%,transparent 18%),radial-gradient(circle at 92% 85%,#d9f6ec 0 22%,transparent 23%),linear-gradient(160deg,#fff1e6,#e9f4ff)}
-.lp-hero h1 .c1{color:#ff7a6b}.lp-hero h1 .c2{color:#2f8fe8}.lp-hero h1 .c3{color:#22b98a}
+.lp-hero h1 .c1{color:#c2392b}.lp-hero h1 .c2{color:#1a66cc}.lp-hero h1 .c3{color:#0e7a57}
 .lp-tag{display:inline-block;background:#ffd23f;color:var(--ink2);font-weight:900;border-radius:999px;padding:6px 14px;transform:rotate(-2deg)}
 .lp-hero figure{margin:0;transform:rotate(2deg)}.lp-hero img{border-radius:26px;border:8px solid #fff;box-shadow:0 14px 30px rgba(31,37,71,.18)}
-.lp .btn-wa{background:#ff7a6b;box-shadow:0 7px 0 #d85a4c;border-radius:999px}.lp .btn-wa:hover{background:#ff8b7e}
+.lp .btn-wa{background:#15803d;box-shadow:0 7px 0 #0f5f2d;border-radius:999px}.lp .btn-wa:hover{background:#166534}
 .lp .btn-ghost{border-radius:999px;border-color:var(--ink2);color:var(--ink2)}
 .lp-trust li{border:2px dashed #9b7bff}
 .lp-sec h2{text-align:center}.lp-sub{text-align:center}

@@ -638,7 +638,7 @@ SHORT = {  # titles <= 60 characters, descriptions <= 155 (point 4)
                           "One-on-one special education in Sector 137, Noida for learning difficulties, dyslexia and school support, planned with speech therapy and OT."),
 }
 OPT_CSS = {
-    "dark_wa": ".lp .btn-wa{background:#cf4433;box-shadow:0 7px 0 #a8331f}.lp .btn-wa:hover{background:#d94a38}",  # 4.64:1 with white text
+    "dark_wa": ".lp .btn-wa{background:#15803d;box-shadow:0 7px 0 #0f5f2d}.lp .btn-wa:hover{background:#166534}",  # 4.64:1 with white text
     "swipe_gallery": (".kit-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}"
                       ".kit-gal figure{flex:0 0 70%;scroll-snap-align:start;min-width:0}@media (min-width:800px){.kit-gal figure{flex-basis:24%}}"
                       ".kit-swipe{text-align:center;color:#5a5f78;font-size:.9rem;margin:6px 0 0}"),

@@ -270,3 +270,11 @@
 - Autism campaign 24657650549: campaign negative "nurturers" (broad). Reason: competitor-name search "nurturers noida" cost ₹172.58 for 2 clicks, 0 leads, on 31 Dec (2-day rule met).
 - Main campaign, Child Speech ad group 210752625548: ad-group negatives "adult", "adults", "aphasia" (broad). Reason: adult searches ("aphasia therapy near me" ₹39.70, "speech therapy near me for adults") were served from Child Speech → child page; now they can only match the Adults ad group → /speech-therapy-adults/.
 - Both Windsor actions returned success. Check: Adults views/clicks and Child Speech search terms on 3–4 Jan; no more "nurturers" clicks in autism.
+
+## 2 Jan 2027: Website readability colour fix, ALL pages (owner approved as exception to test rule: "If we know that it increases readability score, I want it constant across my whole website")
+- WhatsApp buttons one colour everywhere: green #15803d (white text 5.0:1). Before: blue #1e6fd9 (4.85) in header/main site, red #cf4433 (4.64) on landing pages.
+- Landing page headline words darker: coral #ff7a6b → #c2392b, blue #2f8fe8 → #1a66cc, green #22b98a → #0e7a57 (were 2.2–2.9:1 on the cream hero, now 4.7–5.5).
+- Outline "Call" buttons and text links: #1e6fd9 → #1a66cc (5.5:1).
+- Automated check (20 pages, phone size): hard-to-read text items 63 → 0 (star icons excluded; decorative).
+- NOT changed (conversion changes stay for the Child Speech first-screen test): button order, amber call-back button, floating "Chat with us" label.
+- Before/after: marketing/ads/colour-fix-2027-01-02.png. Watch: leads per website click 2–15 Jan vs 17–31 Dec (no other page change in that window).
