@@ -468,3 +468,35 @@ body:not(.keep-floats) .wa-float { padding: 14px; }
 .rv-stars { color: #f59e0b; letter-spacing: 1px; }
 .rv-all { font-size: .9rem; font-weight: 800; display: inline-block; padding: 12px 0; }
 .lp-hero .reviews .rv { transform: none; }
+/* 2 Jan 2027: header fit on phones 320–420px. Since the menu button was added (30 Nov) the name "VOCALZZ"
+   ran under the call button and "Speech & Audio" wrapped on most phones. */
+@media (max-width: 420px) {
+  .nav { gap: 6px; }
+  .logo { gap: 7px; flex-shrink: 0; }
+  .logo svg, .logo img { width: 34px; height: 34px; }
+  .logo span { font-size: 1.08rem; letter-spacing: .03em; white-space: nowrap; }
+  .logo span small { font-size: .55rem; letter-spacing: .09em; white-space: nowrap; }
+  .nav-cta { gap: 6px; }
+  .nav .btn { padding: 9px 11px; font-size: .86rem; }
+  .mnav { margin-left: 2px; }
+  .mnav summary { width: 40px; height: 40px; }
+}
+@media (max-width: 350px) {
+  .logo span small { display: none; }
+  .nav .btn { padding: 8px 9px; }
+}
+
+/* 2 Jan 2027 (owner approved): readable text size everywhere. Reading text that was 13.6–15.7px is now 16px.
+   "html body" makes these win over the page-level styles in the landing pages. Left as they were: uppercase labels
+   (eyebrow, logo tagline, badges) and the header buttons (they must fit the phone header). */
+html body .kit-svc span, html body .related a span, html body .rv blockquote, html body .rv figcaption, html body .rv-all,
+html body .kit-cred li, html body .kit-fees span, html body .kit-gal figcaption, html body .lp-note, html body .kit-team p,
+html body .kit-revby, html body .kit-swipe, html body .kit-art .by, html body .kit-nav a, html body .lp-roof span, html body .lp-flag,
+html body .lp-trust li, html body .steps span, html body .ms p, html body .note, html body .photo-card figcaption,
+html body .team-photo figcaption, html body .clinic-photos figcaption, html body .service p, html body .service ul,
+html body .member p, html body .member .role, html body .aside-card p, html body .aside-card ul, html body .hero-note,
+html body .formats span, html body .trust li, html body .worry small, html body .quote-card small, html body .crumbs,
+html body .site-footer, html body .footer-links, html body .footer-row, html body .cb-sub, html body .cb-l, html body .cb-chip span,
+html body .cb-row, html body .cb-err, html body .cb-consent, html body .cb-note { font-size: 1rem; }
+html body .kit-intro { font-size: 1rem !important; }
+html body .site-footer > .wrap[style*="font-size"] { font-size: 1rem !important; } /* footer note (inline .85rem) */

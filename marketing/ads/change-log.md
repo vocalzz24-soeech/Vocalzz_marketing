@@ -284,3 +284,11 @@
 - 8 Dec–1 Jan (Windsor), Greater Noida excluded (paused 19 Dec): OLD 2,055 views / 190 clicks (9.2%) / ₹5,616 / 10 Google-counted leads (5.3% of clicks, ₹562/lead); V3 677 / 77 (11.4%) / ₹1,986 / 4.75 leads (6.2%, ₹418/lead).
 - Per group: Child Speech v3 12.5% click rate vs 9.0% old (leads 1 vs 4); Home old better (15.1% vs 6.5%); Late Talkers 0 leads both; OT v3 0 leads, old 1.
 - Verdict: v3 slightly ahead per click, but under 5 v3 leads: not conclusive. No change; decide on 7 Jan as planned.
+
+## 2 Jan 2027: Header fit fix + 16px reading text, ALL pages (owner: "Sure, do that")
+- Header (phones ≤420px): logo 34px, name 1.08rem on one line, "Speech & Audio" on one line (hidden ≤350px), tighter button padding/gaps.
+  Before: on 320–390px phones "VOCALZZ" ran 15–24px under the call button and the menu button stuck out at ≤375px (since 30 Nov 12:09).
+  After: 6–31px clear at 320–412px; menu button fully on screen.
+- Reading text 13.6–15.7px → 16px (review cards, service lists, fee boxes, credentials, notes, captions, footer). Kept: uppercase labels, header buttons.
+- Checks after: no sideways scrolling on 18 pages at 360px; contrast failures still 0. Pages ~3–5% longer.
+- Watch with the colour fix: leads per website click 2–15 Jan vs 17–31 Dec.
