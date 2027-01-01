@@ -1,0 +1,17 @@
+/* 2 Jan 2027: header fit on phones 320–420px. Since the menu button was added (30 Nov) the name "VOCALZZ"
+   ran under the call button and "Speech & Audio" wrapped on most phones. */
+@media (max-width: 420px) {
+  .nav { gap: 6px; }
+  .logo { gap: 7px; flex-shrink: 0; }
+  .logo svg, .logo img { width: 34px; height: 34px; }
+  .logo span { font-size: 1.08rem; letter-spacing: .03em; white-space: nowrap; }
+  .logo span small { font-size: .55rem; letter-spacing: .09em; white-space: nowrap; }
+  .nav-cta { gap: 6px; }
+  .nav .btn { padding: 9px 11px; font-size: .86rem; }
+  .mnav { margin-left: 2px; }
+  .mnav summary { width: 40px; height: 40px; }
+}
+@media (max-width: 350px) {
+  .logo span small { display: none; }
+  .nav .btn { padding: 8px 9px; }
+}

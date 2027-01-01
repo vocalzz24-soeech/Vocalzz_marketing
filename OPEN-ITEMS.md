@@ -328,3 +328,4 @@ Also open: ✅ funds added 1 Dec (owner) and new Available funds entered in the 
 - Website footer line "Vocalzz Speech & Audio is a brand of Vocalzz Resonance Hearing Centre OPC Private Limited"
 - Later ideas: UPI QR on bills and dues tracking, home-practice card for parents, website enquiry form → inbox,
   review-request messages, a listings copy-paste sheet
+- [ ] 2 Jan 2027 page UX audit (marketing/ads/page-ux-audit-2027-01-02.md): header name cut off on 320–390px phones since 30 Nov (fix drafted, awaiting owner OK); small text 14–15px → 16px (ask owner); first-screen ideas folded into the Child Speech first-screen test after 4 Jan.
