@@ -278,3 +278,9 @@
 - Automated check (20 pages, phone size): hard-to-read text items 63 → 0 (star icons excluded; decorative).
 - NOT changed (conversion changes stay for the Child Speech first-screen test): button order, amber call-back button, floating "Chat with us" label.
 - Before/after: marketing/ads/colour-fix-2027-01-02.png. Watch: leads per website click 2–15 Jan vs 17–31 Dec (no other page change in that window).
+
+## 2 Jan 2027: Old ads vs v3 ads status check (owner asked "have we stopped that test?")
+- Not stopped: all 22 ads in the main campaign are ENABLED. Each ad group has 1–2 old ads (Nov + RSA v2 27 Nov) and 1 v3 "Consultation Just ₹399" ad (enabled 7 Dec); Brand and Voice have v3 only. Google rotates them and gives old ads ~73% of views.
+- 8 Dec–1 Jan (Windsor), Greater Noida excluded (paused 19 Dec): OLD 2,055 views / 190 clicks (9.2%) / ₹5,616 / 10 Google-counted leads (5.3% of clicks, ₹562/lead); V3 677 / 77 (11.4%) / ₹1,986 / 4.75 leads (6.2%, ₹418/lead).
+- Per group: Child Speech v3 12.5% click rate vs 9.0% old (leads 1 vs 4); Home old better (15.1% vs 6.5%); Late Talkers 0 leads both; OT v3 0 leads, old 1.
+- Verdict: v3 slightly ahead per click, but under 5 v3 leads: not conclusive. No change; decide on 7 Jan as planned.
