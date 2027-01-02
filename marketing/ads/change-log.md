@@ -292,3 +292,4 @@
 - Reading text 13.6–15.7px → 16px (review cards, service lists, fee boxes, credentials, notes, captions, footer). Kept: uppercase labels, header buttons.
 - Checks after: no sideways scrolling on 18 pages at 360px; contrast failures still 0. Pages ~3–5% longer.
 - Watch with the colour fix: leads per website click 2–15 Jan vs 17–31 Dec.
+- 2 Jan daily check (1 Jan, Fri, Windsor cache INCOMPLETE: only early hours cached, free plan, no refresh): main 12 impr / 3 clicks / ₹85.01 / 1 WhatsApp (Stammering old ad 832940652131, search 'stammering treatment for adults'); autism 8 impr / 0 clicks. Last full day 31 Dec: main 161 / 18 / ₹681.28 / 1 WhatsApp; autism 28 / 4 / ₹315.40 / 0. Costed keyword with QS 1–3: 'occupational therapist near me' (QS 3, ₹39.75). Search terms 31 Dec–1 Jan: all relevant; 'aphasia therapy near me' and 'nurturers noida' already blocked 1 Jan; no new block suggestions. Reminders: add Ad funds (Google 'prepaid funds low'), check call-back list.
