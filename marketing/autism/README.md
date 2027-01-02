@@ -73,3 +73,13 @@ Everything for this work lives in this folder. Nothing here is live until the ow
 - Proposed ONE change (exception to test rule): raise the click limit ₹60 → ₹90 (budget stays ₹150/day, so daily ceiling unchanged; ₹0 spent so far). Next steps, separate days: map card off for autism (~30 Dec–1 Jan); review ~2 Jan; only then radius 6 → 10 km if still < ~2 impressions/day (owner chose 6 km = walk-in distance on 21 Dec). Later, once the map test is closed: consider "autism" negatives in the main campaign so autism searches go to /autism-therapy/. Stop rule unchanged: ₹2,500 with 0 enquiries.
 - Awaiting: owner OK on ₹90, and number of autism enquiries since 22 Dec.
 - ✅ 27 Dec ~12:30 pm (owner instruction): Autism campaign 24657650549 max click (CPC bid ceiling) ₹60 → ₹90 and daily budget ₹150 → ₹200 (Windsor, confirmed). Two changes at once at owner's request. Review ~2 Jan: impressions/day, lost to rank, clicks, enquiries. Stop rule ₹2,500 with 0 enquiries.
+
+## Review 2 Jan 2027 (27 Dec–1 Jan after the ₹60→₹90 / ₹150→₹200 raise; Windsor; 1 Jan only early hours cached)
+- Delivery: 87 impressions in 6 days (5 / 19 / 11 / 16 / 28 / 8 partial) ≈ 14/day vs 1.6/day on 22–26 Dec (8 in 5 days). Shown first up to 50% (31 Dec).
+- Clicks 6, cost ₹415.46: 27 Dec 1 map click ₹11.52; 30 Dec 1 directions tap ₹88.54; 31 Dec 4 website clicks ₹315.40 (2 = "nurturers noida" ₹172.58, blocked 1 Jan; 2 from "autism therapy noida" exact ₹142.82).
+- Leads: 0 WhatsApp / 0 calls (Google counts the 30 Dec directions tap as a secondary action only).
+- Lost to rank 30–64% on 28–31 Dec; lost to budget 0% (spend far below ₹200/day: limited by search volume).
+- Search terms with ₹0 cost (watch, no block under the 2-day costed rule): other centres (grace foundation noida ×2 days, continua kids sector 122, brainify, rajni singh autism), "autism school in delhi", "autism therapy in delhi", "special school for autism", "autism syrup for kids", "eye hand coordination activities for autism".
+- Stop rule: ₹415 of ₹2,500 spent, 0 enquiries (from Google). Owner to confirm real autism enquiries since 22 Dec.
+- Reading: the raise fixed the volume problem (condition "under ~2/day" for 6→10 km NOT met). Clicks are expensive (~₹70–90) and 1 in 3 clicks so far were map/directions taps (₹100, 24% of cost).
+- Proposal: no change now; next review ~15 Jan (~20 clicks). Separate suggestion for owner: map card off for the autism campaign (main campaign did this 27 Dec). Parked: radius 6→10 km.
