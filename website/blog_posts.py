@@ -16,9 +16,9 @@ POSTS = [
         "reviewed_on": None,  # e.g. "2026-11-17" once Dr. Tanu approves
         "title": "Late talker or speech delay? Signs to watch in toddlers, and when to get help",
         "seo_title": "Late Talker or Speech Delay? Signs to Watch in Toddlers | Vocalzz Noida",
-        "description": "Is your toddler a late talker? Simple signs to watch at 12 months, 18 months, 2 and 3 years, what you can do at home, and when a speech assessment may help.",
+        "description": "Is your toddler a late talker? Signs of speech delay at 12 months, 18 months, 2 and 3 years, common reasons, what to try at home, and when to get help.",
         "summary": "\"Kab bolega?\" Signs to watch at each age, what you can try at home, and when it's worth getting advice.",
-        "service": ("Speech & Language Therapy", "/speech-language-therapy/"),
+        "service": ("Speech Therapy for Late Talkers", "/child-not-talking/"),
         "wa": "Hi Vocalzz, I read your article on late talkers and I'd like advice about my child.",
         "body": """
 <p>"Kab bolega?" It's one of the most common worries we hear from parents in Noida. Maybe a cousin of the same age is already chatting away, or a relative says "boys talk late, don't worry". It's hard to know when to wait and when to ask for advice.</p>
@@ -45,6 +45,21 @@ POSTS = [
 
 <h2>Why hearing should be checked too</h2>
 <p>Children learn to talk by listening. Even a mild or temporary hearing problem, for example after repeated ear infections, can affect speech. If your child's speech is late, a hearing check is a simple and important first step.</p>
+
+<h2>Why do some children talk late?</h2>
+<p>Often there isn't one single reason, and it's nobody's fault. Some common things that can play a part:</p>
+<ul>
+<li><strong>Hearing:</strong> even mild or on-and-off hearing loss, for example from repeated ear infections or fluid in the ears.</li>
+<li><strong>Less back-and-forth talk:</strong> long screen time and less face-to-face play can slow speech for some children. <a href="/blog/screen-time-and-speech-delay/">Read about screen time and speech →</a></li>
+<li><strong>Family history:</strong> late talking sometimes runs in families.</li>
+<li><strong>Mouth and muscle skills:</strong> some children find it hard to plan and make the movements for speech sounds.</li>
+<li><strong>Wider development:</strong> sometimes late talking is part of a bigger picture, such as autism or a general developmental delay. That's why a good assessment looks at play, understanding and social skills too, not only words.</li>
+</ul>
+<p>Speaking two or three languages at home does not cause speech delay. Keep talking to your child in the language you are most comfortable with.</p>
+<p>Speech and language grow through everyday interaction and practice. If you're considering any medicine, tonic or supplement for your child's speech, please discuss it with your paediatrician first.</p>
+
+<h2>"My child understands everything but doesn't talk"</h2>
+<p>We hear this a lot. Understanding usually comes before talking, so it's a good sign that your child follows what you say. But if a 2-year-old understands well and still uses very few words, or babbles a lot without clear words, it's still worth getting advice. Every child is different, and an assessment can tell you whether your child simply needs a little time or some extra support.</p>
 
 <h2>Things you can try at home, starting today</h2>
 <ul>

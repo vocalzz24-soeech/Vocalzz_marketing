@@ -77,6 +77,17 @@ PAGES = {
     caption="Our play room at Logix Blossom County, Sector 137 · CCTV-equipped clinic",
     worries=[("🧸 Not talking yet", "Hi Vocalzz, my child is not talking much yet. Age: "), ("🗣️ Unclear speech", "Hi Vocalzz, my child's speech is hard to understand. Age: "),
              ("🧩 Autism signs", "Hi Vocalzz, I'm worried about autism signs in my child. Age: "), ("💬 Stammering", "Hi Vocalzz, my child stammers. Age: ")]),
+  "child-not-talking": dict(  # owner, 2 Jan 2027: Late Talkers page gets the same first screen
+    honest="If your child doesn't need therapy, Dr. Tanu will tell you honestly",
+    title="Speech Delay Treatment for Late Talkers in Noida | Vocalzz",
+    desc="Child not talking yet at 2 or 3? Speech delay treatment for late talkers in Sector 137, Noida. First consultation with Dr. Tanu Garg. ★4.9 (130 reviews). Same-day or next-day appointments.",
+    h1='<span class="c1">Child Not Talking Yet?</span> <span class="c2">Speech Delay Treatment in Noida, Sector 137</span>',
+    lead="Is your 2- or 3-year-old not talking yet, or saying only a few words? Children learn to talk here through play, songs and picture cards, and you get easy play ideas to try at home after every visit.",
+    wa_text="Hi Vocalzz, my child is not talking yet. Age: ",
+    cb="late_talker", photo="flashcards", photo_alt="Picture books and flashcards in a play-based speech therapy session at Vocalzz, Sector 137, Noida",
+    caption="Picture cards and play in a session at Sector 137 · CCTV-equipped clinic",
+    worries=[("🤐 No words yet", "Hi Vocalzz, my child is not saying any words yet. Age: "), ("🔤 A few words, no sentences", "Hi Vocalzz, my child says a few words but no sentences. Age: "),
+             ("👂 Understands but doesn't speak", "Hi Vocalzz, my child understands but doesn't speak much. Age: "), ("🗣️ Speech hard to understand", "Hi Vocalzz, my child's speech is hard to understand. Age: ")]),
   "occupational-therapy": dict(
     honest="If therapy isn't needed, Dr. Tanu will tell you honestly",
     title="Occupational Therapy & Occupational Therapist in Noida, Sector 137 | Vocalzz",
@@ -129,7 +140,7 @@ def build(slug, out_dir: Path):
     return d
 
 def apply_live(root: Path):
-    """Owner, 2 Jan 2027: new first screen goes straight onto the live Child Speech + OT pages."""
+    """Owner, 2 Jan 2027: new first screen goes straight onto the live Child Speech, OT and Late Talkers pages."""
     _face(root)
     for slug in PAGES:
         f = root / slug / "index.html"
