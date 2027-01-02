@@ -24,7 +24,7 @@ CSS = """<style>
 .fsb-proof .st{color:#b45309;font-weight:800}
 .fsb-lead{font-size:1rem;line-height:1.5;margin:0 0 10px;color:#374151}
 .fsb-same{display:block;background:#dcfce7;color:#14532d;border-radius:14px;padding:9px 12px;font-weight:700;font-size:.98rem;margin:0 0 12px}
-.fsb-same small{display:block;font-weight:600;color:#166534;font-size:.9rem}
+.fsb-same small{display:block;font-weight:600;color:#166534;font-size:.9rem;margin-top:3px}
 .fsb .cta{display:grid;gap:10px}
 .fsb .cta a,.fsb .cta button{width:100%;justify-content:center;text-align:center}
 .fsb .btn-wa{font-size:1.08rem;padding:14px 18px}
@@ -44,13 +44,13 @@ def wa(text):
     from urllib.parse import quote
     return WA + quote(text)
 
-def hero(h1, proof, lead, wa_text, cb, photo, photo_alt, caption, worries):
+def hero(h1, proof, lead, wa_text, cb, photo, photo_alt, caption, worries, honest):
     chips = "".join(f'<a href="{html.escape(wa(msg))}" target="_blank" rel="noopener">{label}</a>' for label, msg in worries)
     return f"""<section class="lp-hero fsb"><div>
 <h1>{h1}</h1>
 <div class="fsb-proof"><img src="/photos/lp/dr-tanu-face-176.webp" alt="Dr. Tanu Garg, speech-language therapist and founder of Vocalzz" width="58" height="58"><p>{proof}</p></div>
 <p class="fsb-lead">{lead}</p>
-<p class="fsb-same">✅ Same-day or next-day appointments (Mon–Sat)<small>💰 ₹399 first consultation with Dr. Tanu, fully adjusted if you take a therapy package</small></p>
+<p class="fsb-same">✅ Same-day or next-day appointments (Mon–Sat)<small>💰 ₹399 first consultation with Dr. Tanu (30–45 min), fully adjusted if you take a therapy package</small><small>🤝 {honest}</small></p>
 <div class="cta"><a class="btn btn-wa" href="{html.escape(wa(wa_text))}" target="_blank" rel="noopener">💬 WhatsApp us now</a>
 <div class="cta2"><a class="btn" href="{TEL}">📞 Call us</a><button type="button" class="btn btn-cb" data-cb="{cb}">📞 Call me back</button></div></div>
 <div class="fsb-worry"><b>What worries you most? Tap it to ask us on WhatsApp</b><div>{chips}</div></div>
@@ -62,6 +62,7 @@ PROOF = ('<span class="st">★ 4.9 on Google · 130 reviews</span><br><b>Your ch
 
 PAGES = {
   "speech-language-therapy": dict(
+    honest="If your child doesn't need therapy, Dr. Tanu will tell you honestly",
     title="Speech Therapist & Speech Therapy Centre in Noida, Sector 137 | Vocalzz",
     desc="Speech therapist and speech therapy centre for children in Sector 137, Noida. Late talking, unclear speech, autism, stammering. ★4.9 (130 reviews). Same-day or next-day appointments. Consultation ₹399.",
     h1='<span class="c1">Speech Therapist</span> <span class="c2">in Noida, Sector 137</span>',
@@ -72,6 +73,7 @@ PAGES = {
     worries=[("🧸 Not talking yet", "Hi Vocalzz, my child is not talking much yet. Age: "), ("🗣️ Unclear speech", "Hi Vocalzz, my child's speech is hard to understand. Age: "),
              ("🧩 Autism signs", "Hi Vocalzz, I'm worried about autism signs in my child. Age: "), ("💬 Stammering", "Hi Vocalzz, my child stammers. Age: ")]),
   "occupational-therapy": dict(
+    honest="If therapy isn't needed, Dr. Tanu will tell you honestly",
     title="Occupational Therapy & Occupational Therapist in Noida, Sector 137 | Vocalzz",
     desc="Occupational therapy in Sector 137, Noida for children and adults: handwriting, sensory needs, attention, daily skills and after a stroke. ★4.9 (130 reviews). Same-day or next-day appointments.",
     h1='<span class="c1">Occupational Therapy</span> <span class="c2">in Noida, Sector 137</span>',
@@ -91,7 +93,7 @@ def build(slug, out_dir: Path):
     m = re.search(r'data-cb="([^"]+)"', s)
     if m: p = dict(p, cb=m.group(1))
     a = s.index('<section class="lp-hero"'); b = s.index("</section>", a) + len("</section>")
-    s = s[:a] + CSS + hero(p["h1"], p.get("proof", PROOF), p["lead"], p["wa_text"], p["cb"], p["photo"], p["photo_alt"], p["caption"], p["worries"]) + s[b:]
+    s = s[:a] + CSS + hero(p["h1"], p.get("proof", PROOF), p["lead"], p["wa_text"], p["cb"], p["photo"], p["photo_alt"], p["caption"], p["worries"], p["honest"]) + s[b:]
     s = re.sub(r"<title>.*?</title>", f"<title>{html.escape(p['title'])}</title>", s, count=1, flags=re.S)
     s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(p["desc"]), s, count=1)
     s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(p["title"]), s, count=1)
