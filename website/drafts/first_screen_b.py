@@ -6,6 +6,10 @@ Everything below the first screen stays the same as the live page.
 
   python3 drafts/first_screen_b.py OUT_DIR           → writes OUT_DIR/<slug>-b/index.html (preview / test pages)
 Test pages are noindex with canonical → the live page, so Google search only ever shows the live page.
+
+LIVE since 2 Jan 2027 (owner: "update the page directly", no A/B test): apply_live(public) rewrites
+public/speech-language-therapy/ and public/occupational-therapy/ in place. build_pages.py calls it after
+complete_pages.write(), so a full rebuild keeps the new first screen.
 """
 import re, sys, html
 from pathlib import Path
@@ -33,11 +37,12 @@ CSS = """<style>
 .fsb-photo{margin:14px 0 0;position:relative}
 .fsb-photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;display:block}
 .fsb-photo figcaption{font-size:.9rem;color:#4b5563;margin-top:6px}
+.fsb .reviews{background:none}
 .fsb-worry{margin:14px 0 0}
 .fsb-worry b{display:block;margin-bottom:8px;color:#1f2547}
 .fsb-worry div{display:flex;flex-wrap:wrap;gap:8px}
 .fsb-worry a{background:#fff;border:2px solid #cfd8ea;border-radius:999px;padding:8px 12px;font-weight:700;font-size:.95rem;color:#1a66cc;text-decoration:none}
-@media (min-width:900px){.fsb{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:34px}.fsb-photo{grid-row:1/4;grid-column:2;margin:0}.fsb-photo img{aspect-ratio:4/5}}
+@media (min-width:900px){.fsb .reviews{grid-column:1}.fsb{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;padding:34px}.fsb-photo{grid-row:1/4;grid-column:2;margin:0}.fsb-photo img{aspect-ratio:4/5}}
 </style>"""
 
 def wa(text):
@@ -86,28 +91,55 @@ PAGES = {
              ("🪑 Attention & sitting", "Hi Vocalzz, my child finds it hard to sit and pay attention. Age: "), ("🧓 Adult after a stroke", "Hi Vocalzz, I'd like occupational therapy for an adult after a stroke. Age: ")]),
 }
 
-def build(slug, out_dir: Path):
+MARK = "<!-- first-screen v2 (2 Jan 2027) -->"
+
+def transform(slug, s, live):
     p = PAGES[slug]
-    s = (PUB / slug / "index.html").read_text()
+    if MARK in s:
+        return s  # already applied
+    rv = re.search(r'<div class="reviews".*?Read all [^<]*</a></div>', s[s.index('<section class="lp-hero"'):], flags=re.S)
+    rv = rv.group(0) if rv else ""
     # keep the live page's call-back key (data-cb) so call-back requests are labelled the same way
     m = re.search(r'data-cb="([^"]+)"', s)
     if m: p = dict(p, cb=m.group(1))
     a = s.index('<section class="lp-hero"'); b = s.index("</section>", a) + len("</section>")
-    s = s[:a] + CSS + hero(p["h1"], p.get("proof", PROOF), p["lead"], p["wa_text"], p["cb"], p["photo"], p["photo_alt"], p["caption"], p["worries"], p["honest"]) + s[b:]
+    new = hero(p["h1"], p.get("proof", PROOF), p["lead"], p["wa_text"], p["cb"], p["photo"], p["photo_alt"], p["caption"], p["worries"], p["honest"])
+    new = new.replace("</figure>\n</section>", "</figure>\n" + rv + "\n</section>", 1)
+    s = s[:a] + MARK + CSS + new + s[b:]
     s = re.sub(r"<title>.*?</title>", f"<title>{html.escape(p['title'])}</title>", s, count=1, flags=re.S)
     s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(p["desc"]), s, count=1)
     s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(p["title"]), s, count=1)
+    s = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + html.escape(p["desc"]), s, count=1)
+    if live:
+        return s
     # test page: keep it out of Google search, point search engines at the live page
     s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://vocalzz.com/{slug}/">', s, count=1)
     s = s.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1) if 'name="robots"' not in s else s
+    return s
+
+def _face(out: Path):
+    import shutil  # small face crop of Dr. Tanu for the proof row (made 2 Jan 2027 from photos/lp/dr-tanu-1200.webp)
+    (out / "photos" / "lp").mkdir(parents=True, exist_ok=True)
+    shutil.copy(Path(__file__).resolve().parent / "assets" / "dr-tanu-face-176.webp", out / "photos" / "lp" / "dr-tanu-face-176.webp")
+
+def build(slug, out_dir: Path):
+    s = transform(slug, (PUB / slug / "index.html").read_text(), live=False)
     d = out_dir / f"{slug}-b"; d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(s)
     return d
 
-if __name__ == "__main__":
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else PUB
-    import shutil  # small face crop of Dr. Tanu for the proof row (made 2 Jan 2027 from photos/lp/dr-tanu-1200.webp)
-    (out / "photos" / "lp").mkdir(parents=True, exist_ok=True)
-    shutil.copy(Path(__file__).resolve().parent / "assets" / "dr-tanu-face-176.webp", out / "photos" / "lp" / "dr-tanu-face-176.webp")
+def apply_live(root: Path):
+    """Owner, 2 Jan 2027: new first screen goes straight onto the live Child Speech + OT pages."""
+    _face(root)
     for slug in PAGES:
-        print(build(slug, out))
+        f = root / slug / "index.html"
+        f.write_text(transform(slug, f.read_text(), live=True))
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--live":
+        apply_live(PUB); print("Live pages updated:", ", ".join(PAGES))
+    else:
+        out = Path(sys.argv[1]) if len(sys.argv) > 1 else PUB
+        _face(out)
+        for slug in PAGES:
+            print(build(slug, out))

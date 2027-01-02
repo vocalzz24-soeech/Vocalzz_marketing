@@ -817,6 +817,8 @@ if __name__ == "__main__":
     import complete_pages  # owner, 21 Dec 2026: the 9 "complete" pages (incl. /autism-therapy/) are live; importing it also drops lp_template's draft team/roof blocks
     lp_template.build_live()
     complete_pages.write(ROOT, preview=False)
+    import first_screen_b  # owner, 2 Jan 2027: new first screen on the Child Speech + OT pages (live, no test)
+    first_screen_b.apply_live(ROOT)
     build_services_index()
     build_about()
     build_contact()
