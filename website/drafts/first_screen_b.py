@@ -50,7 +50,7 @@ def hero(h1, proof, lead, wa_text, cb, photo, photo_alt, caption, worries):
 <h1>{h1}</h1>
 <div class="fsb-proof"><img src="/photos/lp/dr-tanu-face-176.webp" alt="Dr. Tanu Garg, speech-language therapist and founder of Vocalzz" width="58" height="58"><p>{proof}</p></div>
 <p class="fsb-lead">{lead}</p>
-<p class="fsb-same">✅ Same-day or next-day appointments (Mon–Sat)<small>💰 Consultation ₹399, fully adjusted if you take a therapy package</small></p>
+<p class="fsb-same">✅ Same-day or next-day appointments (Mon–Sat)<small>💰 ₹399 first consultation with Dr. Tanu, fully adjusted if you take a therapy package</small></p>
 <div class="cta"><a class="btn btn-wa" href="{html.escape(wa(wa_text))}" target="_blank" rel="noopener">💬 WhatsApp us now</a>
 <div class="cta2"><a class="btn" href="{TEL}">📞 Call us</a><button type="button" class="btn btn-cb" data-cb="{cb}">📞 Call me back</button></div></div>
 <div class="fsb-worry"><b>What worries you most? Tap it to ask us on WhatsApp</b><div>{chips}</div></div>
@@ -58,7 +58,7 @@ def hero(h1, proof, lead, wa_text, cb, photo, photo_alt, caption, worries):
 <figure class="fsb-photo"><img src="/photos/lp/{photo}-1200.webp" srcset="/photos/lp/{photo}-640.webp 640w, /photos/lp/{photo}-1200.webp 1200w" sizes="(min-width:900px) 480px, 100vw" alt="{photo_alt}" width="1200" height="675"><figcaption>{caption}</figcaption></figure>
 </section>"""
 
-PROOF = ('<span class="st">★ 4.9 on Google · 130 reviews</span><br><b>Dr. Tanu Garg</b> · RCI registered · 10+ years, previously at BL Kapoor Hospital &amp; Fortis Noida')
+PROOF = ('<span class="st">★ 4.9 on Google · 130 reviews</span><br><b>Your child\'s first consultation is with Dr. Tanu Garg herself</b> · RCI registered · 10+ years, previously at BL Kapoor Hospital &amp; Fortis Noida')
 
 PAGES = {
   "speech-language-therapy": dict(
@@ -77,7 +77,7 @@ PAGES = {
     h1='<span class="c1">Occupational Therapy</span> <span class="c2">in Noida, Sector 137</span>',
     lead="Our occupational therapist helps children with handwriting, sensory needs, attention and daily skills, and adults get back to everyday tasks after a stroke.",
     wa_text="Hi Vocalzz, I'd like to know about occupational therapy. Age: ",
-    proof='<span class="st">★ 4.9 on Google · 130 reviews</span><br><b>Team led by Dr. Tanu Garg</b> · RCI registered · 10+ years, previously at BL Kapoor Hospital &amp; Fortis Noida',
+    proof='<span class="st">★ 4.9 on Google · 130 reviews</span><br><b>Every first consultation is with Dr. Tanu Garg herself</b> · RCI registered · 10+ years, previously at BL Kapoor Hospital &amp; Fortis Noida',
     cb="ot", photo="sensory-room", photo_alt="The sensory and occupational therapy room at Vocalzz, Sector 137, Noida",
     caption="Our sensory / OT room at Logix Blossom County, Sector 137 · CCTV-equipped clinic",
     worries=[("✏️ Handwriting & pencil grip", "Hi Vocalzz, my child finds handwriting / holding a pencil hard. Age: "), ("🎧 Sensory (noise, touch)", "Hi Vocalzz, my child gets upset with noise, touch or busy places. Age: "),
