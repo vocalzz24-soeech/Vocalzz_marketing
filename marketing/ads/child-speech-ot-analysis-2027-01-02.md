@@ -41,3 +41,16 @@ OT (27 of 77 clicks, ₹629): general near me / centre 17 (63%, 1 lead); Noida 5
   "same-day or next-day appointments"; WhatsApp first; short "what worries you?" chooser. Includes the pending keyword-wording fix for those two pages.
 - 7 Jan: read Child Speech/OT leads per click with map card off.
 - Not now: raising bids to beat Sunshine (debate verdict: only when cost/lead ≤ ₹700). Later test: separate campaign/budget for Home, Adults, Stammering (they lose 26–37% of searches to rank).
+
+## Competitor / fake clicks check (owner asked, 2 Jan)
+- Google's own invalid-click filter, 3 Dec–1 Jan (Windsor, filtered and NOT charged): main ≈108, old-pages trial ≈110, no-map 2 → ≈220.
+  Heavy 4–19 Dec (e.g. 9 Dec 13, 14 Dec 15+19, 16 Dec 14+24); since 20 Dec (Greater Noida paused 19 Dec) 0–2 a day.
+- Suspicious CHARGED bursts on Child Speech / OT (4+ clicks in one hour, 0 leads):
+  25 Dec 11 am Child Speech 10 clicks ₹178.50 (no PIN on any; Google flagged 0 that day); 26 Dec 11 am CS 4 ₹140.66; 11 Dec 8 pm CS 5 ₹93.22;
+  20 Dec 12 pm CS 4 ₹85.94 (same day PIN 201309 5 clicks ₹173.64); 24 Dec 12 pm CS 4 ₹79.33; 15 Dec 7 pm OT 4 ₹129.76;
+  31 Dec 1 pm OT 4 ₹158.10 (all 4 from PIN 201304, the clinic's own area). Total ≈35 clicks ≈₹866 ≈ 10% of CS+OT spend (₹8,648).
+- Rest of CS/OT clicks: 1–2 per hour, spread over the day and over PINs, mobile 95% (same as converting groups).
+- Reading: some repeated/fake clicking exists (Google caught most of it, mainly in the Greater Noida period). On CS/OT the uncaught part is ~10% of spend,
+  so it cannot explain the low lead rate on the other ~90%. Who is clicking: cannot be identified from Google data (no IPs). ESTIMATE only.
+- Actions: add 25 Dec 11 am CS burst + 31 Dec 1 pm OT burst to the 14 Jan refund claim; owner to check Clarity recordings for those two hours;
+  paid click-fraud tools (~₹5–8k/month) cost more than the ~₹1k/month at stake, so not advised now.
