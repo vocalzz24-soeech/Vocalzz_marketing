@@ -54,3 +54,16 @@ OT (27 of 77 clicks, ₹629): general near me / centre 17 (63%, 1 lead); Noida 5
   so it cannot explain the low lead rate on the other ~90%. Who is clicking: cannot be identified from Google data (no IPs). ESTIMATE only.
 - Actions: add 25 Dec 11 am CS burst + 31 Dec 1 pm OT burst to the 14 Jan refund claim; owner to check Clarity recordings for those two hours;
   paid click-fraud tools (~₹5–8k/month) cost more than the ~₹1k/month at stake, so not advised now.
+
+## Is the website the problem? Same week, same site, map card off (27 Dec–1 Jan, Windsor)
+| Ad groups | Clicks | Spend | Leads | Leads per 100 clicks |
+|---|---|---|---|---|
+| Home + Stammering + Adults | 22 | ₹692 | 5 | 23 |
+| Child Speech + OT | 40 | ₹1,433 | 1 | 2.5 |
+| Late Talkers | 4 | ₹154 | 0 | 0 |
+- Same template, same buttons, same WhatsApp/call links (all 6 ad pages checked 2 Jan: every wa.me/tel link correct, WhatsApp button not covered, no page errors), same phones (95% mobile), same holiday week.
+- If CS/OT converted like the other three, 40 clicks would give ~9 leads; getting 1 by chance is <0.1%. So the gap is real, and the site mechanics are not the cause.
+- CS/OT searches that week were genuine "find a clinic" searches: speech therapist near me (4 clicks, 1 lead), speech therapy (4, ₹157, 0), best speech therapist in noida, nearby speech therapy centre, ot therapy centre near me, occupational therapy near me.
+- Late Talkers searches are reading questions, 30 days and last 2 days alike: "signs of delayed speech", "speech delay in 3 year old", "causes of speech delay", "folinic acid for kids with speech delay", "delayed speech homeopathy", "if a child doesn't talk by age 2". ₹1,284 / 30 days, 0 leads.
+- Reading: Home/Stammering/Adults searchers want something few clinics offer, so they message the first decent clinic. CS/OT searchers have 20+ clinics within 10 km; Sunshine (above us 70% of shared auctions, ads offer a ₹100 first consultation per Ads Transparency Center 7 Dec) vs our ₹399; our CS/OT page says what every clinic says. The missing piece is a reason to choose Vocalzz now (offer), not layout.
+- Plan: owner to confirm offer facts (Dr. Tanu does first assessment herself? written home plan after first visit? first-consult price for new child/OT families), put them in the B pages' first screen, then 50/50 test. Late Talkers: propose pause (exception to test rule) or narrow to clinic-intent keywords.
